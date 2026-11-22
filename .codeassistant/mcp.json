@@ -1,12 +1,16 @@
 {
-  "mcpServers": {
-    "figma-console": {
-      "type": "stdio",
-      "command": "/Users/pmkurbatov/.local/node/bin/node",
-      "args": [
-        "/Users/pmkurbatov/.local/figma-console-mcp/node_modules/figma-console-mcp/dist/local.js"
-      ],
-      "timeout": 300
-    }
-  }
+	"mcpServers": {
+		"figma-console": {
+			"type": "stdio",
+			"command": "/Users/pmkurbatov/.local/node/bin/node",
+			"args": [
+				"/Users/pmkurbatov/.local/figma-console-mcp/node_modules/figma-console-mcp/dist/local.js"
+			],
+			"timeout": 300,
+			"disabledTools": [],
+			"alwaysAllow": [
+				"figma_execute"
+			]
+		}
+	}
 }
