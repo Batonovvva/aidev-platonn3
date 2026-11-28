@@ -1,0 +1,144 @@
+{
+  "method": "Sum unique token_usage_record.response_id per thread, bounded by first task_complete; cached/reasoning are subsets, not added twice.",
+  "scope": "Original lab8 development turn plus its independent reviewer; later questions and this extraction excluded.",
+  "source_filenames": [
+    "rollout-2026-11-28T23-36-42-01a22371-f73b-77f0-9b93-bbdec040d8eb.jsonl",
+    "rollout-2026-11-28T23-44-19-01a22378-f588-7fd0-bba5-d7ba76b0a876.jsonl"
+  ],
+  "started_at": "2026-11-28T18:36:43.143Z",
+  "completed_at": "2026-11-28T18:47:18.220Z",
+  "main": {
+    "responses": 35,
+    "input_tokens": 2626758,
+    "cached_input_tokens": 2562304,
+    "output_tokens": 28063,
+    "reasoning_output_tokens": 3531,
+    "total_tokens": 2654821
+  },
+  "reviewer": {
+    "responses": 9,
+    "input_tokens": 947836,
+    "cached_input_tokens": 913152,
+    "output_tokens": 3621,
+    "reasoning_output_tokens": 357,
+    "total_tokens": 951457
+  },
+  "combined": {
+    "input_tokens": 3574594,
+    "cached_input_tokens": 3475456,
+    "output_tokens": 31684,
+    "reasoning_output_tokens": 3888,
+    "total_tokens": 3606278
+  },
+  "first_recorded_limits_after_first_response": {
+    "timestamp": "2026-11-28T18:36:50.302Z",
+    "usage": {
+      "input_tokens": 28110,
+      "cached_input_tokens": 13568,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 158,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 28268
+    },
+    "model_context_window": 475000,
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 7.0,
+        "window_minutes": 300,
+        "resets_at": 1795908334
+      },
+      "secondary": {
+        "used_percent": 82.0,
+        "window_minutes": 10080,
+        "resets_at": 1796031301
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "development_end": {
+    "timestamp": "2026-11-28T18:47:18.214Z",
+    "usage": {
+      "input_tokens": 2626758,
+      "cached_input_tokens": 2562304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 28063,
+      "reasoning_output_tokens": 3531,
+      "total_tokens": 2654821
+    },
+    "model_context_window": 475000,
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 19.0,
+        "window_minutes": 300,
+        "resets_at": 1795908334
+      },
+      "secondary": {
+        "used_percent": 84.0,
+        "window_minutes": 10080,
+        "resets_at": 1796031301
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "latest_snapshot_at_extraction": {
+    "timestamp": "2026-11-28T19:11:16.721Z",
+    "usage": {
+      "input_tokens": 3780154,
+      "cached_input_tokens": 3694720,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 30895,
+      "reasoning_output_tokens": 3847,
+      "total_tokens": 3811049
+    },
+    "model_context_window": 475000,
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 24.0,
+        "window_minutes": 300,
+        "resets_at": 1795908334
+      },
+      "secondary": {
+        "used_percent": 85.0,
+        "window_minutes": 10080,
+        "resets_at": 1796031301
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "money": null,
+  "limitations": [
+    "Rate limits are account snapshots, not exclusively attributable to this chat.",
+    "No monetary charge or tariff in the log.",
+    "No prospective token budget/pilot estimate was recorded during development."
+  ]
+}
