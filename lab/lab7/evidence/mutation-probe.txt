@@ -1,0 +1,35 @@
+Mutation probe: wrapper changes charges[1].label after real calculation.
+test_p10_pure_and_immutable (backend.tests.test_pricing.PricingTests.test_p10_pure_and_immutable) ... FAIL
+
+======================================================================
+FAIL: test_p10_pure_and_immutable (backend.tests.test_pricing.PricingTests.test_p10_pure_and_immutable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_pricing.py", line 82, in test_p10_pure_and_immutable
+    self.assertEqual(snapshot, (asdict(base), tuple(asdict(c) for c in charges)))
+AssertionError: Tuples differ: ({'am[141 chars]l': 'Сервисный сбор', 'amount': {'amount_minor[284 chars]se})) != ({'am[141 chars]l': 'Changed by calculation', 'amount': {'amou[292 chars]se}))
+
+First differing element 1:
+({'la[95 chars]l': 'Сервисный сбор', 'amount': {'amount_minor[283 chars]lse})
+({'la[95 chars]l': 'Changed by calculation', 'amount': {'amou[291 chars]lse})
+
+  ({'amount_minor': 100000, 'currency': 'RUB'},
+   ({'amount': {'amount_minor': 12000, 'currency': 'RUB'},
+     'label': 'Налог',
+     'mandatory': True},
+    {'amount': {'amount_minor': 3000, 'currency': 'RUB'},
+-    'label': 'Сервисный сбор',
++    'label': 'Changed by calculation',
+     'mandatory': True},
+    {'amount': {'amount_minor': 5000, 'currency': 'RUB'},
+     'label': 'Дополнительная услуга',
+     'mandatory': False},
+    {'amount': None, 'label': 'Сбор на месте', 'mandatory': True},
+    {'amount': None, 'label': 'Доплата по выбору', 'mandatory': False}))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+Expected: exactly one assertion failure.
