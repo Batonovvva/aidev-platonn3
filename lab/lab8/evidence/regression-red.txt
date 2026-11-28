@@ -1,0 +1,248 @@
+UTC start: 2026-11-28T18:42:12.556639+00:00
+Parent HEAD (working tree run): 7d60f6a014effdd3bf954b27bbe71a2073aa6dd4
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ERROR
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ERROR
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ERROR
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ERROR
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... 
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=[]) ... ERROR
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=None) ... ERROR
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=(None,)) ... ERROR
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=(1,)) ... ERROR
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id='') ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id='  ') ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id=None) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id=1) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (base=None) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (base=100) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=[]) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=None) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(None,)) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(1,)) ... FAIL
+  test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(Charge(label='Сбор', amount=Money(amount_minor=1, currency='USD'), mandatory=True),)) ... FAIL
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ERROR
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ERROR
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+======================================================================
+ERROR: test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 16, in test_o01_sort_by_real_total_with_fees
+    result = sort_offers_by_price((a, b, c))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 27, in test_o02_stable_order_and_no_deduplication
+    self.assertEqual(sort_offers_by_price((z, a)), (z, a))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 32, in test_o03_empty_zero_and_large_integers
+    self.assertEqual(sort_offers_by_price(()), ())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 43, in test_o04_unknown_required_charge_is_preserved
+    result = sort_offers_by_price((a, b))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 53, in test_o05_invalid_input
+    sort_offers_by_price(invalid)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 53, in test_o05_invalid_input
+    sort_offers_by_price(invalid)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=(None,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 53, in test_o05_invalid_input
+    sort_offers_by_price(invalid)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offers=(1,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 53, in test_o05_invalid_input
+    sort_offers_by_price(invalid)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 69, in test_o06_mixed_offer_currencies
+    sort_offers_by_price((rub, usd))
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+ERROR: test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 78, in test_o07_pure_immutable_and_returns_original_objects
+    first = sort_offers_by_price(original)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 55, in test_o05_invalid_input
+    with self.subTest(offer_id=invalid_id), self.assertRaises(ValueError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id='  ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 55, in test_o05_invalid_input
+    with self.subTest(offer_id=invalid_id), self.assertRaises(ValueError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 55, in test_o05_invalid_input
+    with self.subTest(offer_id=invalid_id), self.assertRaises(ValueError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (offer_id=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 55, in test_o05_invalid_input
+    with self.subTest(offer_id=invalid_id), self.assertRaises(ValueError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (base=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 58, in test_o05_invalid_input
+    with self.subTest(base=invalid_base), self.assertRaises(ValueError):
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (base=100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 58, in test_o05_invalid_input
+    with self.subTest(base=invalid_base), self.assertRaises(ValueError):
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 62, in test_o05_invalid_input
+    with self.subTest(charges=invalid_charges), self.assertRaises(ValueError):
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 62, in test_o05_invalid_input
+    with self.subTest(charges=invalid_charges), self.assertRaises(ValueError):
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(None,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 62, in test_o05_invalid_input
+    with self.subTest(charges=invalid_charges), self.assertRaises(ValueError):
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(1,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 62, in test_o05_invalid_input
+    with self.subTest(charges=invalid_charges), self.assertRaises(ValueError):
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) (charges=(Charge(label='Сбор', amount=Money(amount_minor=1, currency='USD'), mandatory=True),))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 62, in test_o05_invalid_input
+    with self.subTest(charges=invalid_charges), self.assertRaises(ValueError):
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+FAILED (failures=11, errors=10)
+
+exit_code=1
+elapsed_seconds=0.081228
