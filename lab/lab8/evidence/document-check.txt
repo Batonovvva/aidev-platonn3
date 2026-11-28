@@ -1,0 +1,8 @@
+UTC start: 2026-11-28T18:47:01.779162+00:00
+Parent HEAD (working tree run): be5921d09250972dd5986b049f7b95b1d2fdfc91
+$ python3.12 lab/lab8/evidence/check-documents.py
+Roadmap FR-001–069: owners=69, missing=[], duplicates=[]
+Local links: OK
+
+exit_code=0
+elapsed_seconds=0.063578

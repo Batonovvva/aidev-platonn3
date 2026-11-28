@@ -1,0 +1,18 @@
+UTC start: 2026-11-28T18:44:06.109060+00:00
+Parent HEAD (working tree run): 250cafa00994662daa629b82cb8392a0918637c9
+$ .venv/bin/python -m unittest backend.tests.test_offers -v
+test_o01_sort_by_real_total_with_fees (backend.tests.test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (backend.tests.test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (backend.tests.test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (backend.tests.test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (backend.tests.test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (backend.tests.test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (backend.tests.test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+
+exit_code=0
+elapsed_seconds=0.077032

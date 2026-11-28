@@ -1,0 +1,23 @@
+UTC start: 2026-11-28T18:41:48.432396+00:00
+Parent HEAD (working tree run): 0f5e51f69010c8bf7d70dab8006ba09563f10720
+$ .venv/bin/python -m unittest backend.tests.test_offers.OfferTests.test_o01_sort_by_real_total_with_fees -v
+test_o01_sort_by_real_total_with_fees (backend.tests.test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ERROR
+
+======================================================================
+ERROR: test_o01_sort_by_real_total_with_fees (backend.tests.test_offers.OfferTests.test_o01_sort_by_real_total_with_fees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_offers.py", line 16, in test_o01_sort_by_real_total_with_fees
+    result = sort_offers_by_price((a, b, c))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/offers.py", line 18, in sort_offers_by_price
+    raise NotImplementedError('T-002: sorting is not implemented yet')
+NotImplementedError: T-002: sorting is not implemented yet
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+exit_code=1
+elapsed_seconds=0.084317
