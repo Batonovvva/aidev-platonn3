@@ -1,0 +1,24 @@
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_pricing (unittest.loader._FailedTest.test_pricing) ... ERROR
+
+======================================================================
+ERROR: test_pricing (unittest.loader._FailedTest.test_pricing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pricing
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_pricing.py", line 5, in <module>
+    from backend.app.pricing import Charge, Money, PriceBreakdown, calculate_price
+ModuleNotFoundError: No module named 'backend.app.pricing'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+Exit code: 1
