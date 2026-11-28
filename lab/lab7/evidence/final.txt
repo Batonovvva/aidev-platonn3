@@ -1,0 +1,27 @@
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
+
+Exit code: 0
+
+$ .venv/bin/python -m compileall -q backend
+
+Exit code: 0
+
+$ git diff --check
+
+Exit code: 0

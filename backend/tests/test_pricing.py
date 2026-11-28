@@ -1,5 +1,5 @@
 """Приёмочные примеры P01–P11, зафиксированные до реализации."""
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, asdict
 import unittest
 
 from backend.app.pricing import Charge, Money, PriceBreakdown, calculate_price
@@ -77,10 +77,12 @@ class PricingTests(unittest.TestCase):
                    Charge('Дополнительная услуга', Money(5000, 'RUB'), False),
                    Charge('Сбор на месте', None, True),
                    Charge('Доплата по выбору', None, False))
-        snapshot = (base, charges)
+        snapshot = (asdict(base), tuple(asdict(charge) for charge in charges))
         result = calculate_price(base, charges)
-        self.assertEqual(result, calculate_price(base, charges))
-        self.assertEqual(snapshot, (base, charges))
+        self.assertEqual(snapshot, (asdict(base), tuple(asdict(c) for c in charges)))
+        repeated = calculate_price(base, charges)
+        self.assertEqual(snapshot, (asdict(base), tuple(asdict(c) for c in charges)))
+        self.assertEqual(result, repeated)
         self.assertEqual(base, Money(100000, 'RUB'))
         self.assertEqual(charges[0].amount, Money(12000, 'RUB'))
         for obj, field, value in ((base, 'amount_minor', 1),
