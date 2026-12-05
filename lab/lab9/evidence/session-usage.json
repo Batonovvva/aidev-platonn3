@@ -1,0 +1,53 @@
+{
+  "method": "Unique response_id counts from token_usage_record, checked against the last thread counter. Cached input and reasoning output are subsets.",
+  "time_scope": "Turn duration excludes the time between messages. The active main turn is measured to the last counted response. Review sessions overlap the main session.",
+  "money": null,
+  "main": {
+    "thread_id": "01a245d7-0408-79e3-8bb6-6290195aacce",
+    "last_counted_response_at": "2026-12-05T11:14:28.374Z",
+    "responses": 78,
+    "completed_or_aborted_turn_ms": 830757,
+    "active_turn_to_cutoff_ms": 291606,
+    "input_tokens": 7382825,
+    "cached_input_tokens": 7280640,
+    "output_tokens": 41335,
+    "reasoning_output_tokens": 6615,
+    "total_tokens": 7424160
+  },
+  "plan_review": {
+    "thread_id": "01a245de-01c3-7d40-82bd-92749b52cb8a",
+    "last_counted_response_at": "2026-12-05T11:02:47.522Z",
+    "responses": 5,
+    "completed_or_aborted_turn_ms": 59200,
+    "active_turn_to_cutoff_ms": 0,
+    "input_tokens": 145066,
+    "cached_input_tokens": 105344,
+    "output_tokens": 2453,
+    "reasoning_output_tokens": 46,
+    "total_tokens": 147519
+  },
+  "code_review": {
+    "thread_id": "01a245e6-5d7c-7ce1-b0b7-42902bc6797a",
+    "last_counted_response_at": "2026-12-05T11:12:01.218Z",
+    "responses": 7,
+    "completed_or_aborted_turn_ms": 64653,
+    "active_turn_to_cutoff_ms": 0,
+    "input_tokens": 274219,
+    "cached_input_tokens": 226176,
+    "output_tokens": 2478,
+    "reasoning_output_tokens": 59,
+    "total_tokens": 276697
+  },
+  "fix_review": {
+    "thread_id": "01a245e8-f112-7430-9615-0e947a6a0e94",
+    "last_counted_response_at": "2026-12-05T11:14:01.888Z",
+    "responses": 3,
+    "completed_or_aborted_turn_ms": 16909,
+    "active_turn_to_cutoff_ms": 0,
+    "input_tokens": 78666,
+    "cached_input_tokens": 61824,
+    "output_tokens": 505,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 79171
+  }
+}

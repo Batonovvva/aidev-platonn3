@@ -1,0 +1,188 @@
+T-004 RED working tree on parent f528dd5ea93af125675d49951ff5f5f11ef5cf5e
+
+$ .venv/bin/python -m unittest backend.tests.test_flight_prices.FlightPriceCommandTests -v
+test_a05_command_shows_complete_comparison (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... FAIL
+test_a06_command_rejects_an_extra_argument (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... FAIL
+test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ...
+  test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=[]) ... ERROR
+  test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=['extra']) ... ERROR
+
+======================================================================
+ERROR: test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 137, in test_a06_invalid_offers_and_argument_priority
+    exit_code = flight_prices.main(args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=['extra'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 137, in test_a06_invalid_offers_and_argument_priority
+    exit_code = flight_prices.main(args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+FAIL: test_a05_command_shows_complete_comparison (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 104, in test_a05_command_shows_complete_comparison
+    self.assertEqual(0, result.returncode, result.stderr)
+AssertionError: 0 != 1 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 61, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+
+======================================================================
+FAIL: test_a06_command_rejects_an_extra_argument (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 149, in test_a06_command_rejects_an_extra_argument
+    self.assertEqual(2, result.returncode, result.stderr)
+AssertionError: 2 != 1 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 61, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.171s
+
+FAILED (failures=2, errors=2)
+exit code: 1
+elapsed_seconds: 0.315
+
+$ .venv/bin/python -m unittest backend.tests.test_flight_prices.FlightPriceComparisonTests -v
+test_a01_invalid_label_and_inherited_id (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+exit code: 0
+elapsed_seconds: 0.108
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... FAIL
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... FAIL
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ...
+  test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=[]) ... ERROR
+  test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=['extra']) ... ERROR
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+======================================================================
+ERROR: test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 137, in test_a06_invalid_offers_and_argument_priority
+    exit_code = flight_prices.main(args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) (args=['extra'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 137, in test_a06_invalid_offers_and_argument_priority
+    exit_code = flight_prices.main(args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+FAIL: test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 104, in test_a05_command_shows_complete_comparison
+    self.assertEqual(0, result.returncode, result.stderr)
+AssertionError: 0 != 1 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 61, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+
+======================================================================
+FAIL: test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 149, in test_a06_command_rejects_an_extra_argument
+    self.assertEqual(2, result.returncode, result.stderr)
+AssertionError: 2 != 1 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 61, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 57, in main
+    raise NotImplementedError
+NotImplementedError
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.154s
+
+FAILED (failures=2, errors=2)
+exit code: 1
+elapsed_seconds: 0.265
+
+$ .venv/bin/python -m compileall -q backend
+
+exit code: 0
+elapsed_seconds: 0.074
+
+$ git diff --check
+
+exit code: 0
+elapsed_seconds: 0.051
