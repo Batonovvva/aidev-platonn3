@@ -50,25 +50,26 @@ def _format_rubles(money: Money) -> str:
     return f'{Decimal(rubles):f},{kopecks:02d} RUB'
 
 
-_DEMO_OFFERS = (
-    FlightPriceOption(
-        'fixture-101',
-        Money(850000, 'RUB'),
-        (
-            Charge('Аэропортовый сбор', Money(200000, 'RUB'), True),
-            Charge('Выбор места', Money(25050, 'RUB'), False),
-            Charge('Топливный сбор', None, True),
+def _load_demo_offers() -> tuple[FlightPriceOption, ...]:
+    return (
+        FlightPriceOption(
+            'fixture-101',
+            Money(850000, 'RUB'),
+            (
+                Charge('Аэропортовый сбор', Money(200000, 'RUB'), True),
+                Charge('Выбор места', Money(25050, 'RUB'), False),
+                Charge('Топливный сбор', None, True),
+            ),
+            'Утренний рейс',
         ),
-        'Утренний рейс',
-    ),
-    FlightPriceOption('fixture-102', Money(990010, 'RUB'), (), 'Дневной рейс'),
-    FlightPriceOption(
-        'fixture-103',
-        Money(1000000, 'RUB'),
-        (Charge('Аэропортовый сбор', Money(50000, 'RUB'), True),),
-        'Вечерний рейс',
-    ),
-)
+        FlightPriceOption('fixture-102', Money(990010, 'RUB'), (), 'Дневной рейс'),
+        FlightPriceOption(
+            'fixture-103',
+            Money(1000000, 'RUB'),
+            (Charge('Аэропортовый сбор', Money(50000, 'RUB'), True),),
+            'Вечерний рейс',
+        ),
+    )
 
 
 def main(argv: list[str]) -> int:
@@ -76,7 +77,7 @@ def main(argv: list[str]) -> int:
         print('Запустите команду без аргументов.', file=sys.stderr)
         return 2
     try:
-        comparison = format_price_comparison(_DEMO_OFFERS)
+        comparison = format_price_comparison(_load_demo_offers())
     except ValueError:
         print('Не удалось сравнить цены: неверные данные предложений.', file=sys.stderr)
         return 1

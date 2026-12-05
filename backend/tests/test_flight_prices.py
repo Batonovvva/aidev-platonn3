@@ -127,7 +127,7 @@ class FlightPriceCommandTests(unittest.TestCase):
                 stdout = StringIO()
                 stderr = StringIO()
                 with (
-                    patch.object(flight_prices, '_DEMO_OFFERS', offers),
+                    patch.object(flight_prices, '_load_demo_offers', return_value=offers),
                     patch.object(
                         flight_prices, 'format_price_comparison', wraps=format_price_comparison
                     ) as comparison,
@@ -149,6 +149,30 @@ class FlightPriceCommandTests(unittest.TestCase):
         self.assertEqual(2, result.returncode, result.stderr)
         self.assertEqual('', result.stdout)
         self.assertEqual('Запустите команду без аргументов.\n', result.stderr)
+
+    def test_a06_handles_an_error_while_creating_demo_offers(self):
+        script = (
+            'from runpy import run_module\n'
+            'from unittest.mock import patch\n'
+            "with patch('backend.app.pricing.Money', side_effect=ValueError('bad demo amount')):\n"
+            "    run_module('backend.app.flight_prices', run_name='__main__')\n"
+        )
+        cases = (
+            ((), 1, 'Не удалось сравнить цены: неверные данные предложений.\n'),
+            (('extra',), 2, 'Запустите команду без аргументов.\n'),
+        )
+        for args, expected_exit, expected_error in cases:
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, '-c', script, *args],
+                    cwd=Path(__file__).resolve().parents[2],
+                    capture_output=True,
+                    encoding='utf-8',
+                    timeout=10,
+                )
+                self.assertEqual(expected_exit, result.returncode, result.stderr)
+                self.assertEqual('', result.stdout)
+                self.assertEqual(expected_error, result.stderr)
 
     def run_command(self, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(

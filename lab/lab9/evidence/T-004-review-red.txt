@@ -1,0 +1,48 @@
+T-004 review regression, working tree on parent a0ba6db
+
+$ .venv/bin/python -m unittest backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers -v
+stdout:
+stderr:
+test_a06_handles_an_error_while_creating_demo_offers (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ...
+  test_a06_handles_an_error_while_creating_demo_offers (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) (args=()) ... FAIL
+  test_a06_handles_an_error_while_creating_demo_offers (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) (args=('extra',)) ... FAIL
+
+======================================================================
+FAIL: test_a06_handles_an_error_while_creating_demo_offers (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 175, in test_a06_handles_an_error_while_creating_demo_offers
+    self.assertEqual(expected_error, result.stderr)
+AssertionError: 'Не удалось сравнить цены: неверные данные предложений.\n' != 'Traceback (most recent call last):\n  Fil[995 chars]nt\n'
+Diff is 1112 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_a06_handles_an_error_while_creating_demo_offers (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) (args=('extra',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_flight_prices.py", line 173, in test_a06_handles_an_error_while_creating_demo_offers
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 2 != 1 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "<frozen runpy>", line 229, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/app/flight_prices.py", line 56, in <module>
+    Money(850000, 'RUB'),
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+ValueError: bad demo amount
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.207s
+
+FAILED (failures=2)
+exit code: 1
+elapsed_seconds: 0.319
