@@ -1,0 +1,94 @@
+T-004 GREEN working tree on parent c7ee9dc3e8b2dcbcdc84ff82962c7e78cf1dbd6f
+
+$ .venv/bin/python -m unittest backend.tests.test_flight_prices -v
+stdout:
+stderr:
+test_a05_command_shows_complete_comparison (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_invalid_offers_and_argument_priority (backend.tests.test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (backend.tests.test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.165s
+
+OK
+exit code: 0
+elapsed_seconds: 0.279
+
+$ .venv/bin/python -m backend.app.flight_prices
+stdout:
+Екатеринбург → Стамбул · 1 путешественник · учебные данные
+Дневной рейс — известный итог: 9900,10 RUB
+Утренний рейс — известный итог: 10500,00 RUB
+  Доплата: Выбор места — 250,50 RUB
+  Доплата: Топливный сбор — сумма неизвестна
+Вечерний рейс — известный итог: 10500,00 RUB
+stderr:
+exit code: 0
+elapsed_seconds: 0.073
+
+$ .venv/bin/python -m backend.app.flight_prices extra
+stdout:
+stderr:
+Запустите команду без аргументов.
+exit code: 2
+elapsed_seconds: 0.072
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+stdout:
+stderr:
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.150s
+
+OK
+exit code: 0
+elapsed_seconds: 0.259
+
+$ .venv/bin/python -m compileall -q backend
+stdout:
+stderr:
+exit code: 0
+elapsed_seconds: 0.073
+
+$ git diff --check
+stdout:
+stderr:
+exit code: 0
+elapsed_seconds: 0.052
+
+$ git diff --exit-code c7ee9dc -- backend/tests/test_flight_prices.py
+stdout:
+stderr:
+exit code: 0
+elapsed_seconds: 0.050

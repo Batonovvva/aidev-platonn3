@@ -6,7 +6,7 @@ import sys
 from typing import cast
 
 from backend.app.offers import Offer, sort_offers_by_price
-from backend.app.pricing import Money, calculate_price
+from backend.app.pricing import Charge, Money, calculate_price
 
 
 @dataclass(frozen=True)
@@ -50,11 +50,39 @@ def _format_rubles(money: Money) -> str:
     return f'{Decimal(rubles):f},{kopecks:02d} RUB'
 
 
-_DEMO_OFFERS: tuple[FlightPriceOption, ...] = ()
+_DEMO_OFFERS = (
+    FlightPriceOption(
+        'fixture-101',
+        Money(850000, 'RUB'),
+        (
+            Charge('Аэропортовый сбор', Money(200000, 'RUB'), True),
+            Charge('Выбор места', Money(25050, 'RUB'), False),
+            Charge('Топливный сбор', None, True),
+        ),
+        'Утренний рейс',
+    ),
+    FlightPriceOption('fixture-102', Money(990010, 'RUB'), (), 'Дневной рейс'),
+    FlightPriceOption(
+        'fixture-103',
+        Money(1000000, 'RUB'),
+        (Charge('Аэропортовый сбор', Money(50000, 'RUB'), True),),
+        'Вечерний рейс',
+    ),
+)
 
 
 def main(argv: list[str]) -> int:
-    raise NotImplementedError
+    if argv:
+        print('Запустите команду без аргументов.', file=sys.stderr)
+        return 2
+    try:
+        comparison = format_price_comparison(_DEMO_OFFERS)
+    except ValueError:
+        print('Не удалось сравнить цены: неверные данные предложений.', file=sys.stderr)
+        return 1
+    print('Екатеринбург → Стамбул · 1 путешественник · учебные данные')
+    print(comparison)
+    return 0
 
 
 if __name__ == '__main__':
