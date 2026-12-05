@@ -1,0 +1,14 @@
+{
+  "thread_id": "01a245de-01c3-7d40-82bd-92749b52cb8a",
+  "codex_exec_exit_code": 0,
+  "completion_event": {
+    "type": "turn.completed",
+    "usage": {
+      "input_tokens": 145066,
+      "cached_input_tokens": 105344,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2453,
+      "reasoning_output_tokens": 46
+    }
+  }
+}
