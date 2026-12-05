@@ -1,14 +1,49 @@
 """Локальное сравнение цен авиапредложений."""
 
 from dataclasses import dataclass
+from decimal import Decimal
+from typing import cast
 
-from backend.app.offers import Offer
+from backend.app.offers import Offer, sort_offers_by_price
+from backend.app.pricing import Money, calculate_price
 
 
 @dataclass(frozen=True)
 class FlightPriceOption(Offer):
     label: str
 
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        if not isinstance(self.label, str) or not self.label.strip() or not self.label.isprintable():
+            raise ValueError('label must contain printable text on one line')
+
 
 def format_price_comparison(offers: tuple[FlightPriceOption, ...]) -> str:
-    raise NotImplementedError
+    if not isinstance(offers, tuple):
+        raise ValueError('offers must be a tuple')
+    if any(
+        not isinstance(offer, FlightPriceOption) or offer.base.currency != 'RUB'
+        for offer in offers
+    ):
+        raise ValueError('offers must be flight price options in RUB')
+    if not offers:
+        return 'Нет предложений для сравнения.'
+
+    # Сортировка возвращает исходные экземпляры, сохраняя поля подкласса.
+    ordered = cast(tuple[FlightPriceOption, ...], sort_offers_by_price(offers))
+    lines = []
+    for offer in ordered:
+        price = calculate_price(offer.base, offer.charges)
+        lines.append(f'{offer.label} — известный итог: {_format_rubles(price.total)}')
+        for charge in price.additional_charges:
+            if not charge.label.isprintable():
+                raise ValueError('visible charge labels must be printable')
+            amount = 'сумма неизвестна' if charge.amount is None else _format_rubles(charge.amount)
+            lines.append(f'  Доплата: {charge.label} — {amount}')
+    return '\n'.join(lines)
+
+
+def _format_rubles(money: Money) -> str:
+    rubles, kopecks = divmod(money.amount_minor, 100)
+    # Decimal выводит целые суммы длиннее лимита преобразования int в строку.
+    return f'{Decimal(rubles):f},{kopecks:02d} RUB'
