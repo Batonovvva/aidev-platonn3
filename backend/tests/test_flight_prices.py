@@ -1,7 +1,14 @@
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from dataclasses import FrozenInstanceError, replace
+from io import StringIO
+from pathlib import Path
+import subprocess
+import sys
 import unittest
+from unittest.mock import patch
 
+from backend.app import flight_prices
 from backend.app.flight_prices import FlightPriceOption, format_price_comparison
 from backend.app.offers import Offer
 from backend.app.pricing import Charge, Money
@@ -88,3 +95,66 @@ class FlightPriceComparisonTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     format_price_comparison(offers)
                 self.assertEqual(snapshot, offers)
+
+
+class FlightPriceCommandTests(unittest.TestCase):
+    def test_a05_command_shows_complete_comparison(self):
+        result = self.run_command()
+
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual('', result.stderr)
+        self.assertEqual(
+            'Екатеринбург → Стамбул · 1 путешественник · учебные данные\n'
+            'Дневной рейс — известный итог: 9900,10 RUB\n'
+            'Утренний рейс — известный итог: 10500,00 RUB\n'
+            '  Доплата: Выбор места — 250,50 RUB\n'
+            '  Доплата: Топливный сбор — сумма неизвестна\n'
+            'Вечерний рейс — известный итог: 10500,00 RUB\n',
+            result.stdout,
+        )
+
+    def test_a06_invalid_offers_and_argument_priority(self):
+        offers = (
+            FlightPriceOption('fixture-101', Money(850000, 'RUB'), (), 'Утренний рейс'),
+            FlightPriceOption('fixture-102', Money(990010, 'USD'), (), 'Дневной рейс'),
+        )
+        cases = (
+            ([], 1, 'Не удалось сравнить цены: неверные данные предложений.\n'),
+            (['extra'], 2, 'Запустите команду без аргументов.\n'),
+        )
+        for args, expected_exit, expected_error in cases:
+            with self.subTest(args=args):
+                stdout = StringIO()
+                stderr = StringIO()
+                with (
+                    patch.object(flight_prices, '_DEMO_OFFERS', offers),
+                    patch.object(
+                        flight_prices, 'format_price_comparison', wraps=format_price_comparison
+                    ) as comparison,
+                    redirect_stdout(stdout),
+                    redirect_stderr(stderr),
+                ):
+                    exit_code = flight_prices.main(args)
+                self.assertEqual(expected_exit, exit_code)
+                self.assertEqual('', stdout.getvalue())
+                self.assertEqual(expected_error, stderr.getvalue())
+                if args:
+                    comparison.assert_not_called()
+                else:
+                    comparison.assert_called_once_with(offers)
+
+    def test_a06_command_rejects_an_extra_argument(self):
+        result = self.run_command('extra')
+
+        self.assertEqual(2, result.returncode, result.stderr)
+        self.assertEqual('', result.stdout)
+        self.assertEqual('Запустите команду без аргументов.\n', result.stderr)
+
+    def run_command(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, '-m', 'backend.app.flight_prices', *args],
+            cwd=Path(__file__).resolve().parents[2],
+            capture_output=True,
+            encoding='utf-8',
+            timeout=10,
+        )

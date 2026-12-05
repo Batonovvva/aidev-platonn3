@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from decimal import Decimal
+import sys
 from typing import cast
 
 from backend.app.offers import Offer, sort_offers_by_price
@@ -47,3 +48,14 @@ def _format_rubles(money: Money) -> str:
     rubles, kopecks = divmod(money.amount_minor, 100)
     # Decimal выводит целые суммы длиннее лимита преобразования int в строку.
     return f'{Decimal(rubles):f},{kopecks:02d} RUB'
+
+
+_DEMO_OFFERS: tuple[FlightPriceOption, ...] = ()
+
+
+def main(argv: list[str]) -> int:
+    raise NotImplementedError
+
+
+if __name__ == '__main__':
+    raise SystemExit(main(sys.argv[1:]))
