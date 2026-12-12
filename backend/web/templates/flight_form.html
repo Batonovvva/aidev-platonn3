@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Авиа</h1>
+  <form class="panel" action="{% url 'flight_start' %}" method="post" id="search-form" novalidate>
+    {% csrf_token %}
+    {% if form.errors %}
+      <div role="alert">
+        <strong>Проверьте параметры</strong>
+        <ul class="errorlist">
+        {% for field in form %}{% if field.errors %}
+          <li><a href="#{{ field.id_for_label }}">{{ field.label }}</a></li>
+        {% endif %}{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <fieldset>
+      <legend>{{ form.trip.label }}</legend>
+      {{ form.trip }}{{ form.trip.errors }}
+    </fieldset>
+    <div class="grid">
+      {% for field in form %}{% if field.name != "trip" %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="actions"><button type="submit">Найти билеты</button></div>
+    <p class="meta">Окончательные цену и условия подтверждает партнёр</p>
+  </form>
+{% endblock %}
+{% block script %}
+<script>
+  const searchForm = document.querySelector('#search-form');
+  const returnDate = searchForm.elements.return_date;
+  function showReturnDate() {
+    returnDate.disabled = searchForm.elements.trip.value === 'one_way';
+    returnDate.closest('div').hidden = returnDate.disabled;
+  }
+  searchForm.addEventListener('change', showReturnDate);
+  showReturnDate();
+  searchForm.addEventListener('submit', () => {
+    const button = searchForm.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Ищем билеты…';
+  });
+</script>
+{% endblock %}

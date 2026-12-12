@@ -1,18 +1,16 @@
-"""Public routes reserved for the S3 RED checks."""
+"""Web routes for the Avia slice."""
 
-from django.http import HttpResponse
 from django.urls import path
 
-
-def pending(request, **route_values):
-    return HttpResponse("T-005", status=501)
+from backend.web import views
 
 
 urlpatterns = [
-    path("avia/", pending),
-    path("avia/search/", pending),
-    path("avia/search/<str:search>/", pending),
-    path("avia/search/<str:search>/retry/", pending),
-    path("avia/search/<str:search>/offer/<str:selection>/", pending),
-    path("avia/search/<str:search>/offer/<str:selection>/handoff/", pending),
+    path("avia/", views.flight_form, name="flight_form"),
+    path("avia/search/", views.flight_start, name="flight_start"),
+    path("avia/search/<str:search>/", views.flight_results, name="flight_results"),
+    path("avia/search/<str:search>/retry/", views.flight_retry, name="flight_retry"),
+    path("avia/search/<str:search>/offer/<str:selection>/", views.flight_card, name="flight_card"),
+    path("avia/search/<str:search>/offer/<str:selection>/handoff/",
+         views.flight_handoff, name="flight_handoff"),
 ]

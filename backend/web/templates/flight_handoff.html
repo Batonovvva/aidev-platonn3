@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Перейти к партнёру</h1>
+  <section class="panel">
+    <p>{{ partner }} · {{ title }}</p>
+    <p>Окончательные цену и условия подтверждает партнёр. Профиль и контакты не передаются</p>
+    <p id="quote-status" role="status">Проверяем цену и наличие…</p>
+    <form method="post" class="actions" id="confirmation">
+      {% csrf_token %}
+      <input type="hidden" name="confirmation">
+      <button type="submit" disabled>Продолжить</button>
+      <a href="{{ card_url }}">Вернуться</a>
+    </form>
+    <div class="actions">
+      <button type="button" class="secondary" id="retry-quote" hidden>Повторить</button>
+      <a href="{{ results_url }}">Вернуться к результатам</a>
+    </div>
+  </section>
+  {{ details|json_script:"quote-data" }}
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const quoteStatus = document.querySelector('#quote-status');
+  const confirmationForm = document.querySelector('#confirmation');
+  const continueButton = confirmationForm.querySelector('button');
+  const retryQuote = document.querySelector('#retry-quote');
+
+  function showQuote(quote) {
+    const amount = quote.price && money(quote.price.total_minor, quote.price.currency);
+    const previous = quote.previous && money(quote.previous.total_minor, quote.previous.currency);
+    if (quote.state === 'changed') {
+      quoteStatus.textContent = previous !== amount
+        ? 'Цена изменилась: ' + previous + ' → ' + amount + '. Продолжить с новой ценой?'
+        : 'Условия изменились. Продолжить с обновлённым предложением за ' + amount + '?';
+    } else if (quote.state === 'sold_out') {
+      quoteStatus.textContent = 'Предложение больше недоступно';
+    } else if (quote.state === 'unavailable') {
+      quoteStatus.textContent = 'Не удалось проверить цену. Попробуйте ещё раз';
+    } else {
+      quoteStatus.textContent = amount || 'Проверяем цену и наличие…';
+    }
+    confirmationForm.elements.confirmation.value = quote.confirmation || '';
+    continueButton.disabled = !quote.confirmation;
+    retryQuote.hidden = !['unavailable', 'sold_out'].includes(quote.state);
+  }
+
+  async function loadQuote() {
+    showQuote({state: 'checking'});
+    try {
+      const response = await fetch(location.href, {headers: {'Accept': 'application/json'}, cache: 'no-store'});
+      if (!response.ok) throw new Error('quote unavailable');
+      showQuote(await response.json());
+    } catch (error) {
+      showQuote({state: 'unavailable'});
+    }
+  }
+
+  retryQuote.addEventListener('click', loadQuote);
+  const initial = JSON.parse(document.querySelector('#quote-data').textContent);
+  if (initial.state === 'checking') loadQuote();
+  else showQuote(initial);
+  confirmationForm.addEventListener('submit', () => {
+    continueButton.disabled = true;
+    quoteStatus.textContent = 'Проверяем цену и наличие…';
+  });
+</script>
+{% endblock %}

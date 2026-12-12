@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Авиа · TPS{% endblock %}</title>
+  <style>
+    :root {font: 1rem/1.5 system-ui, sans-serif; color: #24231f; background: #f7f3ea}
+    body {margin: 0}
+    header {background: #25392c; color: white; padding: 0.75rem max(1rem, calc((100% - 58rem)/2))}
+    header a {color: inherit; text-decoration: none; font-weight: 650}
+    main {max-width: 58rem; margin: auto; padding: 1.25rem 1rem 2rem}
+    h1 {line-height: 1.2}
+    h2 {line-height: 1.3}
+    a {color: #245137}
+    a:focus-visible, input:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 3px solid #a25423; outline-offset: 3px
+    }
+    .panel, article {background: #fffdf8; border: 1px solid #ddd7ca; border-radius: 0.65rem; padding: 1rem}
+    article {margin-block: 0.75rem}
+    .grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem}
+    .actions {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1rem}
+    label, legend {font-weight: 600}
+    .grid label {display: block; margin-bottom: .3rem}
+    input:not([type=hidden], [type=radio]), select {
+      box-sizing: border-box; display: block; width: 100%; min-height: 44px;
+      padding: .5rem; border: 1px solid #716e62; border-radius: .35rem; background: white;
+      color: inherit; font: inherit
+    }
+    fieldset {border: 0; padding: 0; margin: 0 0 1rem}
+    fieldset label {display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-right: 1rem}
+    button, .button {
+      display: inline-flex; min-height: 44px; align-items: center; box-sizing: border-box;
+      padding: .45rem .9rem; border-radius: .35rem; font: inherit; font-weight: 600;
+      text-decoration: none; color: white; background: #285138; border: 1px solid #285138; cursor: pointer
+    }
+    button:disabled {background: #686e61; cursor: default}
+    .secondary {color: #285138; background: transparent}
+    .errorlist, .warning {color: #82341a}
+    .errorlist {padding-inline-start: 1.2rem}
+    .meta {color: #605d50}
+    [hidden] {display: none !important}
+  </style>
+</head>
+<body>
+  <header><a href="{% url 'flight_form' %}">TPS · Авиа</a></header>
+  <main>{% block content %}{% endblock %}</main>
+  {% block script %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <a href="{{ results_url }}">Назад к результатам</a>
+  <h1>{{ offer.title }}</h1>
+  <p>{{ offer.partner }} · {{ offer.fare }} · Пересадки: {{ offer.stopovers }} ·
+    <span id="duration" data-minutes="{{ offer.duration_minutes }}">{{ offer.duration_minutes }} мин</span></p>
+  <section class="panel">
+    <h2>Маршрут</h2>
+    {% for segment in offer.segments %}
+      <p><strong>{{ segment.carrier }} · {{ segment.flight }}</strong></p>
+      <p>{{ segment.departure_airport }} <time datetime="{{ segment.departure_at }}">{{ segment.departure_at }}</time>
+          → {{ segment.arrival_airport }} <time datetime="{{ segment.arrival_at }}">{{ segment.arrival_at }}</time></p>
+    {% endfor %}
+    <p>Багаж: {{ offer.baggage|default:"не включён" }}</p>
+    {% if offer.cancellation %}<p>{{ offer.cancellation }}</p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Цена</h2>
+    {% if offer.price.notice %}<p class="warning">{{ offer.price.notice }}</p>{% endif %}
+    {% if offer.price.rate %}
+      <p id="rate"></p>{{ offer.price.rate|json_script:"rate-data" }}
+      <p>Цена партнёра: <span data-money="{{ offer.price.original_total_minor|stringformat:'d' }}"
+        data-currency="{{ offer.price.original_currency }}"></span></p>
+    {% endif %}
+    <p>Цена обновлена <time datetime="{{ offer.updated_at }}">{{ offer.updated_at }}</time></p>
+    <p>Тариф: <span data-money="{{ offer.price.base_minor|stringformat:'d' }}" data-currency="{{ offer.price.currency }}"></span></p>
+    {% for fee in offer.price.included %}
+      <p>{{ fee.label }}: <span data-money="{{ fee.amount_minor|stringformat:'d' }}" data-currency="{{ offer.price.currency }}"></span></p>
+    {% endfor %}
+    <p><strong data-money="{{ offer.price.total_minor|stringformat:'d' }}" data-currency="{{ offer.price.currency }}"></strong>
+      {% if offer.price.additional %} · известный итог{% else %} · включая все сборы{% endif %}</p>
+    {% for fee in offer.price.additional %}
+      <p>Доплата: {{ fee.label }} —
+      {% if fee.amount_minor is None %}сумма неизвестна
+      {% else %}<span data-money="{{ fee.amount_minor|stringformat:'d' }}" data-currency="{{ offer.price.currency }}"></span>{% endif %}
+      · не включено</p>
+    {% endfor %}
+  </section>
+  <p><a class="button" href="{{ handoff_url }}">Перейти к партнёру</a></p>
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const rateData = document.querySelector('#rate-data');
+  if (rateData) document.querySelector('#rate').textContent = rateLabel(JSON.parse(rateData.textContent));
+  const durationLabel = document.querySelector('#duration');
+  durationLabel.textContent = duration(Number(durationLabel.dataset.minutes));
+  for (const time of document.querySelectorAll('time')) time.textContent = dateTime(time.dateTime);
+  for (const element of document.querySelectorAll('[data-money]')) {
+    element.textContent = money(Number(element.dataset.money), element.dataset.currency);
+  }
+</script>
+{% endblock %}
