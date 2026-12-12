@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from backend.web.flight_pricing import comparison_currency
 from backend.web.flight_search import get_search, present_flight, presentation, start_search
+from backend.web.ideas import search_idea
 from backend.web.metasearch import (
     OWNER_KEY, as_html, current_rate, error_response, handoff_response, invalid_form,
     owner_key, page_url, requested_currency, start_response,
@@ -83,7 +84,9 @@ def begin(request, criteria):
 @require_GET
 def flight_form(request):
     initial = {name: request.GET[name] for name in FlightForm.base_fields if name in request.GET}
-    return render(request, "flight_form.html", {"form": FlightForm(initial=initial)})
+    return render(request, "flight_form.html", {
+        "form": FlightForm(initial=initial), "idea": search_idea(request.GET.get("idea")),
+    })
 
 
 @require_POST
@@ -91,7 +94,7 @@ def flight_start(request):
     form = FlightForm(request.POST)
     if form.is_valid():
         return begin(request, form.criteria())
-    return invalid_form(request, form, "flight_form.html")
+    return invalid_form(request, form, "flight_form.html", idea=search_idea(request.POST.get("idea")))
 
 
 @require_GET

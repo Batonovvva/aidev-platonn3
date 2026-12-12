@@ -2,8 +2,12 @@
 {% block title %}Отели · TPS{% endblock %}
 {% block content %}
   <h1>Отели</h1>
+  {% if idea %}
+    <p>Из идеи <a href="{{ idea.url }}">«{{ idea.title }}»</a></p>
+  {% endif %}
   <form class="panel" action="{% url 'hotel_start' %}" method="post" id="search-form" novalidate>
     {% csrf_token %}
+    {% if idea %}<input type="hidden" name="idea" value="{{ idea.slug }}">{% endif %}
     {% if form.errors %}
       <div role="alert">
         <strong>Проверьте параметры</strong>

@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
   <h1>Авиа</h1>
+  {% if idea %}
+    <p>Из идеи <a href="{{ idea.url }}">«{{ idea.title }}»</a></p>
+  {% endif %}
   <form class="panel" action="{% url 'flight_start' %}" method="post" id="search-form" novalidate>
     {% csrf_token %}
+    {% if idea %}<input type="hidden" name="idea" value="{{ idea.slug }}">{% endif %}
     {% if form.errors %}
       <div role="alert">
         <strong>Проверьте параметры</strong>

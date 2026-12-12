@@ -46,6 +46,6 @@ urlpatterns = [
     path("orders/<str:order>/pay/", order_views.order_pay, name="order_pay"),
     path("orders/<str:order>/reconcile/", order_views.order_reconcile, name="order_reconcile"),
     path("orders/<str:order>/cancel/", order_views.order_cancel, name="order_cancel"),
-    path("ideas/", idea_views.pending_idea, name="idea_list"),
-    path("ideas/<slug:idea>/", idea_views.pending_idea, name="idea_detail"),
+    path("ideas/", idea_views.idea_list, name="idea_list"),
+    path("ideas/<slug:idea>/", idea_views.idea_card, name="idea_detail"),
 ]

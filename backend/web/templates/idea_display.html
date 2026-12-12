@@ -1,0 +1,10 @@
+{% include "price_script.html" %}
+<script>
+  const ideaDate = new Intl.DateTimeFormat('ru-RU', {
+    day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC',
+  });
+  for (const date of document.querySelectorAll('time')) date.textContent = ideaDate.format(new Date(date.dateTime));
+  for (const element of document.querySelectorAll('[data-money]')) {
+    element.textContent = money(Number(element.dataset.money), element.dataset.currency);
+  }
+</script>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Идея · TPS{% endblock %}
+{% block content %}
+  <h1>{{ message }}</h1>
+  <div class="actions">
+    <a href="{% url 'idea_list' %}">К идеям</a>
+    {% if retry_url %}<a href="{{ retry_url }}">Повторить</a>{% endif %}
+  </div>
+{% endblock %}

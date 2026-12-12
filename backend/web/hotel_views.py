@@ -11,6 +11,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from backend.web.hotel_search import SEARCHES, hotel_key, present_tariff, presentation, start_search
+from backend.web.ideas import search_idea
 from backend.web.metasearch import (
     OWNER_KEY, as_html, current_rate, error_response, handoff_response, invalid_form,
     owner_key, page_url, requested_currency, start_response,
@@ -77,7 +78,9 @@ def missing(request):
 @require_GET
 def hotel_form(request):
     initial = {name: request.GET[name] for name in HotelForm.base_fields if name in request.GET}
-    return render(request, "hotel_form.html", {"form": HotelForm(initial=initial)})
+    return render(request, "hotel_form.html", {
+        "form": HotelForm(initial=initial), "idea": search_idea(request.GET.get("idea")),
+    })
 
 
 @require_POST
@@ -85,7 +88,7 @@ def hotel_start(request):
     form = HotelForm(request.POST)
     if form.is_valid():
         return begin(request, form.criteria())
-    return invalid_form(request, form, "hotel_form.html")
+    return invalid_form(request, form, "hotel_form.html", idea=search_idea(request.POST.get("idea")))
 
 
 @require_GET

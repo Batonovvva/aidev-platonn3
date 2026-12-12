@@ -1,0 +1,37 @@
+T-011: воспроизведение замечания ревью на синтетических записях
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-011-review.py
+test_public_json_omits_internal_objects_in_itinerary_and_images (__main__.ReviewCases.test_public_json_omits_internal_objects_in_itinerary_and_images) ... FAIL
+test_legacy_invalid_search_parameters_keep_the_card_available (__main__.ReviewCases.test_legacy_invalid_search_parameters_keep_the_card_available) ...
+  test_legacy_invalid_search_parameters_keep_the_card_available (__main__.ReviewCases.test_legacy_invalid_search_parameters_keep_the_card_available) (headers={'Accept': 'application/json'}) ... FAIL
+  test_legacy_invalid_search_parameters_keep_the_card_available (__main__.ReviewCases.test_legacy_invalid_search_parameters_keep_the_card_available) (headers={'Accept': 'text/html'}) ... FAIL
+
+======================================================================
+FAIL: test_public_json_omits_internal_objects_in_itinerary_and_images (__main__.ReviewCases.test_public_json_omits_internal_objects_in_itinerary_and_images)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-011-review.py", line 18, in test_public_json_omits_internal_objects_in_itinerary_and_images
+    self.assertNotIn("private-", json.dumps(result))
+AssertionError: 'private-' unexpectedly found in '{"slug": "istanbul-in-three-days", "title": "\\u0421\\u0442\\u0430\\u043c\\u0431\\u0443\\u043b \\u0437\\u0430 3 \\u0434\\u043d\\u044f: \\u0413\\u0430\\u043b\\u0430\\u0442\\u0430, \\u0411\\u043e\\u0441\\u0444\\u043e\\u0440, \\u0431\\u0430\\u0437\\u0430\\u0440\\u044b", "destination": "\\u0421\\u0442\\u0430\\u043c\\u0431\\u0443\\u043b", "season": "\\u0437\\u0438\\u043c\\u0430", "duration_days": 3, "theme": "\\u0433\\u043e\\u0440\\u043e\\u0434", "author": {"name": "\\u0410\\u043d\\u043d\\u0430 \\u041f.", "verified_guide": true}, "updated_at": "2027-01-12T10:00:00+00:00", "budget": {"amount_minor": 6000000, "currency": "RUB", "approximate": true}, "description": "\\u0422\\u0440\\u0438 \\u0434\\u043d\\u044f \\u0432 \\u0421\\u0442\\u0430\\u043c\\u0431\\u0443\\u043b\\u0435", "itinerary": ["\\u0413\\u0430\\u043b\\u0430\\u0442\\u0430", {"description": "\\u0413\\u0430\\u043b\\u0430\\u0442\\u0430", "editor_note": "private-editor-note"}], "images": [{"url": "/private/image", "internal_key": "private-image-1"}], "search_links": {"flight": "/avia/?destination=%D0%A1%D1%82%D0%B0%D0%BC%D0%B1%D1%83%D0%BB&idea=istanbul-in-three-days&travelers=1&trip=round_trip&departure=2027-01-30&return_date=2027-02-02", "hotel": "/hotels/?destination=%D0%A1%D1%82%D0%B0%D0%BC%D0%B1%D1%83%D0%BB&idea=istanbul-in-three-days&travelers=1&check_in=2027-01-30&check_out=2027-02-02"}}'
+
+======================================================================
+FAIL: test_legacy_invalid_search_parameters_keep_the_card_available (__main__.ReviewCases.test_legacy_invalid_search_parameters_keep_the_card_available) (headers={'Accept': 'application/json'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-011-review.py", line 28, in test_legacy_invalid_search_parameters_keep_the_card_available
+    self.assertEqual(response.status_code, 200)
+AssertionError: 500 != 200
+
+======================================================================
+FAIL: test_legacy_invalid_search_parameters_keep_the_card_available (__main__.ReviewCases.test_legacy_invalid_search_parameters_keep_the_card_available) (headers={'Accept': 'text/html'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-011-review.py", line 28, in test_legacy_invalid_search_parameters_keep_the_card_available
+    self.assertEqual(response.status_code, 200)
+AssertionError: 500 != 200
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.098s
+
+FAILED (failures=3)
+exit code: 1

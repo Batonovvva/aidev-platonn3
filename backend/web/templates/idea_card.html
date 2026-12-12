@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · TPS{% endblock %}
+{% block content %}
+  <a href="{% url 'idea_list' %}">К идеям</a>
+  <h1>{{ title }}</h1>
+  {% include "idea_attribution.html" with idea=idea_display %}
+  <p>{{ description }}</p>
+  <section class="panel">
+    <h2>Маршрут по дням</h2>
+    <ol>{% for day in itinerary %}<li><strong>День {{ forloop.counter }}</strong> · {{ day }}</li>{% endfor %}</ol>
+    <div role="img" aria-label="Место для фото маршрута" style="min-height: 7rem; border-radius: .4rem; background: #e8e4da"></div>
+  </section>
+  {% include "idea_budget.html" %}
+  <div class="actions">
+    <a class="button" href="{{ search_links.flight }}">Найти билеты</a>
+    <a class="button secondary" href="{{ search_links.hotel }}">Найти отель</a>
+  </div>
+{% endblock %}
+{% block script %}{% include "idea_display.html" %}{% endblock %}
