@@ -57,7 +57,7 @@ async function scenario(browser, name, width, run) {
 
 async function card(page) {
   await page.goto(base + '/ideas/');
-  await page.getByRole('link', { name: 'Читать', exact: true }).click();
+  await page.getByRole('link', { name: 'Читать «' + title + '»', exact: true }).click();
   await page.getByRole('heading', { name: title, exact: true }).waitFor();
 }
 

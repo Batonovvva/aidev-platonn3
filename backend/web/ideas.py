@@ -1,5 +1,6 @@
 """Public idea queries and links to the existing search forms."""
 
+from datetime import date
 import re
 
 from django.db import OperationalError
@@ -34,22 +35,45 @@ def idea_catalogue(filters):
     ]
 
 
+def iso_day(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
+
+
 def search_links(idea):
-    params = idea.search_parameters
+    params = idea.search_parameters if isinstance(idea.search_parameters, dict) else {}
+    first_day = iso_day(params.get("departure"))
+    last_day = iso_day(params.get("return_date"))
+    travelers = params.get("travelers")
     common = {"destination": idea.destination, "idea": idea.slug}
-    if "travelers" in params:
-        common["travelers"] = params["travelers"]
-    flight = common | {"trip": "round_trip" if params.get("return_date") else "one_way"}
+    if type(travelers) is int and travelers > 0:
+        common["travelers"] = travelers
+    flight = common | {"trip": "one_way"}
     hotel = common.copy()
-    for flight_key, hotel_key in (("departure", "check_in"), ("return_date", "check_out")):
-        if params.get(flight_key):
-            flight[flight_key] = hotel[hotel_key] = params[flight_key]
+    if first_day:
+        flight["departure"] = hotel["check_in"] = first_day
+    if first_day and last_day and last_day >= first_day:
+        flight |= {"trip": "round_trip", "return_date": last_day}
+        if last_day > first_day:
+            hotel["check_out"] = last_day
     return {"flight": page_url("flight_form", filters=flight), "hotel": page_url("hotel_form", filters=hotel)}
 
 
+def text_items(values):
+    if not isinstance(values, list):
+        return []
+    return [value for value in values if isinstance(value, str) and value.strip()]
+
+
 def idea_detail(idea):
+    images = [path for path in text_items(idea.images)
+              if re.fullmatch(r"/ideas/media/[0-9a-f]{32}/", path)]
     return idea_summary(idea) | {
-        "description": idea.description, "itinerary": idea.itinerary, "images": idea.images,
+        "description": idea.description, "itinerary": text_items(idea.itinerary), "images": images,
         "search_links": search_links(idea),
     }
 

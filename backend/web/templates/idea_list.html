@@ -24,7 +24,8 @@
       <p>{{ idea.destination }} · Дней: {{ idea.duration_days }} · {{ idea.season }} · {{ idea.theme }}</p>
       {% include "idea_attribution.html" %}
       {% include "idea_budget.html" with budget=idea.budget %}
-      <a class="button secondary" href="{% url 'idea_detail' idea=idea.slug %}">Читать<span hidden> {{ idea.title }}</span></a>
+      <a class="button secondary" href="{% url 'idea_detail' idea=idea.slug %}"
+        aria-label="Читать «{{ idea.title }}»">Читать</a>
     </article>
   {% endfor %}
 {% endblock %}
