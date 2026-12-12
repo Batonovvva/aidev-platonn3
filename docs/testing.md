@@ -16,7 +16,7 @@
 
 ## Воспроизведение
 
-Из корня: `python3.12 -m venv .venv`. Зависимостей pip нет.
+Из корня: `python3.12 -m venv .venv`. Для расчёта цены, сортировки и CLI пакеты не нужны. Для полного набора с веб-проверками S3 выполнить `.venv/bin/python -m pip install -r requirements-web.txt`. [Команды S3](../tasks/T-005.md#команды)
 
 ```sh
 .venv/bin/python -m unittest backend.tests.test_offers -v
