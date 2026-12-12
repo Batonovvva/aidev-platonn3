@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ offer.title }} · TPS{% endblock %}
+{% block content %}
+  <a href="{{ results_url }}">Назад к результатам</a>
+  <h1>{{ offer.title }}</h1>
+  <p>{{ offer.transport_label }} · {{ offer.carrier }} · {{ offer.partner }}</p>
+  <p>Пересадки: {{ offer.stopovers }} ·
+    <span id="duration" data-minutes="{{ offer.duration_minutes }}">{{ offer.duration_minutes }} мин</span></p>
+  <section class="panel">
+    <h2>Маршрут</h2>
+    {% for segment in offer.segments %}
+      <p>{{ segment.origin }} <time datetime="{{ segment.departure_at }}">{{ segment.departure_at }}</time>
+          → {{ segment.destination }} <time datetime="{{ segment.arrival_at }}">{{ segment.arrival_at }}</time></p>
+    {% endfor %}
+    {% if offer.travel_class %}<p>Класс: {{ offer.travel_class }}</p>{% endif %}
+    {% if offer.seat %}<p>{{ offer.seat }}</p>{% endif %}
+    <p>Багаж: {{ offer.baggage|default:"не включён" }}</p>
+    <p>{{ offer.fare }}</p>
+    {% if offer.cancellation %}<p>{{ offer.cancellation }}</p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Цена</h2>
+    <p>Цена обновлена <time datetime="{{ offer.updated_at }}">{{ offer.updated_at }}</time></p>
+    {% include "offer_price.html" with price=offer.price %}
+    {% if offer.discount %}
+      <p>Скидка {{ offer.discount.percent }}% от
+        <span data-money="{{ offer.discount.original_total_minor|stringformat:'d' }}"
+          data-currency="{{ offer.price.original_currency }}"></span></p>
+    {% endif %}
+  </section>
+  <p><a class="button" href="{{ handoff_url }}">Перейти к партнёру</a></p>
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const durationLabel = document.querySelector('#duration');
+  durationLabel.textContent = duration(Number(durationLabel.dataset.minutes));
+  for (const time of document.querySelectorAll('time')) time.textContent = dateTime(time.dateTime);
+  for (const element of document.querySelectorAll('[data-money]')) {
+    element.textContent = money(Number(element.dataset.money), element.dataset.currency);
+  }
+  for (const element of document.querySelectorAll('[data-rate]')) {
+    const rate = {eur_in_rub: element.dataset.rate, source: element.dataset.source,
+      published_at: element.dataset.published};
+    element.textContent = rateLabel(rate);
+  }
+</script>
+{% endblock %}

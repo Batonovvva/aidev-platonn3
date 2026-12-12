@@ -24,7 +24,8 @@ MIDDLEWARE = [
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 test_partner_port = int(environ.get("TPS_TEST_PARTNER_PORT", PARTNER_PORT))
 TPS_FLIGHT_PARTNERS = configuration(test_partner_port)
-TPS_HOTEL_PARTNERS = configuration(test_partner_port, hotels=True)
+TPS_HOTEL_PARTNERS = configuration(test_partner_port, section="hotels")
+TPS_GROUND_PARTNERS = configuration(test_partner_port, section="ground")
 TPS_HOTEL_IDENTITY = DEMO_HOTEL_IDENTITY
 TPS_FLIGHT_RATE = DEMO_RATE
 
@@ -39,7 +40,7 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {
         name: {"handlers": ["console"], "level": "INFO", "propagate": False}
-        for name in ("tps.flight_handoff", "tps.hotel_handoff")
+        for name in ("tps.flight_handoff", "tps.hotel_handoff", "tps.ground_handoff")
     },
 }
 

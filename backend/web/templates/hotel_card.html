@@ -23,7 +23,7 @@
       <p>{{ offer.meal }}</p>
       {% if offer.cancellation %}<p>{{ offer.cancellation }}</p>{% endif %}
       <p>Цена обновлена <time datetime="{{ offer.updated_at }}">{{ offer.updated_at }}</time></p>
-      {% include "hotel_offer_price.html" with price=offer.price %}
+      {% include "offer_price.html" with price=offer.price %}
       {% if offer.discount %}
         <p>Скидка {{ offer.discount.percent }}% от
           <span data-money="{{ offer.discount.original_total_minor|stringformat:'d' }}"
