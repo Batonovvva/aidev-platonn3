@@ -1,8 +1,13 @@
 """Web routes for the metasearch slices."""
 
+from django.http import HttpResponse
 from django.urls import path
 
 from backend.web import ground_views, hotel_views, tour_views, views
+
+
+def pending_excursions(request, **route_values):
+    return HttpResponse("T-009", status=501)
 
 
 urlpatterns = [
@@ -35,4 +40,6 @@ urlpatterns = [
     path("tours/search/<str:search>/offer/<str:selection>/", tour_views.tour_card, name="tour_card"),
     path("tours/search/<str:search>/offer/<str:selection>/handoff/",
          tour_views.tour_handoff, name="tour_handoff"),
+    path("excursions/", pending_excursions, name="excursion_catalog"),
+    path("excursions/<slug:excursion>/", pending_excursions, name="excursion_card"),
 ]
