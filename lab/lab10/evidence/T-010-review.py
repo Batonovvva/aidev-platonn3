@@ -1,5 +1,7 @@
 """Reproduce S8 review cases through the Django routes and worker command."""
 
+from datetime import datetime, timedelta
+
 from django.core.management import call_command
 from django.core.management.base import CommandError
 import unittest
@@ -24,6 +26,22 @@ class ReviewCases(OrderAcceptanceTests):
         request, = self.partners.bookings.values()
         self.assertEqual(request.get("total_minor"), self.partners.quote["total_minor"])
         self.assertNotIn("amount_minor", request)
+
+    def test_payment_rejects_session_started_during_quote(self):
+        path = self.order_path()
+        start = datetime.fromisoformat(SESSION_START)
+        self.now = start - timedelta(seconds=1)
+        original = self.partners.answer
+
+        def crosses_boundary(method, route, data):
+            if route == "/supplier/quote":
+                self.now = start
+            return original(method, route, data)
+
+        self.partners.answer = crosses_boundary
+        reply = self.post(path + "pay/", expected=409)
+        self.assertNotIn("payment_url", reply)
+        self.assertFalse(self.partners.payments)
 
     def test_worker_confirms_order_without_browser_callback(self):
         path = self.order_path()
@@ -50,11 +68,14 @@ class ReviewCases(OrderAcceptanceTests):
 
 
 if __name__ == "__main__":
-    suite = unittest.TestSuite(ReviewCases(case) for case in (
+    import sys
+
+    suite = unittest.TestSuite(ReviewCases(case) for case in (sys.argv[1:] or (
         "test_order_keeps_source_local_time_on_read",
         "test_booking_uses_supplier_wire_amount_field",
         "test_worker_confirms_order_without_browser_callback",
         "test_worker_retries_mail_after_losing_response_to_notification",
-    ))
+        "test_payment_rejects_session_started_during_quote",
+    )))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)
