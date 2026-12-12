@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Результаты поиска отелей · TPS{% endblock %}
+{% block content %}
+  <div class="actions"><h1>{{ criteria.destination }}</h1><a href="{{ edit_url }}">Изменить</a></div>
+  <p>{{ criteria.check_in }} — {{ criteria.check_out }} · Путешественники: {{ criteria.travelers }} · Номера: {{ criteria.rooms }}</p>
+  <form class="panel" id="filters">
+    <div class="grid">
+      <div><label for="room_type">Тип номера</label><input id="room_type" name="room_type" value="{{ filters.room_type }}"></div>
+      <div><label for="meal">Питание</label><input id="meal" name="meal" value="{{ filters.meal }}"></div>
+      <div><label for="currency">Валюта</label><select id="currency" name="currency">
+        <option value="RUB">₽</option><option value="EUR"{% if filters.currency == 'EUR' %} selected{% endif %}>€</option>
+      </select></div>
+    </div>
+    <div class="actions">
+      <span>По цене</span>
+      <button type="submit">Применить</button>
+      <button type="button" class="secondary" id="reset-filters">Сбросить</button>
+    </div>
+  </form>
+  <p id="result-status" role="status">Загружаем предложения…</p>
+  <ul id="sources"></ul>
+  <div id="hotels"></div>
+  <form action="{{ retry_url }}" method="post" id="retry" hidden>
+    {% csrf_token %}
+    <button class="secondary" type="submit">Повторить</button>
+  </form>
+  <noscript><p>Для обновления выдачи включите JavaScript.</p></noscript>
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const filters = document.querySelector('#filters');
+  const statusLine = document.querySelector('#result-status');
+  const hotels = document.querySelector('#hotels');
+  const sources = document.querySelector('#sources');
+  const retry = document.querySelector('#retry');
+
+  function appendText(parent, tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function show(data, query) {
+    hotels.replaceChildren();
+    sources.replaceChildren();
+    const waiting = data.sources.some(source => source.state === 'waiting');
+    statusLine.textContent = data.message || (data.hotels.length
+      ? 'Найдено отелей: ' + data.hotels.length : 'Загружаем предложения…');
+    for (const source of data.sources) {
+      if (source.state === 'waiting') appendText(sources, 'li', source.name + ' · Загружаем предложения…');
+      if (source.state === 'unavailable') {
+        appendText(sources, 'li', 'Партнёр «' + source.name + '» временно недоступен.'
+          + (data.hotels.length ? ' Остальные предложения показаны' : ''));
+      }
+    }
+    for (const hotel of data.hotels) {
+      const row = document.createElement('article');
+      appendText(row, 'h2', hotel.title);
+      appendText(row, 'p', hotel.address);
+      if (hotel.rating !== null) appendText(row, 'p', 'Рейтинг: ' + new Intl.NumberFormat('ru-RU').format(hotel.rating));
+      const firstOffer = hotel.offers[0];
+      if (data.currency === null) {
+        appendText(row, 'p', 'Предложения в исходных валютах: ' + hotel.offers.length);
+      } else {
+        appendText(row, 'strong', 'От ' + money(firstOffer.price.total_minor, firstOffer.price.currency));
+        appendText(row, 'p', firstOffer.partner + ' · Предложения: ' + hotel.offers.length);
+      }
+      const link = appendText(row, 'a', 'Подробнее');
+      link.href = 'hotel/' + encodeURIComponent(hotel.hotel) + '/?' + query;
+      hotels.append(row);
+    }
+    retry.hidden = !data.sources.some(source => source.state === 'unavailable');
+    return waiting;
+  }
+</script>
+{% include "search_poll.html" %}
+<script>
+  filters.addEventListener('submit', event => {event.preventDefault(); loadResults();});
+  document.querySelector('#reset-filters').addEventListener('click', () => {
+    filters.elements.room_type.value = '';
+    filters.elements.meal.value = '';
+    loadResults();
+  });
+  loadResults();
+</script>
+{% endblock %}

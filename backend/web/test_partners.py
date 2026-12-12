@@ -1,4 +1,4 @@
-"""Loopback HTTP test partners for the Avia demo; no external services."""
+"""Loopback HTTP test partners for the Avia and Hotels demos; no external services."""
 
 import argparse
 from datetime import datetime
@@ -8,6 +8,8 @@ from time import sleep
 from urllib.parse import parse_qs, urlsplit
 
 from django.utils.html import format_html
+
+from backend.web.hotel_demo import hotel_offer, hotel_results
 
 
 PARTNER_PORT = 8765
@@ -34,17 +36,18 @@ SAMPLES = {
 }
 
 
-def configuration(port):
+def configuration(port, *, hotels=False):
+    prefix = "/hotels" if hotels else ""
     address = f"http://127.0.0.1:{port}"
     return tuple({
         "code": code,
         "name": partner["name"],
         "schema": partner["schema"],
-        "search_url": f"{address}/{code}/search",
-        "quote_url": f"{address}/{code}/quote" if partner["can_quote"] else None,
-        "booking_url": f"http://localhost:{port}/{code}/book",
+        "search_url": f"{address}{prefix}/{code}/search",
+        "quote_url": f"{address}{prefix}/{code}/quote" if partner["can_quote"] else None,
+        "booking_url": f"http://localhost:{port}{prefix}/{code}/book",
         "timeout_seconds": 2,
-    } for code, partner in PARTNERS.items())
+    } for code, partner in PARTNERS.items() if not hotels or code in {"alpha", "beta"})
 
 
 def segment(carrier, number, origin, destination, depart, arrive):
@@ -112,11 +115,10 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
             pass
 
     def do_POST(self):
-        parts = urlsplit(self.path).path.strip("/").split("/")
-        if len(parts) != 2 or parts[0] not in PARTNERS or parts[1] not in {"search", "quote"}:
+        code, action, hotels = self.endpoint(urlsplit(self.path).path)
+        if action not in {"search", "quote"}:
             self.send_json(404, {})
             return
-        code, action = parts
         scenario = self.server.scenario
         if scenario == "unavailable" or (scenario == "partial" and code == "beta"):
             self.send_json(503, {})
@@ -128,15 +130,22 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
         try:
             length = min(int(self.headers.get("Content-Length", "0")), 16_384)
             values = json.loads(self.rfile.read(length))
-            if action == "search":
+            if action == "search" and hotels:
+                self.send_json(200, {"hotels": hotel_results(code, values, DEMO_TIME.isoformat())})
+            elif action == "search":
                 self.search(code, values)
             elif scenario == "sold-out" and code == "alpha":
                 self.send_json(200, {"available": False})
             else:
                 changed = scenario == "changed-price" and code == "alpha"
-                self.send_json(200, {"available": True, "flight": sample_offer(
-                    code, values["ref"], changed=changed,
-                )})
+                if hotels:
+                    self.send_json(200, {"available": True, "offer": hotel_offer(
+                        code, values["ref"], DEMO_TIME.isoformat(), changed=changed,
+                    )})
+                else:
+                    self.send_json(200, {"available": True, "flight": sample_offer(
+                        code, values["ref"], changed=changed,
+                    )})
         except (KeyError, TypeError, ValueError):
             self.send_json(400, {})
 
@@ -148,19 +157,42 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
             rows.append(sample_offer(code, ref))
         self.send_json(200, {"results" if code == "beta" else "flights": rows})
 
+    @staticmethod
+    def endpoint(path):
+        parts = path.strip("/").split("/")
+        hotels = len(parts) == 3 and parts[0] == "hotels"
+        if hotels:
+            parts = parts[1:]
+        codes = {"alpha", "beta"} if hotels else PARTNERS
+        if len(parts) != 2 or parts[0] not in codes:
+            return None, None, hotels
+        return parts[0], parts[1], hotels
+
     def do_GET(self):
         parsed = urlsplit(self.path)
-        parts = parsed.path.strip("/").split("/")
+        code, action, hotels = self.endpoint(parsed.path)
         query = parse_qs(parsed.query)
-        if (len(parts) != 2 or parts[0] not in PARTNERS or parts[1] != "book"
-                or set(query) != {"ref"} or len(query["ref"]) != 1):
+        if action != "book" or set(query) != {"ref"} or len(query["ref"]) != 1:
             self.send_error(404)
             return
-        code = parts[0]
+        if hotels:
+            ref = query["ref"][0]
+            try:
+                offer = hotel_offer(code, ref, DEMO_TIME.isoformat())
+            except (KeyError, ValueError):
+                self.send_error(404)
+                return
+            _, check_in, check_out, travelers, rooms = ref.split("|")
+            summary = format_html(
+                '{} · {} · {} — {} · Путешественники: {} · Номера: {}',
+                offer["hotel"]["title"], offer["room_type"], check_in, check_out, travelers, rooms,
+            )
+        else:
+            summary = SAMPLES[code][0]
         body = str(format_html(
             '<!doctype html><html lang="ru"><meta charset="utf-8"><title>{}</title>'
             '<h1>{}</h1><p>Учебная страница партнёра</p><p>{}</p></html>',
-            PARTNERS[code]["name"], PARTNERS[code]["name"], SAMPLES[code][0],
+            PARTNERS[code]["name"], PARTNERS[code]["name"], summary,
         )).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")

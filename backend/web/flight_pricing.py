@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from backend.app.offers import Offer, sort_offers_by_price
 from backend.app.pricing import Money, calculate_price
-from backend.web.flight_partner import aware_time
+from backend.web.partner import aware_time
 
 
 def active_rate(snapshot, now):
@@ -27,13 +27,13 @@ def round_half_up(value):
     return int(value + Fraction(1, 2))
 
 
-def discounted(flight):
-    terms = flight.discount
+def discounted(entry):
+    terms = entry.discount
     if not terms or terms["rule"] != "percent":
         return None
     original = terms["original_total_minor"]
     percent = terms["percent"]
-    offer = flight.offer
+    offer = entry.offer
     current = calculate_price(offer.base, offer.charges).total.amount_minor
     if (
         type(original) is int and original > current
@@ -44,8 +44,8 @@ def discounted(flight):
     return None
 
 
-def comparison_currency(flights, requested, rate):
-    currencies = {flight.offer.base.currency for flight in flights}
+def comparison_currency(entries, requested, rate):
+    currencies = {entry.offer.base.currency for entry in entries}
     if not currencies or currencies == {requested}:
         return requested
     if rate is not None and currencies <= {"RUB", "EUR"}:

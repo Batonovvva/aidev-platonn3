@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block title %}{{ title }} · TPS{% endblock %}
 {% block content %}
   <h1>Перейти к партнёру</h1>
   <section class="panel">
@@ -54,7 +55,10 @@
       line('Цена партнёра: ' + money(price.original_total_minor, price.original_currency));
       line(rateLabel(price.rate));
     }
-    if (terms) {
+    if (terms?.room_type) {
+      line(terms.room_type + ' · ' + terms.meal);
+      if (terms.cancellation) line(terms.cancellation);
+    } else if (terms?.segments) {
       line(terms.fare + ' · Багаж: ' + (terms.baggage || 'не включён') +
         ' · Пересадки: ' + terms.stopovers + ' · ' + duration(terms.duration_minutes));
       if (terms.cancellation) line(terms.cancellation);

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
   <h1>{{ message }}</h1>
-  <a class="button" href="{% url 'flight_form' %}">Изменить параметры</a>
+  <a class="button" href="{{ form_url }}">Изменить параметры</a>
 {% endblock %}

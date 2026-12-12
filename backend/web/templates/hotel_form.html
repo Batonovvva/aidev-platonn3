@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Отели · TPS{% endblock %}
+{% block content %}
+  <h1>Отели</h1>
+  <form class="panel" action="{% url 'hotel_start' %}" method="post" id="search-form" novalidate>
+    {% csrf_token %}
+    {% if form.errors %}
+      <div role="alert">
+        <strong>Проверьте параметры</strong>
+        <ul class="errorlist">
+        {% for field in form %}{% if field.errors %}
+          <li><a href="#{{ field.id_for_label }}">{{ field.label }}</a></li>
+        {% endif %}{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <div class="grid">
+      {% for field in form %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+    </div>
+    <div class="actions"><button type="submit">Найти отель</button></div>
+    <p class="meta">Окончательные цену и условия подтверждает партнёр</p>
+  </form>
+{% endblock %}
+{% block script %}
+<script>
+  document.querySelector('#search-form').addEventListener('submit', event => {
+    const button = event.currentTarget.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Ищем отели…';
+  });
+</script>
+{% endblock %}

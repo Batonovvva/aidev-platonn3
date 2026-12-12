@@ -5,6 +5,7 @@ from pathlib import Path
 
 from django.core.management.utils import get_random_secret_key
 
+from backend.web.hotel_demo import DEMO_HOTEL_IDENTITY
 from backend.web.test_partners import DEMO_RATE, DEMO_TIME, PARTNER_PORT, configuration
 
 
@@ -21,7 +22,10 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
 ]
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
-TPS_FLIGHT_PARTNERS = configuration(int(environ.get("TPS_TEST_PARTNER_PORT", PARTNER_PORT)))
+test_partner_port = int(environ.get("TPS_TEST_PARTNER_PORT", PARTNER_PORT))
+TPS_FLIGHT_PARTNERS = configuration(test_partner_port)
+TPS_HOTEL_PARTNERS = configuration(test_partner_port, hotels=True)
+TPS_HOTEL_IDENTITY = DEMO_HOTEL_IDENTITY
 TPS_FLIGHT_RATE = DEMO_RATE
 
 
@@ -33,7 +37,10 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
-    "loggers": {"tps.flight_handoff": {"handlers": ["console"], "level": "INFO", "propagate": False}},
+    "loggers": {
+        name: {"handlers": ["console"], "level": "INFO", "propagate": False}
+        for name in ("tps.flight_handoff", "tps.hotel_handoff")
+    },
 }
 
 SECURE_REFERRER_POLICY = "same-origin"

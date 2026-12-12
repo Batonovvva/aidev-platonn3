@@ -1,0 +1,31 @@
+<script>
+  let activeRequest;
+
+  async function loadResults() {
+    activeRequest?.abort();
+    const request = new AbortController();
+    activeRequest = request;
+    const query = new URLSearchParams(new FormData(filters));
+    for (const [key, val] of Array.from(query)) if (!val) query.delete(key);
+    const page = location.pathname + '?' + query;
+    history.replaceState(null, '', page);
+    retry.action = location.pathname + 'retry/?' + query;
+    try {
+      while (!request.signal.aborted) {
+        const response = await fetch(page, {
+          headers: {'Accept': 'application/json'}, signal: request.signal, cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('results unavailable');
+        const data = await response.json();
+        if (request.signal.aborted || !show(data, query)) return;
+        await new Promise(resolve => setTimeout(resolve, 200));
+      }
+    } catch (error) {
+      if (!request.signal.aborted) {
+        statusLine.textContent = 'Не удалось загрузить результаты. Проверьте соединение и повторите';
+        retry.hidden = false;
+      }
+    }
+  }
+
+</script>

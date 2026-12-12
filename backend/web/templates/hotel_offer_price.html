@@ -1,0 +1,19 @@
+{% if price.notice %}<p class="warning">{{ price.notice }}</p>{% endif %}
+{% if price.rate %}
+  <p data-rate="{{ price.rate.eur_in_rub }}" data-source="{{ price.rate.source }}"
+    data-published="{{ price.rate.published_at }}"></p>
+  <p>Цена партнёра: <span data-money="{{ price.original_total_minor|stringformat:'d' }}"
+    data-currency="{{ price.original_currency }}"></span></p>
+{% endif %}
+<p>Тариф: <span data-money="{{ price.base_minor|stringformat:'d' }}" data-currency="{{ price.currency }}"></span></p>
+{% for fee in price.included %}
+  <p>{{ fee.label }}: <span data-money="{{ fee.amount_minor|stringformat:'d' }}" data-currency="{{ price.currency }}"></span></p>
+{% endfor %}
+<p><strong data-money="{{ price.total_minor|stringformat:'d' }}" data-currency="{{ price.currency }}"></strong>
+  {% if price.additional %} · известный итог{% else %} · включая все сборы{% endif %}</p>
+{% for fee in price.additional %}
+  <p>Доплата: {{ fee.label }} —
+    {% if fee.amount_minor is None %}сумма неизвестна
+    {% else %}<span data-money="{{ fee.amount_minor|stringformat:'d' }}" data-currency="{{ price.currency }}"></span>{% endif %}
+    · не включено</p>
+{% endfor %}

@@ -8,6 +8,7 @@
     :root {font: 1rem/1.5 system-ui, sans-serif; color: #24231f; background: #f7f3ea}
     body {margin: 0}
     header {background: #25392c; color: white; padding: 0.75rem max(1rem, calc((100% - 58rem)/2))}
+    header nav {display: flex; flex-wrap: wrap; gap: 1.25rem}
     header a {color: inherit; text-decoration: none; font-weight: 650}
     main {max-width: 58rem; margin: auto; padding: 1.25rem 1rem 2rem}
     h1 {line-height: 1.2}
@@ -43,7 +44,10 @@
   </style>
 </head>
 <body>
-  <header><a href="{% url 'flight_form' %}">TPS · Авиа</a></header>
+  <header><nav aria-label="Разделы TPS">
+    <a href="{% url 'flight_form' %}">TPS · Авиа</a>
+    <a href="{% url 'hotel_form' %}">Отели</a>
+  </nav></header>
   <main>{% block content %}{% endblock %}</main>
   {% block script %}{% endblock %}
 </body>
