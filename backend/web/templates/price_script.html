@@ -1,6 +1,8 @@
 <script>
   function money(minor, currency) {
-    return new Intl.NumberFormat('ru-RU', {style: 'currency', currency}).format(minor / 100);
+    return new Intl.NumberFormat('ru-RU', {
+      style: 'currency', currency, minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
+    }).format(minor / 100);
   }
   function dateTime(iso) {
     if (!iso) return '';

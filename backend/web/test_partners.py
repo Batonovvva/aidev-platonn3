@@ -42,7 +42,7 @@ def configuration(port):
         "schema": partner["schema"],
         "search_url": f"{address}/{code}/search",
         "quote_url": f"{address}/{code}/quote" if partner["can_quote"] else None,
-        "booking_url": f"{address}/{code}/book",
+        "booking_url": f"http://localhost:{port}/{code}/book",
         "timeout_seconds": 2,
     } for code, partner in PARTNERS.items())
 
@@ -58,18 +58,19 @@ def itinerary(code, departure, back):
     number, carrier, _, _, _, _, via = SAMPLES[code]
     if via is None:
         segments = [segment(carrier, number, "SVX", "IST",
-                            f"{departure}T10:25:00+05:00", f"{departure}T13:05:00+04:00")]
+                            f"{departure}T10:25:00+05:00", f"{departure}T12:05:00+03:00")]
     else:
         first, _, next_number = number.partition(" + ")
+        arrival = "12:40" if code == "beta" else "13:20"
         segments = [
             segment(carrier, first, "SVX", via,
                     f"{departure}T09:10:00+05:00", f"{departure}T09:45:00+03:00"),
             segment("Turkish" if code == "beta" else carrier, next_number or first, via, "IST",
-                    f"{departure}T10:45:00+03:00", f"{departure}T13:40:00+03:00"),
+                    f"{departure}T10:45:00+03:00", f"{departure}T{arrival}:00+03:00"),
         ]
     if back:
         segments.append(segment(carrier, number, "IST", "SVX",
-                                f"{back}T10:25:00+03:00", f"{back}T15:40:00+05:00"))
+                                f"{back}T18:25:00+03:00", f"{back}T23:40:00+05:00"))
     return segments
 
 

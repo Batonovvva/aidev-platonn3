@@ -5,6 +5,7 @@
     <p>{{ partner }} · {{ title }}</p>
     <p>Окончательные цену и условия подтверждает партнёр. Профиль и контакты не передаются</p>
     <p id="quote-status" role="status">Проверяем цену и наличие…</p>
+    <ul id="quote-terms" aria-label="Актуальная цена и условия" hidden></ul>
     <form method="post" class="actions" id="confirmation">
       {% csrf_token %}
       <input type="hidden" name="confirmation">
@@ -22,9 +23,48 @@
 {% include "price_script.html" %}
 <script>
   const quoteStatus = document.querySelector('#quote-status');
+  const quoteTerms = document.querySelector('#quote-terms');
   const confirmationForm = document.querySelector('#confirmation');
   const continueButton = confirmationForm.querySelector('button');
   const retryQuote = document.querySelector('#retry-quote');
+
+  function showTerms(quote) {
+    quoteTerms.replaceChildren();
+    quoteTerms.hidden = !quote.price;
+    if (!quote.price) return;
+
+    function line(text) {
+      const row = document.createElement('li');
+      row.textContent = text;
+      quoteTerms.append(row);
+    }
+
+    const {price, terms} = quote;
+    line('Тариф: ' + money(price.base_minor, price.currency));
+    for (const charge of price.included) {
+      line(charge.label + ': ' + money(charge.amount_minor, price.currency));
+    }
+    for (const charge of price.additional) {
+      const amount = charge.amount_minor === null
+        ? 'сумма неизвестна' : money(charge.amount_minor, price.currency);
+      line('Доплата: ' + charge.label + ' — ' + amount + ' (не включено)');
+    }
+    if (price.notice) line(price.notice);
+    if (price.rate) {
+      line('Цена партнёра: ' + money(price.original_total_minor, price.original_currency));
+      line(rateLabel(price.rate));
+    }
+    if (terms) {
+      line(terms.fare + ' · Багаж: ' + (terms.baggage || 'не включён') +
+        ' · Пересадки: ' + terms.stopovers + ' · ' + duration(terms.duration_minutes));
+      if (terms.cancellation) line(terms.cancellation);
+      for (const segment of terms.segments) {
+        line(segment.carrier + ' · ' + segment.flight + ' · ' +
+          segment.departure_airport + ' ' + dateTime(segment.departure_at) + ' → ' +
+          segment.arrival_airport + ' ' + dateTime(segment.arrival_at));
+      }
+    }
+  }
 
   function showQuote(quote) {
     const amount = quote.price && money(quote.price.total_minor, quote.price.currency);
@@ -40,6 +80,7 @@
     } else {
       quoteStatus.textContent = amount || 'Проверяем цену и наличие…';
     }
+    showTerms(quote);
     confirmationForm.elements.confirmation.value = quote.confirmation || '';
     continueButton.disabled = !quote.confirmation;
     retryQuote.hidden = !['unavailable', 'sold_out'].includes(quote.state);

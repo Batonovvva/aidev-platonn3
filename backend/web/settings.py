@@ -10,12 +10,13 @@ from backend.web.test_partners import DEMO_RATE, DEMO_TIME, PARTNER_PORT, config
 
 SECRET_KEY = get_random_secret_key()
 DEBUG = False
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+ALLOWED_HOSTS = ["127.0.0.1", "testserver"]
 ROOT_URLCONF = "backend.web.urls"
 LANGUAGE_CODE = "ru"
 USE_TZ = True
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
 ]
@@ -35,7 +36,7 @@ LOGGING = {
     "loggers": {"tps.flight_handoff": {"handlers": ["console"], "level": "INFO", "propagate": False}},
 }
 
-SECURE_REFERRER_POLICY = "no-referrer"
+SECURE_REFERRER_POLICY = "same-origin"
 
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",

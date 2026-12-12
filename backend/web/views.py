@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 import logging
 from secrets import token_urlsafe
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from django import forms
 from django.conf import settings
@@ -207,14 +207,17 @@ def quote_details(request, search, choice):
     if flight is None:
         return result
     rate = current_rate()
-    currency = comparison_currency([flight], requested_currency(request), rate)
-    price = display_price(flight.offer, currency, rate)
-    previous = display_price(choice.flight.offer, currency, rate)
+    currency = comparison_currency([choice.flight, flight], requested_currency(request), rate)
     terms = replace(choice, flight=flight).present(currency, rate)
+    price = terms["price"]
+    previous = display_price(choice.flight.offer, currency, rate)
     del terms["updated_at"]
     scope = [request.session["flight_owner"], search, choice.key, terms]
     digest = sha256(json.dumps(scope, sort_keys=True).encode()).hexdigest()
-    result.update(price=price, previous=previous, confirmation=signing.dumps(digest, salt=SIGNING_SALT))
+    result.update(
+        price=price, previous=previous, terms=terms,
+        confirmation=signing.dumps(digest, salt=SIGNING_SALT),
+    )
     return result
 
 
@@ -244,8 +247,10 @@ def flight_handoff(request, search, selection):
         confirmation = details["confirmation"]
         if confirmation and same_confirmation(submitted, confirmation):
             url = choice.partner.destination(choice.flight.offer.offer_id)
-            HANDOFF_LOG.info("partner=%s selection=%s", choice.partner.code, choice.key)
-            return redirect_to(url)
+            if urlsplit(url).hostname != urlsplit(request.build_absolute_uri()).hostname:
+                HANDOFF_LOG.info("partner=%s selection=%s", choice.partner.code, choice.key)
+                return redirect_to(url)
+            details = {"state": "unavailable", "confirmation": None}
         status = 409
         if details["state"] in {"unchanged", "unsupported"}:
             details["state"] = "changed"
