@@ -1,0 +1,565 @@
+Base: 4430548104e66cbfa1f2b863af7c901e7958e665
+Workspace: T-005 test-first change before RED commit.
+
+$ .venv/bin/python --version
+stdout:
+Python 3.12.15
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m django --version
+stdout:
+5.2.20
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m pip check
+stdout:
+No broken requirements found.
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m unittest discover -s backend/tests -p 'test_mvp_s3*.py' -v
+stdout:
+stderr:
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... FAIL
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... FAIL
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... FAIL
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ...
+  test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'departure': ''}) ... FAIL
+  test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'trip': 'round_trip', 'return_date': '2027-01-29'}) ... FAIL
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... FAIL
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... FAIL
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... FAIL
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... FAIL
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... FAIL
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... FAIL
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... FAIL
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... FAIL
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... FAIL
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... FAIL
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... FAIL
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... FAIL
+
+======================================================================
+FAIL: test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 255, in test_s3_a1_normalizes_both_partner_formats_for_round_trip
+    body = self.await_result(self.start(**params), "ready")
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 219, in test_s3_a1_russian_form_and_card
+    self.assertEqual(form.status_code, 200, form.content)
+AssertionError: 501 != 200 : b'T-005'
+
+======================================================================
+FAIL: test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 272, in test_s3_a2_individual_and_combined_filters
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'departure': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 295, in test_s3_b1_invalid_dates_preserve_input_and_skip_partners
+    body = self.payload(response, 400)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'trip': 'round_trip', 'return_date': '2027-01-29'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 295, in test_s3_b1_invalid_dates_preserve_input_and_skip_partners
+    body = self.payload(response, 400)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 305, in test_s3_b2_empty_result_has_recovery_suggestion
+    body = self.await_result(self.start(), "empty")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 328, in test_s3_b3_all_partners_fail
+    body = self.await_result(self.start(), "unavailable")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 312, in test_s3_b3_show_first_result_then_timeout_and_retry
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 345, in test_s3_c1_orders_by_known_total_and_preserves_additional_fees
+    body = self.await_result(self.start(), "ready")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 381, in test_s3_c2_compares_offers_from_different_source_currencies
+    body = self.await_result(self.start(), "ready", currency="EUR")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 360, in test_s3_c2_eur_conversion_and_expired_rate_fallback
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 396, in test_s3_c3_displays_only_verifiable_discount
+    body = self.await_result(self.start(), "ready")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 402, in test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 429, in test_s3_d2_new_change_requires_a_new_confirmation
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 455, in test_s3_d2_sold_out_and_recheck_failure_block_redirect
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 471, in test_s3_d2_timed_out_confirmation_does_not_redirect
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 484, in test_s3_d3_internal_references_hidden_and_choice_bound_to_session
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.380s
+
+FAILED (failures=17)
+exit code: 1
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+stdout:
+stderr:
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_handles_an_error_while_creating_demo_offers (test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... FAIL
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... FAIL
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... FAIL
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ...
+  test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'departure': ''}) ... FAIL
+  test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'trip': 'round_trip', 'return_date': '2027-01-29'}) ... FAIL
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... FAIL
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... FAIL
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... FAIL
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... FAIL
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... FAIL
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... FAIL
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... FAIL
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... FAIL
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... FAIL
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... FAIL
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... FAIL
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... FAIL
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+======================================================================
+FAIL: test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 255, in test_s3_a1_normalizes_both_partner_formats_for_round_trip
+    body = self.await_result(self.start(**params), "ready")
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 219, in test_s3_a1_russian_form_and_card
+    self.assertEqual(form.status_code, 200, form.content)
+AssertionError: 501 != 200 : b'T-005'
+
+======================================================================
+FAIL: test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 272, in test_s3_a2_individual_and_combined_filters
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'departure': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 295, in test_s3_b1_invalid_dates_preserve_input_and_skip_partners
+    body = self.payload(response, 400)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) (changed={'trip': 'round_trip', 'return_date': '2027-01-29'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 295, in test_s3_b1_invalid_dates_preserve_input_and_skip_partners
+    body = self.payload(response, 400)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 305, in test_s3_b2_empty_result_has_recovery_suggestion
+    body = self.await_result(self.start(), "empty")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 328, in test_s3_b3_all_partners_fail
+    body = self.await_result(self.start(), "unavailable")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 312, in test_s3_b3_show_first_result_then_timeout_and_retry
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 345, in test_s3_c1_orders_by_known_total_and_preserves_additional_fees
+    body = self.await_result(self.start(), "ready")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 381, in test_s3_c2_compares_offers_from_different_source_currencies
+    body = self.await_result(self.start(), "ready", currency="EUR")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 360, in test_s3_c2_eur_conversion_and_expired_rate_fallback
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 396, in test_s3_c3_displays_only_verifiable_discount
+    body = self.await_result(self.start(), "ready")
+                             ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 402, in test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 429, in test_s3_d2_new_change_requires_a_new_confirmation
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 455, in test_s3_d2_sold_out_and_recheck_failure_block_redirect
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 471, in test_s3_d2_timed_out_confirmation_does_not_redirect
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+======================================================================
+FAIL: test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 484, in test_s3_d3_internal_references_hidden_and_choice_bound_to_session
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 188, in start
+    body = self.payload(response, 202)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_flights.py", line 183, in payload
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-005'
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.800s
+
+FAILED (failures=17)
+exit code: 1
+
+$ .venv/bin/python -m compileall -q backend
+stdout:
+stderr:
+exit code: 0
+
+$ git diff --check
+stdout:
+stderr:
+exit code: 0
