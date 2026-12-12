@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from backend.web import excursion_views, ground_views, hotel_views, order_views, tour_views, views
+from backend.web import excursion_views, ground_views, hotel_views, idea_views, order_views, tour_views, views
 
 
 urlpatterns = [
@@ -46,4 +46,6 @@ urlpatterns = [
     path("orders/<str:order>/pay/", order_views.order_pay, name="order_pay"),
     path("orders/<str:order>/reconcile/", order_views.order_reconcile, name="order_reconcile"),
     path("orders/<str:order>/cancel/", order_views.order_cancel, name="order_cancel"),
+    path("ideas/", idea_views.pending_idea, name="idea_list"),
+    path("ideas/<slug:idea>/", idea_views.pending_idea, name="idea_detail"),
 ]

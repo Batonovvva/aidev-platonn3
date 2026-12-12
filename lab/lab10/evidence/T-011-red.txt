@@ -1,0 +1,460 @@
+T-011 RED — гостевой каталог и карточка идей
+База: ec14a51. Django test client, изолированная SQLite и синтетические записи.
+Ожидаемо: 12 расхождений на минимальных маршрутах, 120 прежних тестов проходят.
+
+$ .venv/bin/python -m unittest discover -s backend/tests -p 'test_mvp_s9*.py' -v
+test_browser_card_shows_disclaimers_and_search_actions (test_mvp_s9_ideas.IdeaAcceptanceTests.test_browser_card_shows_disclaimers_and_search_actions) ... FAIL
+test_card_has_public_metadata_itinerary_and_approximate_budget (test_mvp_s9_ideas.IdeaAcceptanceTests.test_card_has_public_metadata_itinerary_and_approximate_budget) ... FAIL
+test_empty_filter_replies_with_reset (test_mvp_s9_ideas.IdeaAcceptanceTests.test_empty_filter_replies_with_reset) ... FAIL
+test_filters_apply_together_and_include_duration_boundary (test_mvp_s9_ideas.IdeaAcceptanceTests.test_filters_apply_together_and_include_duration_boundary) ... FAIL
+test_guest_catalogue_lists_only_published_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_catalogue_lists_only_published_ideas) ... FAIL
+test_guest_reaches_all_search_sections_from_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_reaches_all_search_sections_from_ideas) ... FAIL
+test_idea_links_prefill_native_search_forms_without_submitting (test_mvp_s9_ideas.IdeaAcceptanceTests.test_idea_links_prefill_native_search_forms_without_submitting) ... FAIL
+test_invalid_duration_is_distinct_from_empty_result (test_mvp_s9_ideas.IdeaAcceptanceTests.test_invalid_duration_is_distinct_from_empty_result) ... FAIL
+test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) ...
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='withdrawn-idea') ... FAIL
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='draft-idea') ... FAIL
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='unknown-idea') ... FAIL
+test_read_failure_offers_retry_with_the_same_filters (test_mvp_s9_ideas.IdeaAcceptanceTests.test_read_failure_offers_retry_with_the_same_filters) ... FAIL
+
+======================================================================
+FAIL: test_browser_card_shows_disclaimers_and_search_actions (test_mvp_s9_ideas.IdeaAcceptanceTests.test_browser_card_shows_disclaimers_and_search_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 98, in test_browser_card_shows_disclaimers_and_search_actions
+    self.assertEqual(response.status_code, 200, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_card_has_public_metadata_itinerary_and_approximate_budget (test_mvp_s9_ideas.IdeaAcceptanceTests.test_card_has_public_metadata_itinerary_and_approximate_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 87, in test_card_has_public_metadata_itinerary_and_approximate_budget
+    result = self.get_json(CATALOG + SLUG + "/")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_empty_filter_replies_with_reset (test_mvp_s9_ideas.IdeaAcceptanceTests.test_empty_filter_replies_with_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 141, in test_empty_filter_replies_with_reset
+    result = self.get_json(CATALOG, destination="неизвестное направление")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_filters_apply_together_and_include_duration_boundary (test_mvp_s9_ideas.IdeaAcceptanceTests.test_filters_apply_together_and_include_duration_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 75, in test_filters_apply_together_and_include_duration_boundary
+    result = self.get_json(CATALOG, destination="стамбул", season="ЗИМА", max_days=3, theme="ГОРОД")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_guest_catalogue_lists_only_published_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_catalogue_lists_only_published_ideas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 66, in test_guest_catalogue_lists_only_published_ideas
+    result = self.get_json(CATALOG)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_guest_reaches_all_search_sections_from_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_reaches_all_search_sections_from_ideas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 130, in test_guest_reaches_all_search_sections_from_ideas
+    self.assertEqual(response.status_code, 200, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_idea_links_prefill_native_search_forms_without_submitting (test_mvp_s9_ideas.IdeaAcceptanceTests.test_idea_links_prefill_native_search_forms_without_submitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 105, in test_idea_links_prefill_native_search_forms_without_submitting
+    result = self.get_json(CATALOG + SLUG + "/")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_invalid_duration_is_distinct_from_empty_result (test_mvp_s9_ideas.IdeaAcceptanceTests.test_invalid_duration_is_distinct_from_empty_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 151, in test_invalid_duration_is_distinct_from_empty_result
+    result = self.get_json(CATALOG, 400, max_days="0")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='withdrawn-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='draft-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='unknown-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_read_failure_offers_retry_with_the_same_filters (test_mvp_s9_ideas.IdeaAcceptanceTests.test_read_failure_offers_retry_with_the_same_filters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 169, in test_read_failure_offers_retry_with_the_same_filters
+    self.assertEqual(response.status_code, 503, response.content[:200])
+AssertionError: 501 != 503 : b'T-011'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.095s
+
+FAILED (failures=12)
+exit code: 1
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_handles_an_error_while_creating_demo_offers (test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... ok
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... ok
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... ok
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ... ok
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... ok
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... ok
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... ok
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... ok
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... ok
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... ok
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... ok
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... ok
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... ok
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... ok
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... ok
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... ok
+test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration) ... ok
+test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices) ... ok
+test_s4_a1_missing_rating_is_not_manufactured (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_missing_rating_is_not_manufactured) ... ok
+test_s4_a1_request_and_card_for_multiple_rooms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_request_and_card_for_multiple_rooms) ... ok
+test_s4_a1_russian_form_and_csrf_protected_browser_submission (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_russian_form_and_csrf_protected_browser_submission) ... ok
+test_s4_a2_invalid_dates_and_counts_do_not_call_partners (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a2_invalid_dates_and_counts_do_not_call_partners) ... ok
+test_s4_b1_only_explicit_mappings_join_two_partner_offers (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b1_only_explicit_mappings_join_two_partner_offers) ... ok
+test_s4_b2_convert_for_comparison_keep_original_and_rate (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_convert_for_comparison_keep_original_and_rate) ... ok
+test_s4_b2_only_verifiable_discounts_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_only_verifiable_discounts_are_displayed) ... ok
+test_s4_b2_price_order_and_each_tariffs_terms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_price_order_and_each_tariffs_terms) ... ok
+test_s4_b3_handoff_opens_only_the_chosen_tariff (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_handoff_opens_only_the_chosen_tariff) ... ok
+test_s4_b3_partner_loses_availability_after_user_sees_quote (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_partner_loses_availability_after_user_sees_quote) ... ok
+test_s4_b3_price_changes_require_fresh_confirmation (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_price_changes_require_fresh_confirmation) ... ok
+test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed) ... ok
+test_s4_b4_partial_failure_empty_and_retry_preserve_criteria (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_partial_failure_empty_and_retry_preserve_criteria) ... ok
+test_s4_b4_results_and_selection_are_not_shared_between_guests (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_results_and_selection_are_not_shared_between_guests) ... ok
+test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf) ... ok
+test_s5_a1_cards_show_shared_and_transport_specific_fields (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_cards_show_shared_and_transport_specific_fields) ... ok
+test_s5_a1_currency_conversion_retains_source_price (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_currency_conversion_retains_source_price) ... ok
+test_s5_a1_partner_queries_and_sorted_train_and_bus_results (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_partner_queries_and_sorted_train_and_bus_results) ... ok
+test_s5_a1_unverifiable_discount_is_not_displayed (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_unverifiable_discount_is_not_displayed) ... ok
+test_s5_a2_browser_filters_are_relevant_to_trains_and_buses (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_browser_filters_are_relevant_to_trains_and_buses) ... ok
+test_s5_a2_filters_use_local_departure_and_combine (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_filters_use_local_departure_and_combine) ... ok
+test_s5_a3_invalid_fields_preserve_input_and_skip_partners (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a3_invalid_fields_preserve_input_and_skip_partners) ... ok
+test_s5_b1_sold_out_blocks_confirmed_redirect (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_sold_out_blocks_confirmed_redirect) ... ok
+test_s5_b1_train_price_change_requires_fresh_confirmation (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_train_price_change_requires_fresh_confirmation) ... ok
+test_s5_b1_warning_and_redirect_open_the_selected_bus (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_warning_and_redirect_open_the_selected_bus) ... ok
+test_s5_b2_all_outage_is_distinct_from_empty_search (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_all_outage_is_distinct_from_empty_search) ... ok
+test_s5_b2_other_session_cannot_access_route_or_handoff (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_other_session_cannot_access_route_or_handoff) ... ok
+test_s5_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_partial_failure_and_empty_retry_keep_input) ... ok
+test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf) ... ok
+test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group) ... ok
+test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration) ... ok
+test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section) ... ok
+test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined) ... ok
+test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total) ... ok
+test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies) ... ok
+test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree) ... ok
+test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate) ... ok
+test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used) ... ok
+test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) ... ok
+test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group) ... ok
+test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation) ... ok
+test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour) ... ok
+test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search) ... ok
+test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff) ... ok
+test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input) ... ok
+test_s7_a1_browser_catalog_shows_relevant_controls (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_browser_catalog_shows_relevant_controls) ... ok
+test_s7_a1_city_and_country_filters_match_without_case (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_city_and_country_filters_match_without_case) ... ok
+test_s7_a1_guest_catalog_shows_public_summary_and_nearest_session (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_guest_catalog_shows_public_summary_and_nearest_session) ... ok
+test_s7_a2_date_filter_uses_local_session_date (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a2_date_filter_uses_local_session_date) ... ok
+test_s7_a2_filters_work_independently_and_in_combination (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a2_filters_work_independently_and_in_combination) ... ok
+test_s7_a3_card_shows_program_location_terms_and_all_sessions (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a3_card_shows_program_location_terms_and_all_sessions) ... ok
+test_s7_a3_known_mandatory_fee_and_unknown_extra_are_separate (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a3_known_mandatory_fee_and_unknown_extra_are_separate) ... ok
+test_s7_b1_catalog_and_card_distinguish_absent_sessions (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_catalog_and_card_distinguish_absent_sessions) ... ok
+test_s7_b1_nearest_available_session_excludes_past_and_sold_out (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_nearest_available_session_excludes_past_and_sold_out) ... ok
+test_s7_b1_outage_retries_with_same_filters_and_empty_is_success (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_outage_retries_with_same_filters_and_empty_is_success) ... ok
+test_s7_b2_expired_rate_preserves_source_prices_and_reports_filter (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_expired_rate_preserves_source_prices_and_reports_filter) ... ok
+test_s7_b2_filter_uses_rounded_per_person_price_in_display_currency (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_filter_uses_rounded_per_person_price_in_display_currency) ... ok
+test_s7_b2_only_verifiable_session_discount_is_visible (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_only_verifiable_session_discount_is_visible) ... ok
+test_s7_b3_internal_supplier_refs_never_appear_in_guest_responses (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b3_internal_supplier_refs_never_appear_in_guest_responses) ... ok
+test_s7_b3_plain_public_not_found_and_sanitized_errors (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b3_plain_public_not_found_and_sanitized_errors) ... ok
+test_at_exact_limit_cancellation_previews_and_refunds_once (test_mvp_s8_orders.OrderAcceptanceTests.test_at_exact_limit_cancellation_previews_and_refunds_once) ... order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=2f3e8f66-2543-4c4d-b0be-12b05a887701 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=e918cec4-8e2e-48d7-8f8b-e236e8a2d412 operation=b58d8659-02d8-45d5-abec-62b662e3e71e actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=2823dacf-e9a8-4e50-bd02-93fbb79c6a40 operation=b58d8659-02d8-45d5-abec-62b662e3e71e actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=c58eea91-da0b-4db8-ad77-de550f3691c8 operation=777f64ab-f809-4820-953e-9c4df8fa84a3 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=01832c66-e083-467d-8b93-c1676516b7a1 operation=7b1b2b52-9276-4745-963b-35b936e34cee actor=user result=cancelling time=2027-01-28T10:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=da8ccb7b-75be-498c-a01d-5cf74bd74b14 operation=7b1b2b52-9276-4745-963b-35b936e34cee actor=system result=cancelled time=2027-01-28T10:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=d6b5335c-a3be-4502-9604-fa1ab4bb8943 operation=313218db-f5f5-40f0-a6d6-964ac30ea80a actor=system result=refunding time=2027-01-28T10:00:00+03:00
+order=98151d9d-9fae-4e64-a0e7-9897fd00e22e event=d140649b-368e-4b7e-8127-7b07ef766190 operation=313218db-f5f5-40f0-a6d6-964ac30ea80a actor=system result=refunded time=2027-01-28T10:00:00+03:00
+ok
+test_booking_audit_records_result_without_participant_names_or_email (test_mvp_s8_orders.OrderAcceptanceTests.test_booking_audit_records_result_without_participant_names_or_email) ... order=3ec0be1b-e311-4533-928b-9b9376d426e7 event=0661719a-29bc-41bf-8fd8-1c5fe457ab4c operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=3ec0be1b-e311-4533-928b-9b9376d426e7 event=1704e53c-d279-4c17-9c89-f7b7968b9090 operation=18221e5d-7a70-418e-b8fa-35f13ca756c3 actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_browser_can_start_checkout_from_the_excursion_card (test_mvp_s8_orders.OrderAcceptanceTests.test_browser_can_start_checkout_from_the_excursion_card) ... ok
+test_cancellation_rejects_stale_preview_and_recalculates_zero (test_mvp_s8_orders.OrderAcceptanceTests.test_cancellation_rejects_stale_preview_and_recalculates_zero) ... order=51677322-6bce-4c58-9923-6e1c53fe652e event=57c1724a-37b6-46ae-bba7-30259de7ff48 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=51677322-6bce-4c58-9923-6e1c53fe652e event=c6d99751-29df-469e-836e-1b059d52ead3 operation=0244ce4c-116d-4abe-ad0f-c9ad81024b10 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=51677322-6bce-4c58-9923-6e1c53fe652e event=95088db3-34ef-403e-a2fa-463910ae927e operation=0244ce4c-116d-4abe-ad0f-c9ad81024b10 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=51677322-6bce-4c58-9923-6e1c53fe652e event=281d5168-2436-44e2-91ee-da1c3c384dda operation=f2ca5f26-72ac-44fe-abfa-e65e3fb88d65 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+order=51677322-6bce-4c58-9923-6e1c53fe652e event=f14d5277-e883-47ec-9652-b71889aa7692 operation=a9ff0ede-628a-4d67-b810-0a427cbd4947 actor=user result=cancelling time=2027-01-28T10:00:01+03:00
+order=51677322-6bce-4c58-9923-6e1c53fe652e event=f7f3528a-8051-42df-be93-f71eea0a4d0d operation=a9ff0ede-628a-4d67-b810-0a427cbd4947 actor=system result=cancelled time=2027-01-28T10:00:01+03:00
+ok
+test_checkout_validates_participants_and_consent_and_creates_once (test_mvp_s8_orders.OrderAcceptanceTests.test_checkout_validates_participants_and_consent_and_creates_once) ... order=38b99f8d-354b-4d90-940a-fc445c990edd event=c2cf8936-0449-4210-84a5-c02c8d048e8f operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+ok
+test_guest_requires_login_and_registration_verifies_address (test_mvp_s8_orders.OrderAcceptanceTests.test_guest_requires_login_and_registration_verifies_address) ... ok
+test_lost_http_replies_reconcile_existing_payment_and_booking (test_mvp_s8_orders.OrderAcceptanceTests.test_lost_http_replies_reconcile_existing_payment_and_booking) ... order=d2519ae8-d496-4816-8b0e-2f91a5b5d26b event=310915dc-234f-4d20-a623-d3d8efb3c09c operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=d2519ae8-d496-4816-8b0e-2f91a5b5d26b event=2cf7f7df-80ea-44cc-af17-be4305373d15 operation=42b54d8b-3097-4b27-8fef-5eeff50f3b99 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=d2519ae8-d496-4816-8b0e-2f91a5b5d26b event=e959b487-51c8-48c8-85af-d2d8d2990a94 operation=42b54d8b-3097-4b27-8fef-5eeff50f3b99 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=d2519ae8-d496-4816-8b0e-2f91a5b5d26b event=c1cc9782-c447-42e0-9ca4-9a349c9fefc4 operation=f9a34a7c-caa4-4794-96c2-89c750b17b29 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_owner_only_can_view_pay_and_cancel (test_mvp_s8_orders.OrderAcceptanceTests.test_owner_only_can_view_pay_and_cancel) ... order=a7ff6847-f54e-4e30-99b4-2bf17661b678 event=5a898e87-9bdd-4c20-a101-afc8c587ab3f operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=a7ff6847-f54e-4e30-99b4-2bf17661b678 event=eb251b92-0fc1-4c96-9cd3-80a231d4f6ce operation=f6d4615b-0de9-487d-8c8a-e82ce9f3ad53 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=a7ff6847-f54e-4e30-99b4-2bf17661b678 event=e6007565-3c63-462c-9dc2-afa9d5277885 operation=f6d4615b-0de9-487d-8c8a-e82ce9f3ad53 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=a7ff6847-f54e-4e30-99b4-2bf17661b678 event=8ebe8f13-f9e7-41ca-a4fc-6af0bba4c8d8 operation=f1968967-405c-4709-b8ad-5df86b591a9a actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_paid_supplier_pending_then_confirms (test_mvp_s8_orders.OrderAcceptanceTests.test_paid_supplier_pending_then_confirms) ... order=af29293e-ba43-458e-8bc9-7dde33fdc146 event=1acf0558-477e-411b-9479-d96439cdc3a1 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=af29293e-ba43-458e-8bc9-7dde33fdc146 event=efe1d91e-b010-41dc-bb5a-4cb30e226626 operation=1dd8f892-9961-45bb-b234-37e3a315b4c4 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=af29293e-ba43-458e-8bc9-7dde33fdc146 event=6e6cd4f1-18de-4ea6-a394-d77cdd7ebb88 operation=1dd8f892-9961-45bb-b234-37e3a315b4c4 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=af29293e-ba43-458e-8bc9-7dde33fdc146 event=70b921cc-bc09-4e8b-b6c3-d77671b94986 operation=96c39245-3cd0-4268-83f7-ae2f9bc65d4c actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_paid_supplier_pending_then_fails_and_refunds_once (test_mvp_s8_orders.OrderAcceptanceTests.test_paid_supplier_pending_then_fails_and_refunds_once) ... order=ae238b13-889e-4541-af7a-5dff4b52e661 event=420cd637-167f-4c1e-bb25-d6a5736b1012 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=ae238b13-889e-4541-af7a-5dff4b52e661 event=ea5c243f-f4b1-49b3-9e39-1e1b510926d1 operation=ba4f1fe4-6a5e-44a0-bb1f-3648d2b78672 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=ae238b13-889e-4541-af7a-5dff4b52e661 event=5fc47fd1-dc74-4c27-8903-75fd5995e671 operation=ba4f1fe4-6a5e-44a0-bb1f-3648d2b78672 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=ae238b13-889e-4541-af7a-5dff4b52e661 event=4b9642be-cab0-4558-aa02-9722fe92fbb2 operation=3d8adff5-7f7f-4eeb-8377-dd7327237375 actor=system result=refunding time=2027-01-28T09:00:00+03:00
+order=ae238b13-889e-4541-af7a-5dff4b52e661 event=4f1effc5-da56-469b-be0c-b89f12143cac operation=3d8adff5-7f7f-4eeb-8377-dd7327237375 actor=system result=refunded time=2027-01-28T09:00:00+03:00
+ok
+test_payment_and_supplier_must_both_confirm (test_mvp_s8_orders.OrderAcceptanceTests.test_payment_and_supplier_must_both_confirm) ... order=6bdc137e-8eb1-46de-bd86-0c34cca0109b event=52f9e974-9f8c-47af-ba12-1763068a97ca operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=6bdc137e-8eb1-46de-bd86-0c34cca0109b event=46e9e0ee-796c-410a-9b8d-85e57e7536ee operation=269a15de-d837-4032-b5ca-b126aada2f7f actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=6bdc137e-8eb1-46de-bd86-0c34cca0109b event=e8cd1400-83d3-4916-a263-a051bce160d1 operation=269a15de-d837-4032-b5ca-b126aada2f7f actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=6bdc137e-8eb1-46de-bd86-0c34cca0109b event=50fb4678-6035-4741-99ac-ad029f8f05a5 operation=2ff6a19a-8e4c-4bba-ab2f-e7f34e4d796b actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_payment_decline_can_retry_once_without_duplicate_order (test_mvp_s8_orders.OrderAcceptanceTests.test_payment_decline_can_retry_once_without_duplicate_order) ... order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=66d51d16-49af-453a-b221-6ced4dd8faef operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=10df19a0-c456-465c-8bd4-68225c625f60 operation=de1a8dc3-3c65-493d-b9ce-8403adf3be12 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=119f4584-0e42-49f1-bd64-05b3c4c602c3 operation=de1a8dc3-3c65-493d-b9ce-8403adf3be12 actor=system result=payment_failed time=2027-01-28T09:00:00+03:00
+order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=53639bb1-4db2-42ec-bb84-7cdcc0bbcf01 operation=d6f1cab3-a703-4276-a626-33dd205166ab actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=20f1b867-80b9-4363-89cf-c1ec5a345850 operation=d6f1cab3-a703-4276-a626-33dd205166ab actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=849be4c0-b78a-4179-bc68-3d6b90dd8f5d event=c10f6f6d-9690-404a-93e9-0a3bc04bac50 operation=8e710749-e7cc-46f1-a17a-63a85d221cd0 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_sold_out_charges_nothing (test_mvp_s8_orders.OrderAcceptanceTests.test_sold_out_charges_nothing) ... order=bf114402-e124-441b-a082-34dc3a9953c0 event=f0bc1fd7-6e63-4ce1-b41b-c6de381ab361 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+ok
+test_supplier_price_change_requires_confirming_the_new_amount (test_mvp_s8_orders.OrderAcceptanceTests.test_supplier_price_change_requires_confirming_the_new_amount) ... order=684c6508-cd3e-4e84-9a8c-da2a1f9eb54e event=b52ca360-df0c-4638-9a73-44fc730d7fe5 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=684c6508-cd3e-4e84-9a8c-da2a1f9eb54e event=80871215-221a-4437-8dda-3e8bfb59e133 operation= actor=user result=changed time=2027-01-28T09:00:00+03:00
+order=684c6508-cd3e-4e84-9a8c-da2a1f9eb54e event=92fc09c3-19cf-4890-964c-552d2815267f operation=02b72cd5-71f3-41cd-8f27-e65c75c46229 actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_wrong_payment_amount_cannot_confirm_the_order (test_mvp_s8_orders.OrderAcceptanceTests.test_wrong_payment_amount_cannot_confirm_the_order) ... order=72f4ff41-1805-4ea0-874e-822aae50a185 event=e013119b-2357-426d-9a10-ae122037cbad operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=72f4ff41-1805-4ea0-874e-822aae50a185 event=a1a62c59-31cf-43d2-b85c-aa1bcae58a8f operation=e62bbbaf-96ff-40ee-8722-1522ba013f7d actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_browser_card_shows_disclaimers_and_search_actions (test_mvp_s9_ideas.IdeaAcceptanceTests.test_browser_card_shows_disclaimers_and_search_actions) ... FAIL
+test_card_has_public_metadata_itinerary_and_approximate_budget (test_mvp_s9_ideas.IdeaAcceptanceTests.test_card_has_public_metadata_itinerary_and_approximate_budget) ... FAIL
+test_empty_filter_replies_with_reset (test_mvp_s9_ideas.IdeaAcceptanceTests.test_empty_filter_replies_with_reset) ... FAIL
+test_filters_apply_together_and_include_duration_boundary (test_mvp_s9_ideas.IdeaAcceptanceTests.test_filters_apply_together_and_include_duration_boundary) ... FAIL
+test_guest_catalogue_lists_only_published_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_catalogue_lists_only_published_ideas) ... FAIL
+test_guest_reaches_all_search_sections_from_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_reaches_all_search_sections_from_ideas) ... FAIL
+test_idea_links_prefill_native_search_forms_without_submitting (test_mvp_s9_ideas.IdeaAcceptanceTests.test_idea_links_prefill_native_search_forms_without_submitting) ... FAIL
+test_invalid_duration_is_distinct_from_empty_result (test_mvp_s9_ideas.IdeaAcceptanceTests.test_invalid_duration_is_distinct_from_empty_result) ... FAIL
+test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) ...
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='withdrawn-idea') ... FAIL
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='draft-idea') ... FAIL
+  test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='unknown-idea') ... FAIL
+test_read_failure_offers_retry_with_the_same_filters (test_mvp_s9_ideas.IdeaAcceptanceTests.test_read_failure_offers_retry_with_the_same_filters) ... FAIL
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+======================================================================
+FAIL: test_browser_card_shows_disclaimers_and_search_actions (test_mvp_s9_ideas.IdeaAcceptanceTests.test_browser_card_shows_disclaimers_and_search_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 98, in test_browser_card_shows_disclaimers_and_search_actions
+    self.assertEqual(response.status_code, 200, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_card_has_public_metadata_itinerary_and_approximate_budget (test_mvp_s9_ideas.IdeaAcceptanceTests.test_card_has_public_metadata_itinerary_and_approximate_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 87, in test_card_has_public_metadata_itinerary_and_approximate_budget
+    result = self.get_json(CATALOG + SLUG + "/")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_empty_filter_replies_with_reset (test_mvp_s9_ideas.IdeaAcceptanceTests.test_empty_filter_replies_with_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 141, in test_empty_filter_replies_with_reset
+    result = self.get_json(CATALOG, destination="неизвестное направление")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_filters_apply_together_and_include_duration_boundary (test_mvp_s9_ideas.IdeaAcceptanceTests.test_filters_apply_together_and_include_duration_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 75, in test_filters_apply_together_and_include_duration_boundary
+    result = self.get_json(CATALOG, destination="стамбул", season="ЗИМА", max_days=3, theme="ГОРОД")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_guest_catalogue_lists_only_published_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_catalogue_lists_only_published_ideas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 66, in test_guest_catalogue_lists_only_published_ideas
+    result = self.get_json(CATALOG)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_guest_reaches_all_search_sections_from_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_reaches_all_search_sections_from_ideas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 130, in test_guest_reaches_all_search_sections_from_ideas
+    self.assertEqual(response.status_code, 200, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_idea_links_prefill_native_search_forms_without_submitting (test_mvp_s9_ideas.IdeaAcceptanceTests.test_idea_links_prefill_native_search_forms_without_submitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 105, in test_idea_links_prefill_native_search_forms_without_submitting
+    result = self.get_json(CATALOG + SLUG + "/")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 200 : b'T-011'
+
+======================================================================
+FAIL: test_invalid_duration_is_distinct_from_empty_result (test_mvp_s9_ideas.IdeaAcceptanceTests.test_invalid_duration_is_distinct_from_empty_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 151, in test_invalid_duration_is_distinct_from_empty_result
+    result = self.get_json(CATALOG, 400, max_days="0")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 62, in get_json
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='withdrawn-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='draft-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) (slug='unknown-idea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 159, in test_nonpublic_and_unknown_ideas_share_the_unavailable_page
+    self.assertEqual(response.status_code, 404, response.content[:200])
+AssertionError: 501 != 404 : b'T-011'
+
+======================================================================
+FAIL: test_read_failure_offers_retry_with_the_same_filters (test_mvp_s9_ideas.IdeaAcceptanceTests.test_read_failure_offers_retry_with_the_same_filters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s9_ideas.py", line 169, in test_read_failure_offers_retry_with_the_same_filters
+    self.assertEqual(response.status_code, 503, response.content[:200])
+AssertionError: 501 != 503 : b'T-011'
+
+----------------------------------------------------------------------
+Ran 130 tests in 13.667s
+
+FAILED (failures=12)
+exit code: 1
+
+$ .venv/bin/python -m django check --settings=backend.web.settings
+System check identified no issues (0 silenced).
+exit code: 0
+
+$ .venv/bin/python -m django makemigrations --check --dry-run --settings=backend.web.settings
+No changes detected
+exit code: 0
+
+$ .venv/bin/python -m compileall -q backend
+exit code: 0
+
+$ git diff --check
+exit code: 0
+
+$ git diff --exit-code ec14a51 -- backend/tests
+exit code: 0

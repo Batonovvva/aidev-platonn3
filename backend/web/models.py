@@ -100,3 +100,30 @@ class OrderEvent(models.Model):
     occurred_at = models.DateTimeField()
     notice = models.CharField(max_length=16, blank=True)
     sent_at = models.DateTimeField(null=True)
+
+
+class Idea(models.Model):
+    """Stored idea and the fields allowed in its published presentation."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Черновик"
+        PUBLISHED = "published", "Опубликована"
+        WITHDRAWN = "withdrawn", "Снята"
+
+    slug = models.SlugField(max_length=100, unique=True)
+    author = models.ForeignKey(Account, on_delete=models.PROTECT)
+    author_name = models.CharField(max_length=100)
+    author_verified_guide = models.BooleanField(default=False)
+    title = models.CharField(max_length=250)
+    description = models.TextField()
+    destination = models.CharField(max_length=100)
+    season = models.CharField(max_length=30)
+    duration_days = models.PositiveSmallIntegerField()
+    theme = models.CharField(max_length=100)
+    itinerary = models.JSONField(default=list)
+    images = models.JSONField(default=list)
+    budget_minor = models.PositiveBigIntegerField()
+    currency = models.CharField(max_length=3)
+    search_parameters = models.JSONField(default=dict)
+    updated_at = models.DateTimeField()
+    status = models.CharField(max_length=20, choices=Status, default=Status.DRAFT)
