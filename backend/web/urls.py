@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from backend.web import excursion_views, ground_views, hotel_views, idea_views, order_views, tour_views, views
+from backend.web import excursion_views, ground_views, hotel_views, idea_views, order_views, publication_views, tour_views, views
 
 
 urlpatterns = [
@@ -47,5 +47,18 @@ urlpatterns = [
     path("orders/<str:order>/reconcile/", order_views.order_reconcile, name="order_reconcile"),
     path("orders/<str:order>/cancel/", order_views.order_cancel, name="order_cancel"),
     path("ideas/", idea_views.idea_list, name="idea_list"),
+    path("ideas/mine/", publication_views.pending_publication, name="my_ideas"),
+    path("ideas/mine/<slug:idea>/", publication_views.pending_publication, name="my_idea"),
+    path("ideas/mine/<slug:idea>/submit/", publication_views.pending_publication, name="submit_idea"),
+    path("ideas/media/<str:key>/", publication_views.pending_publication, name="idea_media"),
+    path("moderation/ideas/", publication_views.pending_publication, name="moderation_queue"),
+    path("moderation/ideas/<slug:idea>/", publication_views.pending_publication, name="moderation_idea"),
+    path("moderation/ideas/<slug:idea>/decision/", publication_views.pending_publication, name="moderation_decision"),
+    path("moderation/editorial/", publication_views.pending_publication, name="editorial_ideas"),
+    path("moderation/editorial/<slug:idea>/", publication_views.pending_publication, name="editorial_idea"),
+    path("management/accounts/", publication_views.pending_publication, name="managed_accounts"),
+    path("management/accounts/<str:key>/", publication_views.pending_publication, name="manage_account"),
+    path("management/ideas/<slug:idea>/block/", publication_views.pending_publication, name="block_idea"),
+    path("management/audit/", publication_views.pending_publication, name="publication_audit"),
     path("ideas/<slug:idea>/", idea_views.idea_card, name="idea_detail"),
 ]

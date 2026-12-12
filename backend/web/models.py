@@ -127,3 +127,13 @@ class Idea(models.Model):
     search_parameters = models.JSONField(default=dict)
     updated_at = models.DateTimeField()
     status = models.CharField(max_length=20, choices=Status, default=Status.DRAFT)
+
+
+class StaffAuthenticator(models.Model):
+    """Second-factor credential and replay protection for a loopback account."""
+
+    account = models.OneToOneField(Account, on_delete=models.CASCADE)
+    secret = models.CharField(max_length=128)
+    last_counter = models.BigIntegerField(default=-1)
+    failed_attempts = models.PositiveSmallIntegerField(default=0)
+    blocked_until = models.DateTimeField(null=True)
