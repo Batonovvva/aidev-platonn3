@@ -1,8 +1,13 @@
 """Web routes for the metasearch slices."""
 
+from django.http import HttpResponse
 from django.urls import path
 
 from backend.web import hotel_views, views
+
+
+def pending_ground(request, **route_values):
+    return HttpResponse("T-007", status=501)
 
 
 urlpatterns = [
@@ -21,4 +26,11 @@ urlpatterns = [
     path("hotels/search/<str:search>/hotel/<str:hotel>/", hotel_views.hotel_card, name="hotel_card"),
     path("hotels/search/<str:search>/offer/<str:selection>/handoff/",
          hotel_views.hotel_handoff, name="hotel_handoff"),
+    path("ground/", pending_ground, name="ground_form"),
+    path("ground/search/", pending_ground, name="ground_start"),
+    path("ground/search/<str:search>/", pending_ground, name="ground_results"),
+    path("ground/search/<str:search>/retry/", pending_ground, name="ground_retry"),
+    path("ground/search/<str:search>/offer/<str:selection>/", pending_ground, name="ground_card"),
+    path("ground/search/<str:search>/offer/<str:selection>/handoff/",
+         pending_ground, name="ground_handoff"),
 ]
