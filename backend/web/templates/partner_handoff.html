@@ -55,7 +55,14 @@
       line('Цена партнёра: ' + money(price.original_total_minor, price.original_currency));
       line(rateLabel(price.rate));
     }
-    if (terms?.room_type) {
+    if (terms?.included_services) {
+      line('Цена за всю группу · Путешественники: ' + terms.travelers);
+      line('Выезд: ' + terms.start_date + ' · Длительность: ' + terms.duration_days + ' дн.');
+      line(terms.transport + ' · ' + terms.accommodation + ' · Категория отеля: ' +
+        terms.hotel_category + ' · ' + terms.meal);
+      for (const service of terms.included_services) line('Включено: ' + service);
+      if (terms.cancellation) line(terms.cancellation);
+    } else if (terms?.room_type) {
       line(terms.room_type + ' · ' + terms.meal);
       if (terms.cancellation) line(terms.cancellation);
     } else if (terms?.transport) {

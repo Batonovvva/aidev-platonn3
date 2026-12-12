@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Результаты поиска туров · TPS{% endblock %}
+{% block content %}
+  <div class="actions">
+    <h1>{{ criteria.origin }} → {{ criteria.destination }}</h1>
+    <a href="{{ edit_url }}">Изменить</a>
+  </div>
+  <p>{% if criteria.start_from %}{{ criteria.start_from }} — {{ criteria.start_to }} · {% endif %}
+    {% if criteria.duration_days %}{{ criteria.duration_days }} дн. · {% endif %}
+    Путешественники: {{ criteria.travelers }}</p>
+  <form class="panel" id="filters">
+    <div class="grid">
+      <div><label for="date_from">Дата выезда от</label><input id="date_from" name="date_from" type="date" value="{{ filters.date_from }}"></div>
+      <div><label for="date_to">Дата выезда до</label><input id="date_to" name="date_to" type="date" value="{{ filters.date_to }}"></div>
+      <div><label for="duration_days">Длительность, дней</label><input id="duration_days" name="duration_days" type="number" min="1" value="{{ filters.duration_days }}"></div>
+      <div><label for="meal">Питание</label><input id="meal" name="meal" value="{{ filters.meal }}"></div>
+      <div><label for="hotel_category">Категория отеля</label><input id="hotel_category" name="hotel_category" type="number" min="0" value="{{ filters.hotel_category }}"></div>
+      <div><label for="max_price">Цена за группу до</label><input id="max_price" name="max_price" inputmode="decimal" value="{{ filters.max_price }}"></div>
+      <div><label for="currency">Валюта</label><select id="currency" name="currency">
+        <option value="RUB">₽</option><option value="EUR"{% if filters.currency == 'EUR' %} selected{% endif %}>€</option>
+      </select></div>
+    </div>
+    <div class="actions">
+      <span>По цене</span>
+      <button type="submit">Применить</button>
+      <button type="button" class="secondary" id="reset-filters">Сбросить</button>
+    </div>
+  </form>
+  <p id="result-status" role="status">Загружаем предложения…</p>
+  <p id="price-filter-notice" class="warning" role="status" hidden></p>
+  <ul id="sources"></ul>
+  <div id="offers"></div>
+  <form action="{{ retry_url }}" method="post" id="retry" hidden>
+    {% csrf_token %}
+    <button class="secondary" type="submit">Повторить</button>
+  </form>
+  <noscript><p>Для обновления выдачи включите JavaScript.</p></noscript>
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const filters = document.querySelector('#filters');
+  const statusLine = document.querySelector('#result-status');
+  const notice = document.querySelector('#price-filter-notice');
+  const offers = document.querySelector('#offers');
+  const sources = document.querySelector('#sources');
+  const retry = document.querySelector('#retry');
+
+  function appendText(parent, tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function show(data, query) {
+    offers.replaceChildren();
+    sources.replaceChildren();
+    const waiting = data.sources.some(source => source.state === 'waiting');
+    statusLine.textContent = data.message || (data.offers.length
+      ? 'Найдено предложений: ' + data.offers.length : 'Загружаем предложения…');
+    notice.textContent = data.price_filter_notice || '';
+    notice.hidden = !data.price_filter_notice;
+    for (const source of data.sources) {
+      if (source.state === 'waiting') appendText(sources, 'li', source.name + ' · Загружаем предложения…');
+      if (source.state === 'unavailable') {
+        appendText(sources, 'li', 'Партнёр «' + source.name + '» временно недоступен.'
+          + (data.offers.length ? ' Остальные предложения показаны' : ''));
+      }
+    }
+    for (const offer of data.offers) {
+      const row = document.createElement('article');
+      appendText(row, 'h2', offer.title);
+      appendText(row, 'p', [offer.partner, offer.start_date, offer.duration_days + ' дн.'].join(' · '));
+      appendText(row, 'p', [offer.transport, offer.accommodation, offer.meal].join(' · '));
+      appendText(row, 'strong', money(offer.price.total_minor, offer.price.currency) + ' за всю группу');
+      if (offer.price.rate || offer.price.notice) {
+        appendText(row, 'p', offer.price.notice || rateLabel(offer.price.rate));
+      }
+      appendText(row, 'p', 'обновлено ' + dateTime(offer.updated_at));
+      const link = appendText(row, 'a', 'Подробнее');
+      link.href = 'offer/' + encodeURIComponent(offer.selection) + '/?' + query;
+      offers.append(row);
+    }
+    retry.hidden = !data.sources.some(source => source.state === 'unavailable');
+    return waiting;
+  }
+</script>
+{% include "search_poll.html" %}
+<script>
+  filters.addEventListener('submit', event => {event.preventDefault(); loadResults();});
+  document.querySelector('#reset-filters').addEventListener('click', () => {
+    for (const name of ['date_from', 'date_to', 'duration_days', 'meal', 'hotel_category', 'max_price']) {
+      filters.elements[name].value = '';
+    }
+    loadResults();
+  });
+  loadResults();
+</script>
+{% endblock %}

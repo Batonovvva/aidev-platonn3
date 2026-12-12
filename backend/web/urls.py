@@ -1,13 +1,8 @@
 """Web routes for the metasearch slices."""
 
-from django.http import HttpResponse
 from django.urls import path
 
-from backend.web import ground_views, hotel_views, views
-
-
-def pending_tours(request, **route_values):
-    return HttpResponse("T-008", status=501)
+from backend.web import ground_views, hotel_views, tour_views, views
 
 
 urlpatterns = [
@@ -33,11 +28,11 @@ urlpatterns = [
     path("ground/search/<str:search>/offer/<str:selection>/", ground_views.ground_card, name="ground_card"),
     path("ground/search/<str:search>/offer/<str:selection>/handoff/",
          ground_views.ground_handoff, name="ground_handoff"),
-    path("tours/", pending_tours, name="tour_form"),
-    path("tours/search/", pending_tours, name="tour_start"),
-    path("tours/search/<str:search>/", pending_tours, name="tour_results"),
-    path("tours/search/<str:search>/retry/", pending_tours, name="tour_retry"),
-    path("tours/search/<str:search>/offer/<str:selection>/", pending_tours, name="tour_card"),
+    path("tours/", tour_views.tour_form, name="tour_form"),
+    path("tours/search/", tour_views.tour_start, name="tour_start"),
+    path("tours/search/<str:search>/", tour_views.tour_results, name="tour_results"),
+    path("tours/search/<str:search>/retry/", tour_views.tour_retry, name="tour_retry"),
+    path("tours/search/<str:search>/offer/<str:selection>/", tour_views.tour_card, name="tour_card"),
     path("tours/search/<str:search>/offer/<str:selection>/handoff/",
-         pending_tours, name="tour_handoff"),
+         tour_views.tour_handoff, name="tour_handoff"),
 ]

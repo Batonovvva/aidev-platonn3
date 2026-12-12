@@ -85,13 +85,13 @@ def quote_result(choice):
     return "changed" if changed else "unchanged", updated
 
 
-def quote_details(request, search, choice, present, salt):
+def quote_details(request, search, choice, present, salt, comparison_entries):
     state, entry = quote_result(choice)
     result = {"state": state, "confirmation": None}
     if entry is None:
         return result
     rate = current_rate()
-    currency = comparison_currency([choice.entry, entry], requested_currency(request), rate)
+    currency = comparison_currency([choice.entry, entry, *comparison_entries], requested_currency(request), rate)
     terms = present(choice, entry, currency, rate)
     previous = display_price(choice.entry.offer, currency, rate)
     del terms["updated_at"]
@@ -113,13 +113,13 @@ def same_confirmation(provided, expected, salt):
         return False
 
 
-def handoff_response(request, search, choice, *, present, salt, logger, context):
+def handoff_response(request, search, choice, *, present, salt, logger, context, comparison_entries=()):
     html = as_html(request, default=True)
     status = 200
     if request.method == "GET" and html:
         details = {"state": "checking"}
     else:
-        details = quote_details(request, search, choice, present, salt)
+        details = quote_details(request, search, choice, present, salt, comparison_entries)
     if request.method == "POST":
         submitted = request.POST.get("confirmation", "")
         confirmation = details["confirmation"]
