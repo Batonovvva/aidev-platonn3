@@ -69,7 +69,7 @@ async function checkout(page, mailbox) {
   return page.url();
 }
 
-async function pay(page, outcome, action) {
+async function pay(page, outcome, action, manual = true) {
   await page.getByRole('button', { name: action, exact: true }).click();
   const [partner] = await Promise.all([
     page.waitForEvent('popup'),
@@ -82,7 +82,7 @@ async function pay(page, outcome, action) {
   const outcomeLabel = outcome === 'успех' ? 'Оплата прошла' : 'Оплата отклонена';
   await partner.getByText(outcomeLabel, { exact: true }).waitFor();
   await partner.close();
-  await page.getByRole('button', { name: 'Проверить статус' }).click();
+  if (manual) await page.getByRole('button', { name: 'Проверить статус' }).click();
 }
 
 async function scenario(browser, name, test) {
@@ -98,6 +98,7 @@ async function scenario(browser, name, test) {
   page.on('pageerror', error => errors.push(error.message));
   let partner;
   let web;
+  let worker;
   const startWeb = () => start(['-m', 'django', 'runserver', '127.0.0.1:' + webPort, settings,
     '--noreload'], base + '/excursions/', env);
   try {
@@ -109,7 +110,10 @@ async function scenario(browser, name, test) {
       await stop(web);
       web = await startWeb();
     };
-    await test(page, mailbox, restart);
+    const startWorker = () => {
+      worker = spawn('.venv/bin/python', ['-m', 'django', 'reconcile_orders', settings], { env, stdio: 'ignore' });
+    };
+    await test(page, mailbox, restart, startWorker);
     assert.deepEqual(errors, []);
     console.log('PASS', name, viewport);
   } catch (error) {
@@ -117,6 +121,7 @@ async function scenario(browser, name, test) {
     throw error;
   } finally {
     await page.close();
+    await stop(worker);
     await stop(web);
     await stop(partner);
     rmSync(dir, { recursive: true, force: true });
@@ -168,6 +173,25 @@ async function scenario(browser, name, test) {
       await pay(page, 'успех', 'Подтвердить новую цену');
       await page.getByText('Подтверждён', { exact: true }).waitFor();
       assert.deepEqual(letters(mailbox).map(row => row.event), ['verification', 'changed', 'confirmed']);
+    });
+    await scenario(browser, 'normal', async (page, mailbox, restart, startWorker) => {
+      const orderUrl = await checkout(page, mailbox);
+      await pay(page, 'успех', 'Перейти к оплате', false);
+      await page.goto(base + '/excursions/');
+      await restart();
+      startWorker();
+      const request = page.context().request;
+      let status;
+      for (let attempt = 0; attempt < 30; attempt += 1) {
+        const response = await request.get(orderUrl, { headers: { Accept: 'application/json' } });
+        assert.equal(response.status(), 200);
+        status = (await response.json()).status;
+        if (status === 'confirmed' && letters(mailbox).some(row => row.event === 'confirmed')) break;
+        await new Promise(resolve => setTimeout(resolve, 200));
+      }
+      assert.equal(status, 'confirmed');
+      assert.deepEqual(letters(mailbox).map(row => row.event), ['verification', 'confirmed']);
+      console.log('PASS automatic reconciliation after TPS restart without a browser callback');
     });
     await scenario(browser, 'booking-failed', async (page, mailbox) => {
       await checkout(page, mailbox);

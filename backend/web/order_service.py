@@ -1,6 +1,6 @@
 """Excursion checkout and durable state transitions. HTTP stays outside write transactions."""
 
-from datetime import timedelta
+from datetime import timedelta, timezone
 from hashlib import sha256
 import logging
 from uuid import UUID
@@ -102,6 +102,7 @@ def checkout(owner, slug, item_reader, data):
         order, created = Order.objects.get_or_create(
             owner=owner, checkout_key=key,
             defaults={"checkout_fingerprint": digest, "title": item.title, "starts_at": slot.starts_at,
+                      "starts_at_offset_minutes": slot.starts_at.utcoffset() // timedelta(minutes=1),
                       "excursion_ref": item.supplier_ref, "session_ref": slot.offer.offer_id,
                       "participants": names, "total_minor": price["total_minor"] * len(names),
                       "currency": price["currency"], "rules_version": RULES_VERSION, "consent_at": clock()},
@@ -120,10 +121,11 @@ def replay_checkout(order, digest):
 
 
 def order_payload(order):
+    local_zone = timezone(timedelta(minutes=order.starts_at_offset_minutes))
     return {
         "order": str(order.key), "number": order.number, "status": order.status,
         "status_label": order.get_status_display(), "title": order.title,
-        "starts_at": order.starts_at.isoformat(), "total_minor": order.total_minor,
+        "starts_at": order.starts_at.astimezone(local_zone).isoformat(), "total_minor": order.total_minor,
         "currency": order.currency, "rules_version": order.rules_version, "rules": RULES_TEXT,
         "refund_minor": order.refund_minor, "participants_count": len(order.participants),
     }
@@ -197,14 +199,16 @@ def can_open_payment(order):
 
 def prepare_payment(order, confirmation):
     if not can_open_payment(order):
-        return None
+        return
     if order.starts_at <= clock():
         raise OrderError(409, "Сеанс уже начался. Выберите другое время")
     terms = partners.quote(quote_request(order))
     with transaction.atomic():
         order.refresh_from_db()
         if not can_open_payment(order):
-            return None
+            return
+        if order.starts_at <= clock():
+            raise OrderError(409, "Сеанс уже начался. Выберите другое время")
         if terms is None:
             raise OrderError(409, "На сеансе больше нет мест")
         if any(getattr(order, field) != value for field, value in terms.items()):
@@ -318,9 +322,11 @@ def apply_payment(order, operation, state):
     if state == "failed":
         transition(order, Status.PAYMENT_FAILED, operation)
         return
-    booking = quote_request(order)
-    booking.pop("participants_count")
-    booking |= money(order) | {"participants": order.participants, "rules_version": order.rules_version}
+    booking = {
+        "excursion_ref": order.excursion_ref, "session_ref": order.session_ref,
+        "participants": order.participants, "total_minor": order.total_minor,
+        "currency": order.currency, "rules_version": order.rules_version,
+    }
     intent(order, Kind.BOOKING, booking)
     transition(order, Status.CHECKING, operation)
 

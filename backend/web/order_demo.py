@@ -37,8 +37,13 @@ class OrderDemo:
         with self.lock:
             if key in self.rows[path]:
                 return 200, {} if path == "/mail" else self.rows[path][key]
-            if path == "/supplier/bookings" and self.scenario == "booking-failed":
-                status = "failed"
+            if path == "/supplier/bookings":
+                if self.scenario == "booking-failed":
+                    status = "failed"
+                _, accepted = self.quote(values | {"participants_count": len(values["participants"])})
+                if not accepted.get("available") or any(accepted[field] != values[field]
+                                                         for field in ("total_minor", "currency", "rules_version")):
+                    status = "failed"
             if path == "/supplier/cancellations":
                 booking = self.rows["/supplier/bookings"].get(values["booking_key"])
                 if not booking or booking["status"] != "confirmed":

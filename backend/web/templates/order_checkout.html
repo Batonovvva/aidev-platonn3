@@ -16,6 +16,11 @@
             <time datetime="{{ slot.starts_at }}">{{ slot.starts_at }}</time> ·
             <span data-money="{{ slot.price.total_minor|stringformat:'d' }}" data-currency="{{ slot.price.currency }}"></span> за человека
           </label>
+          {% if slot.price.included or slot.price.additional %}
+            <details><summary>Сборы и доплаты за человека</summary>
+              {% include "offer_price.html" with price=slot.price %}
+            </details>
+          {% endif %}
         {% endfor %}
       </fieldset>
       <p><label for="participant-names">Имена участников (по одному на строку)</label></p>

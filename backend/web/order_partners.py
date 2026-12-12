@@ -73,7 +73,11 @@ def operation_result(operation):
     key = str(operation.key)
     result = request(base, f"{path}/{key}", missing=True)
     if result is None:
-        result = request(base, path, operation.request | {"key": key})
+        data = operation.request | {"key": key}
+        if kind == "booking" and "total_minor" not in data and "amount_minor" in data:
+            # Earlier local intents stored the payment field name.
+            data["total_minor"] = data.pop("amount_minor")
+        result = request(base, path, data)
     state = result.get("status")
     if result.get("key") != key or not isinstance(state, str) or state not in states:
         raise PartnerUnavailable

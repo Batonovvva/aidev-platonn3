@@ -10,6 +10,27 @@
 3. Нужны Git и браузер. Агента в IDE и облако подключим позже — инструкция будет в задании.
 4. Проверка: `git status` — ветка `main`, рабочее дерево чистое.
 
+## Локальный стенд TPS
+
+Из корня репозитория подготовьте Python 3.12 и чистую SQLite-базу.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-web.txt
+mkdir -p .tps-test
+.venv/bin/python -m django migrate --settings=backend.web.settings
+```
+
+Запустите три команды в отдельных терминалах из корня.
+
+```sh
+.venv/bin/python -m backend.web.test_partners --mail-spool .tps-test/mail.jsonl
+.venv/bin/python -m django runserver 127.0.0.1:8000 --settings=backend.web.settings --noreload
+.venv/bin/python -m django reconcile_orders --settings=backend.web.settings
+```
+
+Откройте [каталог экскурсий](http://127.0.0.1:8000/excursions/). Для регистрации используйте адрес из домена `example.test` и возьмите код из записи `verification` в локальном файле `.tps-test/mail.jsonl`. Страница провайдера открывается на `localhost:8765` и моделирует успех или отказ. Стенд использует учебные цены, сеансы, курсы и письма. Чтобы повторить сценарий полного возврата за 48 часов, задайте `TPS_TEST_ORDER_NOW=2027-01-28T10:00:00+03:00` при запуске TPS и процесса сверки.
+
 ## Структура репозитория
 | Путь | Что там |
 |---|---|

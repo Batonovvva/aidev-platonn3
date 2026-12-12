@@ -57,6 +57,7 @@ class Order(models.Model):
     checkout_fingerprint = models.CharField(max_length=64)
     title = models.CharField(max_length=250)
     starts_at = models.DateTimeField()
+    starts_at_offset_minutes = models.SmallIntegerField(default=0)
     excursion_ref = models.CharField(max_length=250)
     session_ref = models.CharField(max_length=250)
     participants = models.JSONField()
