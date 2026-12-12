@@ -2,11 +2,14 @@
 
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+import re
 
 from backend.app.offers import Offer, sort_offers_by_price
 from backend.app.pricing import Money, calculate_price
 from backend.web.partner import aware_time
 
+
+PRICE_LIMIT = re.compile(r"([0-9]+)(?:[.,]([0-9]{1,2}))?")
 
 def active_rate(snapshot, now):
     if snapshot is None:
@@ -115,3 +118,18 @@ def ordered_offers(offers):
         for group in by_currency.values()
         for offer in sort_offers_by_price(tuple(group))
     ]
+
+
+def price_limit(value, currency):
+    if not value:
+        return None, None
+    if currency is None:
+        return None, "Ценовой фильтр не применён: курс недоступен."
+    matched = PRICE_LIMIT.fullmatch(value.strip())
+    if matched is None:
+        return None, "Укажите предельную цену с точностью до двух знаков после запятой."
+    whole, fractional = matched.groups()
+    try:
+        return int(whole) * 100 + int((fractional or "").ljust(2, "0")), None
+    except ValueError:
+        return None, "Укажите меньшую предельную цену."

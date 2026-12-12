@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Экскурсии · TPS{% endblock %}
+{% block content %}
+  <h1>{{ message }}</h1>
+  {% if retry_url %}<p><a class="button" href="{{ retry_url }}">Повторить</a></p>{% endif %}
+  <a href="{{ catalogue_url }}">Назад к экскурсиям</a>
+{% endblock %}

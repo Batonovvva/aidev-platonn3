@@ -2,15 +2,11 @@
 
 from dataclasses import dataclass
 from datetime import date
-import re
 
 from backend.app.offers import Offer
-from backend.web.flight_pricing import comparison_currency, discounted, display_price, ordered_offers
+from backend.web.flight_pricing import comparison_currency, discounted, display_price, ordered_offers, price_limit
 from backend.web.partner import Partner, aware_time, nonnegative, printable
 from backend.web.search_sessions import SearchStore, presentation_state
-
-
-PRICE_LIMIT = re.compile(r"([0-9]+)(?:[.,]([0-9]{1,2}))?")
 
 
 @dataclass(frozen=True)
@@ -98,21 +94,6 @@ def matches(tour, filters):
         str(getattr(tour, name)) == filters[name]
         for name in ("duration_days", "hotel_category") if filters.get(name)
     )
-
-
-def price_limit(value, currency):
-    if not value:
-        return None, None
-    if currency is None:
-        return None, "Ценовой фильтр не применён: курс недоступен."
-    matched = PRICE_LIMIT.fullmatch(value.strip())
-    if matched is None:
-        return None, "Укажите предельную цену с точностью до двух знаков после запятой."
-    whole, fractional = matched.groups()
-    try:
-        return int(whole) * 100 + int((fractional or "").ljust(2, "0")), None
-    except ValueError:
-        return None, "Укажите меньшую предельную цену."
 
 
 def matching_selections(selections, filters):

@@ -1,0 +1,69 @@
+Workspace: T-009 implementation before review fixes.
+$ PYTHONPATH=backend/tests:. .venv/bin/python lab/lab10/evidence/T-009-review.py
+stdout:
+stderr:
+test_price_filter_requires_an_active_session_even_when_rate_is_unavailable (__main__.CatalogueReviewChecks.test_price_filter_requires_an_active_session_even_when_rate_is_unavailable) ... FAIL
+test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) ...
+  test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='excursion') ... FAIL
+  test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='session') ... FAIL
+
+======================================================================
+FAIL: test_price_filter_requires_an_active_session_even_when_rate_is_unavailable (__main__.CatalogueReviewChecks.test_price_filter_requires_an_active_session_even_when_rate_is_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-009-review.py", line 32, in test_price_filter_requires_an_active_session_even_when_rate_is_unavailable
+    self.assertEqual({row["slug"] for row in data["excursions"]},
+AssertionError: Items in the first set but not the second:
+'galata-bosphorus'
+
+======================================================================
+FAIL: test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='excursion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-009-review.py", line 23, in test_supplier_ref_cannot_be_used_as_public_slug
+    self.assertEqual(response.status_code, 503)
+AssertionError: 200 != 503
+
+======================================================================
+FAIL: test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-009-review.py", line 23, in test_supplier_ref_cannot_be_used_as_public_slug
+    self.assertEqual(response.status_code, 503)
+AssertionError: 200 != 503
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.083s
+
+FAILED (failures=3)
+exit code: 1
+
+After the first fixes, before suppressing the retry link for a known conflicting slug.
+$ PYTHONPATH=backend/tests:. .venv/bin/python lab/lab10/evidence/T-009-review.py
+stdout:
+stderr:
+test_price_filter_requires_an_active_session_even_when_rate_is_unavailable (__main__.CatalogueReviewChecks.test_price_filter_requires_an_active_session_even_when_rate_is_unavailable) ... ok
+test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) ...
+  test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='excursion') ... FAIL
+  test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='session') ... FAIL
+
+======================================================================
+FAIL: test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='excursion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-009-review.py", line 26, in test_supplier_ref_cannot_be_used_as_public_slug
+    self.assertNotIn(ref, response.content.decode())
+
+======================================================================
+FAIL: test_supplier_ref_cannot_be_used_as_public_slug (__main__.CatalogueReviewChecks.test_supplier_ref_cannot_be_used_as_public_slug) (ref_type='session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-009-review.py", line 26, in test_supplier_ref_cannot_be_used_as_public_slug
+    self.assertNotIn(ref, response.content.decode())
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.114s
+
+FAILED (failures=2)
+The failed assertion found the rejected public key in the HTML retry link.
+exit code: 1

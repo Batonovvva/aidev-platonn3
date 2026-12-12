@@ -19,10 +19,12 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def request_json(url, payload, timeout):
-    request = Request(
-        url, data=json.dumps(payload).encode(),
-        headers={"Accept": "application/json", "Content-Type": "application/json"},
-    )
+    headers = {"Accept": "application/json"}
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode()
+        headers["Content-Type"] = "application/json"
+    request = Request(url, data=data, headers=headers)
     with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
         raw = response.read(1_048_577)
         if len(raw) > 1_048_576:
@@ -89,19 +91,22 @@ class Partner[Entry]:
 
     def tariff(self, row):
         money = row if self.schema == "alpha" else row["cost"]
-        currency = money["currency"]
-        ref = printable(row["ref" if self.schema == "alpha" else "code"])
-        charges = tuple(
-            Charge(
-                printable(raw["label"]),
-                None if raw["amount_minor"] is None else Money(raw["amount_minor"], currency),
-                raw["mandatory"],
-            )
-            for raw in money["charges"]
+        ref = row["ref" if self.schema == "alpha" else "code"]
+        return normalize_tariff(ref, money, row.get("discount"))
+
+
+def normalize_tariff(ref, money, discount):
+    currency = money["currency"]
+    charges = tuple(
+        Charge(
+            printable(raw["label"]),
+            None if raw["amount_minor"] is None else Money(raw["amount_minor"], currency),
+            raw["mandatory"],
         )
-        discount = row.get("discount")
-        if isinstance(discount, dict):
-            discount = {key: discount.get(key) for key in ("original_total_minor", "rule", "percent")}
-        else:
-            discount = None
-        return Offer(ref, Money(money["amount_minor"], currency), charges), discount
+        for raw in money["charges"]
+    )
+    if isinstance(discount, dict):
+        discount = {key: discount.get(key) for key in ("original_total_minor", "rule", "percent")}
+    else:
+        discount = None
+    return Offer(printable(ref), Money(money["amount_minor"], currency), charges), discount

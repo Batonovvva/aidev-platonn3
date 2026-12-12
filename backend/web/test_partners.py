@@ -1,4 +1,4 @@
-"""Loopback HTTP test partners for the metasearch demos; no external services."""
+"""Loopback HTTP test partners for the metasearch and excursion demos; no external services."""
 
 import argparse
 from datetime import datetime
@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from django.utils.html import format_html
 
+from backend.web.excursion_demo import demo_excursions
 from backend.web.ground_demo import trip_offer, trip_results
 from backend.web.hotel_demo import hotel_offer, hotel_results
 from backend.web.tour_demo import tour_offer, tour_results
@@ -196,6 +197,10 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlsplit(self.path)
+        path = parsed.path.rstrip("/")
+        if path == "/catalog" or path.startswith("/catalog/"):
+            self.excursion_catalogue(path)
+            return
         section, code, action = self.endpoint(parsed.path)
         query = parse_qs(parsed.query)
         if action != "book" or set(query) != {"ref"} or len(query["ref"]) != 1:
@@ -245,6 +250,18 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+
+    def excursion_catalogue(self, path):
+        if self.server.scenario == "unavailable":
+            self.send_json(503, {})
+            return
+        rows = demo_excursions(sold_out=self.server.scenario == "sold-out")
+        if path == "/catalog":
+            self.send_json(200, {"excursions": rows})
+            return
+        row = next((item for item in rows if path == f"/catalog/{item['slug']}"), None)
+        self.send_json(200 if row else 404, row or {})
 
 
 def main():
