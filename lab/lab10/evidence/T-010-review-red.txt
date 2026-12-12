@@ -119,3 +119,26 @@ Ran 1 test in 0.626s
 
 FAILED (failures=1)
 exit code: 1
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-010-review.py test_worker_recovers_booking_intent_from_previous_payload
+test_worker_recovers_booking_intent_from_previous_payload (__main__.ReviewCases.test_worker_recovers_booking_intent_from_previous_payload) ... order=a31bce86-e910-472a-a2ba-c7465714aad8 event=a7601dab-40a0-456d-bd9d-a89cabc06e59 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=a31bce86-e910-472a-a2ba-c7465714aad8 event=d233b396-91ee-4cc6-82f1-2bf2190f7911 operation=29d10496-3064-4cf9-bd40-ff51f7a0a31e actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=a31bce86-e910-472a-a2ba-c7465714aad8 event=1b9c20b0-c7af-43cf-baa4-5280f4454e5d operation=29d10496-3064-4cf9-bd40-ff51f7a0a31e actor=system result=checking time=2027-01-28T09:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_worker_recovers_booking_intent_from_previous_payload (__main__.ReviewCases.test_worker_recovers_booking_intent_from_previous_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 67, in test_worker_recovers_booking_intent_from_previous_payload
+    self.assertEqual(self.get(path)["status"], "confirmed")
+AssertionError: 'checking' != 'confirmed'
+- checking
++ confirmed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.656s
+
+FAILED (failures=1)
+exit code: 1

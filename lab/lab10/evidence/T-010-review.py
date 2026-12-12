@@ -43,6 +43,30 @@ class ReviewCases(OrderAcceptanceTests):
         self.assertNotIn("payment_url", reply)
         self.assertFalse(self.partners.payments)
 
+    def test_worker_recovers_booking_intent_from_previous_payload(self):
+        from backend.web.models import Operation
+
+        path = self.order_path()
+        key = self.start_payment(path)
+        self.partners.payments[key]["status"] = "succeeded"
+        original = self.partners.answer
+        blocked = True
+
+        def strict_booking(method, route, data):
+            if route == "/supplier/bookings" and (blocked or "total_minor" not in data):
+                return 503, {}
+            return original(method, route, data)
+
+        self.partners.answer = strict_booking
+        self.assertEqual(self.post(path + "reconcile/")["status"], "checking")
+        operation = Operation.objects.get(kind="booking", order__key=self.get(path)["order"])
+        operation.request["amount_minor"] = operation.request.pop("total_minor")
+        operation.save(update_fields=["request"])
+        blocked = False
+        self.sweep()
+        self.assertEqual(self.get(path)["status"], "confirmed")
+        self.assertEqual(list(self.partners.bookings), [str(operation.key)])
+
     def test_worker_confirms_order_without_browser_callback(self):
         path = self.order_path()
         key = self.start_payment(path)
@@ -76,6 +100,7 @@ if __name__ == "__main__":
         "test_worker_confirms_order_without_browser_callback",
         "test_worker_retries_mail_after_losing_response_to_notification",
         "test_payment_rejects_session_started_during_quote",
+        "test_worker_recovers_booking_intent_from_previous_payload",
     )))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)
