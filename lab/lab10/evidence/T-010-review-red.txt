@@ -1,0 +1,86 @@
+T-010: диагностика перед исправлениями независимого ревью
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-010-review.py
+test_order_keeps_source_local_time_on_read (__main__.ReviewCases.test_order_keeps_source_local_time_on_read) ... order=137ff808-bf29-4fba-ab19-223359323467 event=2131f7b7-3fb7-49ed-8100-825f6a723bad operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+FAIL
+test_worker_confirms_order_without_browser_callback (__main__.ReviewCases.test_worker_confirms_order_without_browser_callback) ... order=be92d5ae-92de-4cfe-82dc-7e5e18841100 event=93bfe27f-847d-426a-8bab-bc3c91bd1987 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=be92d5ae-92de-4cfe-82dc-7e5e18841100 event=17e79e81-1330-48e7-8950-335e10d9da53 operation=4bcf8eae-5ba4-4289-bd34-6ae0111a458a actor=user result=paying time=2027-01-28T09:00:00+03:00
+FAIL
+test_worker_retries_mail_after_losing_response_to_notification (__main__.ReviewCases.test_worker_retries_mail_after_losing_response_to_notification) ... order=56abcc38-0b59-46a1-a470-86e51a973610 event=68ab2865-0a3c-4fe4-99d9-1d9a2abce28b operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=56abcc38-0b59-46a1-a470-86e51a973610 event=835529cf-87f9-46f9-9721-49f9c167a381 operation=72820e4c-e947-4bee-ae11-150c7221d21a actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=56abcc38-0b59-46a1-a470-86e51a973610 event=56afe1eb-c1be-4e59-bc72-ab525acb169d operation=72820e4c-e947-4bee-ae11-150c7221d21a actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=56abcc38-0b59-46a1-a470-86e51a973610 event=3e4da55e-1664-4728-87a1-9fe62ccc78a1 operation=a2a98c1d-ab4e-4967-a212-c422eca0c1eb actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_order_keeps_source_local_time_on_read (__main__.ReviewCases.test_order_keeps_source_local_time_on_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 19, in test_order_keeps_source_local_time_on_read
+    self.assertEqual(self.get(path)["starts_at"], SESSION_START)
+AssertionError: '2027-01-30T07:00:00+00:00' != '2027-01-30T10:00:00+03:00'
+- 2027-01-30T07:00:00+00:00
+?             -        ^
++ 2027-01-30T10:00:00+03:00
+?            +         ^
+
+
+======================================================================
+FAIL: test_worker_confirms_order_without_browser_callback (__main__.ReviewCases.test_worker_confirms_order_without_browser_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 110, in call_command
+    app_name = get_commands()[command_name]
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 13, in sweep
+    call_command("reconcile_orders", once=True, verbosity=0)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 112, in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+django.core.management.base.CommandError: Unknown command: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 26, in test_worker_confirms_order_without_browser_callback
+    self.sweep()
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 15, in sweep
+    self.fail(f"Сверка без участия пользователя недоступна: {error}")
+AssertionError: Сверка без участия пользователя недоступна: Unknown command: 'reconcile_orders'
+
+======================================================================
+FAIL: test_worker_retries_mail_after_losing_response_to_notification (__main__.ReviewCases.test_worker_retries_mail_after_losing_response_to_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 110, in call_command
+    app_name = get_commands()[command_name]
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 13, in sweep
+    call_command("reconcile_orders", once=True, verbosity=0)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 112, in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+django.core.management.base.CommandError: Unknown command: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 36, in test_worker_retries_mail_after_losing_response_to_notification
+    self.sweep()
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 15, in sweep
+    self.fail(f"Сверка без участия пользователя недоступна: {error}")
+AssertionError: Сверка без участия пользователя недоступна: Unknown command: 'reconcile_orders'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.641s
+
+FAILED (failures=3)
+exit code: 1

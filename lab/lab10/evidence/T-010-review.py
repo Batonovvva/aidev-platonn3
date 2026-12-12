@@ -1,0 +1,52 @@
+"""Reproduce S8 review cases through the Django routes and worker command."""
+
+from django.core.management import call_command
+from django.core.management.base import CommandError
+import unittest
+
+from test_mvp_s8_orders import SESSION_START, OrderAcceptanceTests
+
+
+class ReviewCases(OrderAcceptanceTests):
+    def sweep(self):
+        try:
+            call_command("reconcile_orders", once=True, verbosity=0)
+        except CommandError as error:
+            self.fail(f"Сверка без участия пользователя недоступна: {error}")
+
+    def test_order_keeps_source_local_time_on_read(self):
+        path = self.order_path()
+        self.assertEqual(self.get(path)["starts_at"], SESSION_START)
+
+    def test_worker_confirms_order_without_browser_callback(self):
+        path = self.order_path()
+        key = self.start_payment(path)
+        self.partners.payments[key]["status"] = "succeeded"
+        self.assertEqual(self.get(path)["status"], "paying")
+        self.sweep()
+        self.assertEqual(self.get(path)["status"], "confirmed")
+        self.assert_mail("confirmed")
+
+    def test_worker_retries_mail_after_losing_response_to_notification(self):
+        path = self.order_path()
+        key = self.start_payment(path)
+        self.partners.payments[key]["status"] = "succeeded"
+        self.partners.drop_after_record.add("/mail")
+        self.assertEqual(self.post(path + "reconcile/")["status"], "confirmed")
+        self.sweep()
+        self.sweep()
+        attempts = [row for method, route, row in self.partners.requests
+                    if route == "/mail" and method == "POST" and row["event"] == "confirmed"]
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["key"], attempts[1]["key"])
+        self.assert_mail("confirmed")
+
+
+if __name__ == "__main__":
+    suite = unittest.TestSuite(ReviewCases(case) for case in (
+        "test_order_keeps_source_local_time_on_read",
+        "test_worker_confirms_order_without_browser_callback",
+        "test_worker_retries_mail_after_losing_response_to_notification",
+    ))
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    raise SystemExit(0 if result.wasSuccessful() else 1)

@@ -1,0 +1,101 @@
+"""Persistent accounts, excursion orders and operation intents."""
+
+from uuid import uuid4
+
+from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.db import models
+
+
+class AccountManager(BaseUserManager):
+    use_in_migrations = True
+
+    def _create(self, email, password, **flags):
+        if not email:
+            raise ValueError("email is required")
+        user = self.model(email=self.normalize_email(email).casefold(), **flags)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_user(self, email, password=None, **flags):
+        return self._create(email, password, **flags)
+
+    def create_superuser(self, email, password, **flags):
+        return self._create(email, password, **(flags | {
+            "is_superuser": True, "is_staff": True, "is_active": True, "email_verified": True,
+        }))
+
+
+class Account(AbstractUser):
+    username = None
+    email = models.EmailField(unique=True)
+    email_verified = models.BooleanField(default=False)
+    verification_hash = models.CharField(max_length=128, blank=True)
+    verification_expires = models.DateTimeField(null=True)
+    verification_attempts = models.PositiveSmallIntegerField(default=0)
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = []
+    objects = AccountManager()
+
+
+class Order(models.Model):
+    class Status(models.TextChoices):
+        CREATED = "created", "Ожидает оплаты"
+        PAYING = "paying", "Ожидает оплаты"
+        PAYMENT_FAILED = "payment_failed", "Оплата не прошла"
+        CHECKING = "checking", "Проверяется"
+        CONFIRMED = "confirmed", "Подтверждён"
+        CANCELLING = "cancelling", "Отмена проверяется"
+        CANCELLED = "cancelled", "Отменён"
+        REFUNDING = "refunding", "Возврат проверяется"
+        REFUNDED = "refunded", "Возврат выполнен"
+
+    key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    owner = models.ForeignKey(Account, on_delete=models.PROTECT)
+    checkout_key = models.UUIDField(editable=False)
+    checkout_fingerprint = models.CharField(max_length=64)
+    title = models.CharField(max_length=250)
+    starts_at = models.DateTimeField()
+    excursion_ref = models.CharField(max_length=250)
+    session_ref = models.CharField(max_length=250)
+    participants = models.JSONField()
+    status = models.CharField(max_length=20, choices=Status, default=Status.CREATED)
+    total_minor = models.PositiveBigIntegerField()
+    currency = models.CharField(max_length=3)
+    rules_version = models.CharField(max_length=100)
+    consent_at = models.DateTimeField()
+    number = models.CharField(max_length=36, unique=True, null=True)
+    refund_minor = models.PositiveBigIntegerField(null=True)
+    cancellation_confirmation = models.CharField(max_length=64, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["owner", "checkout_key"], name="unique_owner_checkout"),
+        ]
+
+
+class Operation(models.Model):
+    class Kind(models.TextChoices):
+        PAYMENT = "payment"
+        BOOKING = "booking"
+        CANCELLATION = "cancellation"
+        REFUND = "refund"
+
+    key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="operations")
+    kind = models.CharField(max_length=12, choices=Kind)
+    request = models.JSONField()
+    status = models.CharField(max_length=12, default="pending")
+    payment_url = models.URLField(blank=True, max_length=500)
+
+
+class OrderEvent(models.Model):
+    key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    order = models.ForeignKey(Order, on_delete=models.PROTECT)
+    result = models.CharField(max_length=24)
+    actor = models.CharField(max_length=16)
+    operation = models.ForeignKey(Operation, null=True, on_delete=models.PROTECT)
+    occurred_at = models.DateTimeField()
+    notice = models.CharField(max_length=16, blank=True)
+    sent_at = models.DateTimeField(null=True)

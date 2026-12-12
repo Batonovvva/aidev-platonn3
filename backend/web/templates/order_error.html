@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Заказ экскурсии · TPS{% endblock %}
+{% block content %}
+  <h1>{{ message }}</h1>
+  <div class="actions">
+    <a href="{% url 'excursion_catalog' %}">К экскурсиям</a>
+    <a href="{% url 'order_list' %}">Мои заказы</a>
+  </div>
+{% endblock %}

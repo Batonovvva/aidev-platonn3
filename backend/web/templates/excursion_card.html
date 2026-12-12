@@ -20,7 +20,11 @@
     <p>Правила отмены: {{ excursion.cancellation }}</p>
   </section>
   <h2>Сеансы</h2>
-  {% if not available %}<p>Нет доступных сеансов</p>{% endif %}
+  {% if available %}
+    <a class="button" href="{% url 'excursion_checkout' excursion=excursion.slug %}">Выбрать сеанс и оформить</a>
+  {% else %}
+    <p>Нет доступных сеансов</p>
+  {% endif %}
   {% for session in excursion.sessions %}
     <article>
       <h3><time datetime="{{ session.starts_at }}">{{ session.starts_at }}</time></h3>

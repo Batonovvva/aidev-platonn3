@@ -12,6 +12,7 @@ from django.utils.html import format_html
 from backend.web.excursion_demo import demo_excursions
 from backend.web.ground_demo import trip_offer, trip_results
 from backend.web.hotel_demo import hotel_offer, hotel_results
+from backend.web.order_demo import OrderDemo, WRITE_ROUTES
 from backend.web.tour_demo import tour_offer, tour_results
 
 
@@ -140,7 +141,11 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
             pass
 
     def do_POST(self):
-        section, code, action = self.endpoint(urlsplit(self.path).path)
+        path = urlsplit(self.path).path.rstrip("/")
+        if path in WRITE_ROUTES or path == "/supplier/quote" or path.startswith("/payment/"):
+            self.order_post(path)
+            return
+        section, code, action = self.endpoint(path)
         if action not in {"search", "quote"}:
             self.send_json(404, {})
             return
@@ -177,6 +182,36 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
         except (KeyError, OverflowError, TypeError, ValueError):
             self.send_json(400, {})
 
+    def order_post(self, path):
+        try:
+            length = min(int(self.headers.get("Content-Length", "0")), 16_384)
+            raw = self.rfile.read(length)
+            if path.startswith("/payment/"):
+                key = path.removeprefix("/payment/")
+                result = parse_qs(raw.decode()).get("result", [""])[0]
+                if not self.server.order_demo.settle(key, result):
+                    self.send_error(404)
+                    return
+                self.send_response(303)
+                self.send_header("Location", f"/payment/{key}")
+                self.end_headers()
+                return
+            status, payload = self.server.order_demo.post(path, json.loads(raw))
+            self.send_json(status, payload)
+        except (KeyError, TypeError, ValueError):
+            self.send_json(400, {})
+        except OSError:
+            self.send_json(503, {})
+
+    def demo_payment(self, key):
+        status, body = self.server.order_demo.payment_page(key)
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        self.wfile.write(body)
+
     def search(self, code, values):
         cities = tuple(CITIES.get(values[field].casefold()) for field in ("origin", "destination"))
         rows = []
@@ -200,6 +235,13 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
         path = parsed.path.rstrip("/")
         if path == "/catalog" or path.startswith("/catalog/"):
             self.excursion_catalogue(path)
+            return
+        if path.startswith("/payment/"):
+            self.demo_payment(path.removeprefix("/payment/"))
+            return
+        if path.rpartition("/")[0] in WRITE_ROUTES:
+            status, payload = self.server.order_demo.get(path)
+            self.send_json(status, payload)
             return
         section, code, action = self.endpoint(parsed.path)
         query = parse_qs(parsed.query)
@@ -267,12 +309,14 @@ class TestPartnerHandler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=PARTNER_PORT)
+    parser.add_argument("--mail-spool", help="Локальный файл синтетических писем JSONL")
     parser.add_argument("--scenario", choices=(
-        "normal", "partial", "unavailable", "slow", "timeout", "changed-price", "changed-category", "sold-out",
+        "normal", "partial", "unavailable", "slow", "timeout", "changed-price", "changed-category", "sold-out", "booking-failed",
     ), default="normal")
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), TestPartnerHandler) as server:
         server.scenario = args.scenario
+        server.order_demo = OrderDemo(args.scenario, server.server_port, args.mail_spool)
         print(f"Учебные партнёры: http://127.0.0.1:{args.port} ({args.scenario})", flush=True)
         try:
             server.serve_forever()
