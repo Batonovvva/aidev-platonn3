@@ -18,6 +18,13 @@ class ReviewCases(OrderAcceptanceTests):
         path = self.order_path()
         self.assertEqual(self.get(path)["starts_at"], SESSION_START)
 
+    def test_booking_uses_supplier_wire_amount_field(self):
+        path = self.order_path()
+        self.assertEqual(self.pay(path)["status"], "confirmed")
+        request, = self.partners.bookings.values()
+        self.assertEqual(request.get("total_minor"), self.partners.quote["total_minor"])
+        self.assertNotIn("amount_minor", request)
+
     def test_worker_confirms_order_without_browser_callback(self):
         path = self.order_path()
         key = self.start_payment(path)
@@ -45,6 +52,7 @@ class ReviewCases(OrderAcceptanceTests):
 if __name__ == "__main__":
     suite = unittest.TestSuite(ReviewCases(case) for case in (
         "test_order_keeps_source_local_time_on_read",
+        "test_booking_uses_supplier_wire_amount_field",
         "test_worker_confirms_order_without_browser_callback",
         "test_worker_retries_mail_after_losing_response_to_notification",
     ))
