@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
+from django.utils.crypto import salted_hmac
 
 
 class AccountManager(BaseUserManager):
@@ -30,6 +31,7 @@ class Account(AbstractUser):
     username = None
     management_key = models.UUIDField(default=uuid4, unique=True, editable=False)
     access_epoch = models.PositiveIntegerField(default=0)
+    session_epoch = models.PositiveIntegerField(default=0)
     email = models.EmailField(unique=True)
     email_verified = models.BooleanField(default=False)
     verification_hash = models.CharField(max_length=128, blank=True)
@@ -39,6 +41,14 @@ class Account(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
     objects = AccountManager()
+
+
+    def _get_session_auth_hash(self, secret=None):
+        password_hash = super()._get_session_auth_hash(secret)
+        if not self.session_epoch:
+            return password_hash
+        return salted_hmac("tps.account.session", f"{password_hash}:{self.session_epoch}",
+                           secret=secret, algorithm="sha256").hexdigest()
 
 
 class Order(models.Model):

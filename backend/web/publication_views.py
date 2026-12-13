@@ -4,14 +4,17 @@ from decimal import Decimal, InvalidOperation
 from functools import wraps
 import json
 
+from django.contrib.auth import HASH_SESSION_KEY
 from django.db import OperationalError, transaction
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from backend.web import publication as service, staff_auth
+from backend.web.ideas import text_items
 from backend.web.models import Account, Idea, IdeaImage, IdeaWork
 from backend.web.publication_content import ContentError, content_from, decode_images
 
@@ -45,7 +48,7 @@ def endpoint(role=None):
             try:
                 if role and request.method == "POST":
                     with transaction.atomic():
-                        request.user.refresh_from_db()
+                        live_account(request)
                         return guarded(request, view, role, args, kwargs)
                 return guarded(request, view, role, args, kwargs)
             except service.PublicationError as error:
@@ -57,6 +60,22 @@ def endpoint(role=None):
 
         return run
     return decorate
+
+
+def live_account(request):
+    request.user.refresh_from_db()
+    if not request.user.is_active or not constant_time_compare(
+        request.session.get(HASH_SESSION_KEY, ""), request.user.get_session_auth_hash(),
+    ):
+        raise service.PublicationError(401, "Войдите заново")
+    if not request.user.email_verified:
+        raise service.PublicationError(403, "Подтвердите email")
+    return request.user
+
+
+def author_write(request, action, *args, **kwargs):
+    with transaction.atomic():
+        return action(live_account(request), *args, **kwargs)
 
 
 def guarded(request, view, role, args, kwargs):
@@ -119,7 +138,7 @@ def idea_collection(request, query, *, editorial=False):
     if request.method == "POST":
         values = input_data(request)
         content, uploads = uploaded_content(request, html_content(request, values))
-        result = service.create_idea(request.user, content, uploads, editorial=editorial)
+        result = author_write(request, service.create_idea, content, uploads, editorial=editorial)
         if wants_json(request):
             return JsonResponse(result, status=201)
         return redirect(item_route, idea=result["slug"])
@@ -147,7 +166,8 @@ def edit_idea(request, slug, *, editorial=False):
     if request.method == "POST":
         values = input_data(request)
         content, uploads = uploaded_content(request, html_content(request, values))
-        result = service.save_idea(request.user, slug, values.get("revision"), content, uploads, editorial=editorial)
+        result = author_write(request, service.save_idea, slug, values.get("revision"),
+                              content, uploads, editorial=editorial)
         if wants_json(request):
             return JsonResponse(result)
         return redirect(route, idea=slug)
@@ -172,7 +192,7 @@ def editorial_idea(request, idea):
 @endpoint()
 @require_POST
 def submit_idea(request, idea):
-    data = service.submit_idea(request.user, idea, input_data(request).get("revision"))
+    data = author_write(request, service.submit_idea, idea, input_data(request).get("revision"))
     return JsonResponse(data) if wants_json(request) else redirect("my_idea", idea=idea)
 
 
@@ -191,11 +211,13 @@ def moderation_queue(request):
 @require_GET
 def moderation_idea(request, idea):
     row = service.idea_for(idea, editorial=False)
-    if row.status != Idea.Status.PUBLISHED and (
-        not hasattr(row, "work") or row.work.state != IdeaWork.State.PENDING or row.status == Idea.Status.BLOCKED
-    ):
+    if row.status != Idea.Status.BLOCKED and hasattr(row, "work") and row.work.state == IdeaWork.State.PENDING:
+        data = service.working_copy(row)
+    elif row.status == Idea.Status.PUBLISHED:
+        data = service.published_copy(row)
+    else:
         raise service.PublicationError(404, "Идея больше недоступна")
-    return response(request, "moderation_idea.html", service.working_copy(row))
+    return response(request, "moderation_idea.html", data)
 
 
 @endpoint(staff_auth.EDITOR)
@@ -258,14 +280,15 @@ def idea_media(request, key):
         return failure(request, "Изображение недоступно", 404)
     idea = image.idea
     link = reverse("idea_media", kwargs={"key": image.key.hex})
-    public = idea.status == Idea.Status.PUBLISHED and link in idea.images
+    in_snapshot = link in text_items(idea.images)
+    public = idea.status == Idea.Status.PUBLISHED and in_snapshot
     if not public:
-        in_work = hasattr(idea, "work") and link in idea.work.content.get("images", [])
+        in_work = hasattr(idea, "work") and link in text_items(idea.work.content.get("images"))
         owner = request.user.is_authenticated and request.user.email_verified and request.user.pk == idea.author_id
         reviewer = (
             (idea.editorial or hasattr(idea, "work") and idea.work.state == IdeaWork.State.PENDING)
             and staff_auth.staff_allowed(request, request.user, staff_auth.EDITOR)
         )
-        if idea.status == Idea.Status.BLOCKED or not in_work or not (owner or reviewer):
+        if idea.status == Idea.Status.BLOCKED or not (owner and (in_snapshot or in_work) or reviewer and in_work):
             return failure(request, "Изображение недоступно", 404)
     return HttpResponse(image.content, content_type=image.mime, headers={"X-Content-Type-Options": "nosniff"})

@@ -62,6 +62,13 @@ def working_copy(idea):
     }
 
 
+def published_copy(idea):
+    return snapshot(idea) | {
+        "slug": idea.slug, "revision": idea.revision, "status": idea.status,
+        "public": True, "editorial": idea.editorial, "rejection_reason": "",
+    }
+
+
 def check_revision(idea, supplied):
     if isinstance(supplied, bool) or str(supplied) != str(idea.revision):
         raise PublicationError(409, "Версия уже изменилась. Откройте её заново")
@@ -207,24 +214,26 @@ def change_account(actor, key, values):
     changes = set(values) & {"roles", "active"}
     if not changes:
         raise PublicationError(400, "Выберите, какие права или доступ изменить")
-    if account.pk == actor.pk:
-        raise PublicationError(409, "Изменение собственных административных прав недоступно")
     if "active" in changes and type(values["active"]) is not bool:
         raise PublicationError(400, "Укажите состояние доступа")
     if "roles" in changes:
         roles = values["roles"]
         if not isinstance(roles, list) or any(role not in ROLES for role in roles):
             raise PublicationError(400, "Укажите допустимые роли")
-        groups = [Group.objects.get_or_create(name=role)[0] for role in set(roles)]
-        account.groups.remove(*account.groups.filter(name__in=ROLES))
-        account.groups.add(*groups)
-        record(actor, "change_roles", account.management_key.hex, "updated")
+        changed = set(roles) != account_roles(account)
+        if changed:
+            groups = [Group.objects.get_or_create(name=role)[0] for role in set(roles)]
+            account.groups.remove(*account.groups.filter(name__in=ROLES))
+            account.groups.add(*groups)
+            account.access_epoch += 1
+        record(actor, "change_roles", account.management_key.hex, "updated" if changed else "unchanged")
     if "active" in changes:
-        account.is_active = values["active"]
+        if account.is_active != values["active"]:
+            account.is_active = values["active"]
+            account.session_epoch += 1
         record(actor, "change_access", account.management_key.hex,
                "enabled" if account.is_active else "disabled")
-    account.access_epoch += 1
-    account.save(update_fields=["access_epoch", "is_active"])
+    account.save(update_fields=["access_epoch", "session_epoch", "is_active"])
     return account_payload(account)
 
 

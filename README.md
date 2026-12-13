@@ -33,6 +33,17 @@ mkdir -p .tps-test
 
 Для [каталога идей](http://127.0.0.1:8000/ideas/) загрузите учебные записи командой `.venv/bin/python -m django load_idea_demo --settings=backend.web.settings`. После загрузки в каталоге доступна опубликованная идея из макета.
 
+### Автор, редактор и администратор
+
+Автор открывает «Мои идеи» после подтверждения email. Перед первым входом редактора и администратора создайте и подтвердите отдельные учебные аккаунты, затем из корня выполните:
+
+```sh
+.venv/bin/python -m django provision_staff editor@example.test --bootstrap editor --settings=backend.web.settings
+.venv/bin/python -m django provision_staff admin@example.test --bootstrap administrator --settings=backend.web.settings
+```
+
+Каждая команда один раз выдаёт URI с ключом для приложения-аутентификатора. Используйте отдельный ключ для каждой роли и держите URI в локальной тестовой среде. На форме входа после пароля появится поле TOTP. Редактор открывает [модерацию](http://127.0.0.1:8000/moderation/ideas/), администратор — [управление доступом](http://127.0.0.1:8000/management/accounts/). Для подготовки TOTP у сотрудника, которому роль уже назначена, вызовите `provision_staff` без флага `--bootstrap`.
+
 ## Структура репозитория
 | Путь | Что там |
 |---|---|
