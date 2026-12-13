@@ -1,0 +1,79 @@
+{
+  "snapshot_utc": "2026-12-13T06:56:49.454Z",
+  "sessions": {
+    "main": {
+      "source_filename": "rollout-2026-12-12T15-25-24-01a269c9-3934-7412-8e36-66f84407acd3.jsonl",
+      "response_count": 408,
+      "token_usage": {
+        "input_tokens": 94640861,
+        "cached_input_tokens": 93379584,
+        "output_tokens": 346030,
+        "reasoning_output_tokens": 73395,
+        "total_tokens": 94986891
+      },
+      "last_thread_counter": {
+        "input_tokens": 93828648,
+        "cached_input_tokens": 92567936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 340489,
+        "reasoning_output_tokens": 73164,
+        "total_tokens": 94169137
+      },
+      "completed_turns_measured": 22,
+      "completed_turns_milliseconds": 7694970,
+      "turns_with_usage_without_duration_in_snapshot": 1
+    },
+    "slice_reviewer": {
+      "source_filename": "rollout-2026-12-12T15-49-24-01a269df-3052-7bd1-bb96-99b60575b5b7.jsonl",
+      "response_count": 129,
+      "token_usage": {
+        "input_tokens": 36240864,
+        "cached_input_tokens": 35304576,
+        "output_tokens": 37691,
+        "reasoning_output_tokens": 15694,
+        "total_tokens": 36278555
+      },
+      "last_thread_counter": {
+        "input_tokens": 36240864,
+        "cached_input_tokens": 35304576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37691,
+        "reasoning_output_tokens": 15694,
+        "total_tokens": 36278555
+      },
+      "completed_turns_measured": 20,
+      "completed_turns_milliseconds": 1106999,
+      "turns_with_usage_without_duration_in_snapshot": 0
+    },
+    "part3_reviewer": {
+      "source_filename": "rollout-2026-12-13T11-51-44-01a26e2b-f53e-7fa3-8013-b217efbec543.jsonl",
+      "response_count": 25,
+      "token_usage": {
+        "input_tokens": 2476662,
+        "cached_input_tokens": 2341888,
+        "output_tokens": 9371,
+        "reasoning_output_tokens": 1480,
+        "total_tokens": 2486033
+      },
+      "last_thread_counter": {
+        "input_tokens": 2476662,
+        "cached_input_tokens": 2341888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9371,
+        "reasoning_output_tokens": 1480,
+        "total_tokens": 2486033
+      },
+      "completed_turns_measured": 1,
+      "completed_turns_milliseconds": 231051,
+      "turns_with_usage_without_duration_in_snapshot": 0
+    }
+  },
+  "combined_tokens": {
+    "input_tokens": 133358387,
+    "cached_input_tokens": 131026048,
+    "output_tokens": 393092,
+    "reasoning_output_tokens": 90569,
+    "total_tokens": 133751479
+  },
+  "method": "Unique response_id by actual thread_id, no conversation text. Active time sums duration_ms for completed turns with usage; interrupted or active turns' durations are absent. Review time can overlap root time. Cached input is a subset of input, reasoning is a subset of output. No pricing or credit count recorded."
+}
