@@ -260,7 +260,7 @@ class PublicationAcceptanceTests(TestCase):
         events = self.get(admin, AUDIT)["events"]
         relevant = [row for row in events if row["object"] == draft["slug"]]
         self.assertEqual([row["action"] for row in relevant],
-                         ["editorial_create", "editorial_edit", "publish", "withdraw"])
+                         ["editorial_create", "read_editorial_idea", "editorial_edit", "publish", "withdraw"])
         for event in relevant:
             self.assertTrue({"operation", "actor", "object", "result", "occurred_at"} <= event.keys())
         private_log = json.dumps(relevant)

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Планируйте поездку в одном месте · TPS{% endblock %}
+{% block content %}
+  <section class="panel" style="padding-block: 2rem; background: repeating-radial-gradient(ellipse at 98% 20%, #faf6ed 0 16px, #e5e9d8 17px 18px)">
+    <h1>Планируйте поездку в одном месте</h1>
+    <ul>
+      <li>Сравниваем предложения партнёров</li>
+      <li>Оформление — у партнёра</li>
+      <li>Экскурсии — оплата здесь</li>
+    </ul>
+  </section>
+  <div class="grid">
+    <article><a href="{% url 'hotel_form' %}"><span aria-hidden="true">⌂</span> Отели</a></article>
+    <article><a href="{% url 'flight_form' %}"><span aria-hidden="true">✈</span> Авиа</a></article>
+    <article><a href="{% url 'ground_form' %}"><span aria-hidden="true">▦</span> Поезда и автобусы</a></article>
+    <article><a href="{% url 'tour_form' %}"><span aria-hidden="true">◈</span> Туры</a></article>
+    <article><a href="{% url 'excursion_catalog' %}"><span aria-hidden="true">◎</span> Экскурсии</a></article>
+    <article>
+      <a href="{% url 'idea_list' %}"><span aria-hidden="true">☷</span> Идеи</a>
+      <p>Маршруты путешественников</p>
+    </article>
+  </div>
+{% endblock %}

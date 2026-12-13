@@ -142,6 +142,8 @@ def idea_collection(request, query, *, editorial=False):
         if wants_json(request):
             return JsonResponse(result, status=201)
         return redirect(item_route, idea=result["slug"])
+    if editorial:
+        service.record(request.user, "read_editorial_list", "editorial_ideas", "read")
     roles = staff_auth.account_roles(request.user)
     return response(request, "publication_collection.html", {
         "ideas": [service.working_copy(idea) for idea in query.select_related("work").order_by("-pk")],
@@ -173,6 +175,8 @@ def edit_idea(request, slug, *, editorial=False):
         return redirect(route, idea=slug)
     idea = service.idea_for(slug, author=None if editorial else request.user, editorial=editorial)
     data = service.working_copy(idea)
+    if editorial:
+        service.record(request.user, "read_editorial_idea", slug, "read")
     return response(request, "publication_edit.html", data,
                     work=form_values(data), can_guide=staff_auth.GUIDE in staff_auth.account_roles(request.user))
 
@@ -204,6 +208,7 @@ def moderation_queue(request):
                       .select_related("work").order_by("pk")]}
     if not wants_json(request):
         data["published"] = Idea.objects.filter(status=Idea.Status.PUBLISHED, editorial=False).order_by("-pk")
+    service.record(request.user, "read_moderation_queue", "moderation_queue", "read")
     return response(request, "moderation_queue.html", data)
 
 
@@ -217,6 +222,7 @@ def moderation_idea(request, idea):
         data = service.published_copy(row)
     else:
         raise service.PublicationError(404, "Идея больше недоступна")
+    service.record(request.user, "read_moderation_idea", idea, "read")
     return response(request, "moderation_idea.html", data)
 
 

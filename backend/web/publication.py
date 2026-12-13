@@ -220,11 +220,14 @@ def change_account(actor, key, values):
         roles = values["roles"]
         if not isinstance(roles, list) or any(role not in ROLES for role in roles):
             raise PublicationError(400, "Укажите допустимые роли")
-        changed = set(roles) != account_roles(account)
+        previous_roles = account_roles(account)
+        changed = set(roles) != previous_roles
         if changed:
             groups = [Group.objects.get_or_create(name=role)[0] for role in set(roles)]
             account.groups.remove(*account.groups.filter(name__in=ROLES))
             account.groups.add(*groups)
+            if GUIDE in previous_roles and GUIDE not in roles:
+                Idea.objects.filter(author=account, author_verified_guide=True).update(author_verified_guide=False)
             account.access_epoch += 1
         record(actor, "change_roles", account.management_key.hex, "updated" if changed else "unchanged")
     if "active" in changes:

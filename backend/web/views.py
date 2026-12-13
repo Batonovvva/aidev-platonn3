@@ -82,6 +82,11 @@ def begin(request, criteria):
 
 
 @require_GET
+def home(request):
+    return render(request, "home.html")
+
+
+@require_GET
 def flight_form(request):
     initial = {name: request.GET[name] for name in FlightForm.base_fields if name in request.GET}
     return render(request, "flight_form.html", {

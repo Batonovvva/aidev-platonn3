@@ -6,6 +6,7 @@ from backend.web import excursion_views, ground_views, hotel_views, idea_views, 
 
 
 urlpatterns = [
+    path("", views.home, name="home"),
     path("avia/", views.flight_form, name="flight_form"),
     path("avia/search/", views.flight_start, name="flight_start"),
     path("avia/search/<str:search>/", views.flight_results, name="flight_results"),
