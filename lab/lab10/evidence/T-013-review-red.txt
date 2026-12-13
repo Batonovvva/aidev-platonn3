@@ -25,3 +25,20 @@ Ran 2 tests in 1.733s
 
 FAILED (failures=2)
 exit code: 1
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-review.py test_home_page_exposes_all_six_guest_sections
+test_home_page_exposes_all_six_guest_sections (__main__.FinalReviewCases.test_home_page_exposes_all_six_guest_sections) ... FAIL
+
+======================================================================
+FAIL: test_home_page_exposes_all_six_guest_sections (__main__.FinalReviewCases.test_home_page_exposes_all_six_guest_sections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-review.py", line 14, in test_home_page_exposes_all_six_guest_sections
+    self.assertEqual(result.status_code, 200)
+AssertionError: 404 != 200
+
+----------------------------------------------------------------------
+Ran 1 test in 1.029s
+
+FAILED (failures=1)
+exit code: 1

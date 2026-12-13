@@ -1,11 +1,23 @@
 """Acceptance checks for audit reads and the current guide verification label."""
 
+import sys
 import unittest
 
 from test_mvp_s10_publication import ACCOUNTS, AUDIT, QUEUE, PublicationAcceptanceTests
 
 
 class FinalReviewCases(PublicationAcceptanceTests):
+    def test_home_page_exposes_all_six_guest_sections(self):
+        from django.test import Client
+
+        result = Client().get("/")
+        self.assertEqual(result.status_code, 200)
+        page = result.content.decode()
+        self.assertIn("Планируйте поездку в одном месте", page)
+        main = page.split("<main", 1)[1]
+        for path in ("/hotels/", "/avia/", "/ground/", "/tours/", "/excursions/", "/ideas/"):
+            self.assertIn(f'href="{path}"', main)
+
     def test_moderator_reads_of_pending_ideas_are_audited(self):
         author, editor, admin = (self.sign_in(name) for name in ("author", "editor", "admin"))
         pending = self.submit(author, self.draft(author))
@@ -32,9 +44,11 @@ class FinalReviewCases(PublicationAcceptanceTests):
 
 
 if __name__ == "__main__":
-    tests = unittest.TestSuite(FinalReviewCases(name) for name in (
+    names = sys.argv[1:] or (
+        "test_home_page_exposes_all_six_guest_sections",
         "test_moderator_reads_of_pending_ideas_are_audited",
         "test_revoking_guide_role_removes_verified_badge_from_existing_idea",
-    ))
+    )
+    tests = unittest.TestSuite(FinalReviewCases(name) for name in names)
     result = unittest.TextTestRunner(verbosity=2).run(tests)
     raise SystemExit(0 if result.wasSuccessful() else 1)
