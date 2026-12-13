@@ -1,0 +1,27 @@
+T-013 RED — воспроизведение двух находок итоговой приёмки на 280c764
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-review.py
+test_moderator_reads_of_pending_ideas_are_audited (__main__.FinalReviewCases.test_moderator_reads_of_pending_ideas_are_audited) ... FAIL
+test_revoking_guide_role_removes_verified_badge_from_existing_idea (__main__.FinalReviewCases.test_revoking_guide_role_removes_verified_badge_from_existing_idea) ... FAIL
+
+======================================================================
+FAIL: test_moderator_reads_of_pending_ideas_are_audited (__main__.FinalReviewCases.test_moderator_reads_of_pending_ideas_are_audited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-review.py", line 17, in test_moderator_reads_of_pending_ideas_are_audited
+    self.assertIn(("read_moderation_queue", "moderation_queue"), relevant)
+AssertionError: ('read_moderation_queue', 'moderation_queue') not found in []
+
+======================================================================
+FAIL: test_revoking_guide_role_removes_verified_badge_from_existing_idea (__main__.FinalReviewCases.test_revoking_guide_role_removes_verified_badge_from_existing_idea)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-review.py", line 28, in test_revoking_guide_role_removes_verified_badge_from_existing_idea
+    self.assertFalse(self.published(published)["author"]["verified_guide"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.733s
+
+FAILED (failures=2)
+exit code: 1
