@@ -290,14 +290,15 @@ def idea_media(request, key):
     public = idea.status == Idea.Status.PUBLISHED and in_snapshot
     if not public:
         in_work = hasattr(idea, "work") and link in text_items(idea.work.content.get("images"))
-        owner = request.user.is_authenticated and request.user.email_verified and request.user.pk == idea.author_id
+        author_access = (not idea.editorial and request.user.is_authenticated
+                         and request.user.email_verified and request.user.pk == idea.author_id)
         reviewer = (
             (idea.editorial or hasattr(idea, "work") and idea.work.state == IdeaWork.State.PENDING)
             and staff_auth.staff_allowed(request, request.user, staff_auth.EDITOR)
         )
-        if idea.status == Idea.Status.BLOCKED or not (owner and (in_snapshot or in_work) or reviewer and in_work):
+        if idea.status == Idea.Status.BLOCKED or not (author_access and (in_snapshot or in_work) or reviewer and in_work):
             return failure(request, "Изображение недоступно", 404)
-        if reviewer and not owner:
+        if reviewer and not author_access:
             try:
                 service.record(request.user, "read_moderation_media", image.key.hex, "read")
             except OperationalError:

@@ -40,6 +40,7 @@ done
 .venv/bin/python lab/lab10/evidence/T-013-review.py
 .venv/bin/python lab/lab10/evidence/T-013-sort.py
 .venv/bin/python lab/lab10/evidence/T-013-media-audit.py
+.venv/bin/python lab/lab10/evidence/T-013-editorial-media.py
 .venv/bin/python lab/lab10/evidence/T-013-recovery.py
 # Playwright can come from the repository's Node environment or NODE_PATH.
 node -e 'require.resolve("playwright")'
