@@ -1,0 +1,35 @@
+Ревизия приложения 1b1eb44. RED FR-011 и Э-3.
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-sort.py
+test_guest_can_choose_price_or_time_in_results (__main__.SortCase.test_guest_can_choose_price_or_time_in_results) ... FAIL
+test_time_and_price_sort_reorder_the_same_search (__main__.SortCase.test_time_and_price_sort_reorder_the_same_search) ...
+  test_time_and_price_sort_reorder_the_same_search (__main__.SortCase.test_time_and_price_sort_reorder_the_same_search) (sort='time') ... FAIL
+
+======================================================================
+FAIL: test_guest_can_choose_price_or_time_in_results (__main__.SortCase.test_guest_can_choose_price_or_time_in_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-sort.py", line 22, in test_guest_can_choose_price_or_time_in_results
+    self.assertRegex(html, r'<select[^>]+name="sort"')
+AssertionError: Regex didn't match: '<select[^>]+name="sort"' not found in '{"criteria": {"trip": "one_way", "origin": "\\u0415\\u043a\\u0430\\u0442\\u0435\\u0440\\u0438\\u043d\\u0431\\u0443\\u0440\\u0433", "destination": "\\u0421\\u0442\\u0430\\u043c\\u0431\\u0443\\u043b", "departure": "2027-01-30", "return_date": "", "travelers": 1, "cabin": "economy"}, "state": "loading", "sources": [{"name": "\\u0422\\u0443\\u0440\\u0441\\u0432\\u043e\\u0434", "state": "waiting"}, {"name": "\\u0410\\u0432\\u0438\\u0430\\u041f\\u0430\\u0440\\u0442\\u043d\\u0451\\u0440", "state": "waiting"}], "offers": [], "currency": "RUB", "message": null}'
+
+======================================================================
+FAIL: test_time_and_price_sort_reorder_the_same_search (__main__.SortCase.test_time_and_price_sort_reorder_the_same_search) (sort='time')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-sort.py", line 36, in test_time_and_price_sort_reorder_the_same_search
+    self.assertEqual([offer["title"] for offer in result["offers"]], expected)
+AssertionError: Lists differ: ['Дешёвый рейс', 'Быстрый рейс'] != ['Быстрый рейс', 'Дешёвый рейс']
+
+First differing element 0:
+'Дешёвый рейс'
+'Быстрый рейс'
+
+- ['Дешёвый рейс', 'Быстрый рейс']
++ ['Быстрый рейс', 'Дешёвый рейс']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.079s
+
+FAILED (failures=2)
+exit code: 1
