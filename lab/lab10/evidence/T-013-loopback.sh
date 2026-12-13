@@ -2,8 +2,9 @@ set -eu
 tps_root=$(mktemp -d)
 tps_pid=
 trap 'if [ -n "$tps_pid" ]; then kill "$tps_pid" 2>/dev/null || true; fi; rm -rf "$tps_root"' EXIT
-printf 'Revision: %s\n' "$(git rev-parse 1b1eb44)"
-git archive 1b1eb44 | tar -xf - -C "$tps_root"
+tps_rev=$(git rev-parse "${1:-1b1eb44}")
+printf 'Revision: %s\n' "$tps_rev"
+git archive "$tps_rev" | tar -xf - -C "$tps_root"
 tps_python="$(pwd)/.venv/bin/python"
 cd "$tps_root"
 mkdir .tps-test

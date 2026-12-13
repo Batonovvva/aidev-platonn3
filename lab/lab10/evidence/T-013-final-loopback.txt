@@ -1,0 +1,76 @@
+$ bash -x lab/lab10/evidence/T-013-loopback.sh 3dbfd11
+
++ set -eu
+++ mktemp -d
++ tps_root=/var/folders/3h/n_1lzhk95wvfkgfszccd1v180000gn/T/tmp.I1YlqgneOm
++ tps_pid=
++ trap 'if [ -n "$tps_pid" ]; then kill "$tps_pid" 2>/dev/null || true; fi; rm -rf "$tps_root"' EXIT
+++ git rev-parse 3dbfd11
++ tps_rev=3dbfd11ab567ca20ae4fb36782f8c2ab21d8f483
++ printf 'Revision: %s\n' 3dbfd11ab567ca20ae4fb36782f8c2ab21d8f483
+Revision: 3dbfd11ab567ca20ae4fb36782f8c2ab21d8f483
++ git archive 3dbfd11ab567ca20ae4fb36782f8c2ab21d8f483
++ tar -xf - -C /var/folders/3h/n_1lzhk95wvfkgfszccd1v180000gn/T/tmp.I1YlqgneOm
+++ pwd
++ tps_python=/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python
++ cd /var/folders/3h/n_1lzhk95wvfkgfszccd1v180000gn/T/tmp.I1YlqgneOm
++ mkdir .tps-test
++ /Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python -m django check --deploy --fail-level WARNING --settings=backend.web.settings
+SystemCheckError: System check identified some issues:
+
+WARNINGS:
+?: (security.W002) You do not have 'django.middleware.clickjacking.XFrameOptionsMiddleware' in your MIDDLEWARE, so your pages will not be served with an 'x-frame-options' header. Unless there is a good reason for your site to be served in a frame, you should consider enabling this header to help prevent clickjacking attacks.
+?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and enabling HTTP Strict Transport Security. Be sure to read the documentation first; enabling HSTS carelessly can cause serious, irreversible problems.
+?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.
+?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessions.
+?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cookie makes it more difficult for network traffic sniffers to steal the CSRF token.
+
+System check identified 5 issues (0 silenced).
++ printf 'Deploy check exit code: %s\n' 1
+Deploy check exit code: 1
++ /Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python -m django migrate --settings=backend.web.settings --noinput
+Operations to perform:
+  Apply all migrations: auth, contenttypes, sessions, web
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying web.0001_initial... OK
+  Applying web.0002_order_session_offset... OK
+  Applying web.0003_idea... OK
+  Applying web.0004_staff_authenticator... OK
+  Applying web.0005_idea_publication... OK
+  Applying web.0006_account_session_epoch... OK
++ /Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python -m django load_idea_demo --settings=backend.web.settings
+Учебные записи доступны. Каталог: /ideas/
++ tps_pid=5985
++ for i in '{1..30}'
++ kill -0 5985
++ /Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python -m django runserver 127.0.0.1:8891 --settings=backend.web.settings --noreload
++ curl -fsS http://127.0.0.1:8891/ -o /dev/null
++ sleep .2
++ for i in '{1..30}'
++ kill -0 5985
++ curl -fsS http://127.0.0.1:8891/ -o /dev/null
++ break
++ /Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/bin/python -
+count=60 http_200=60 concurrency=1 window_s=0.117 p95_ms=2.716 max_ms=10.209
+routes=/,/avia/,/hotels/,/ground/,/tours/,/ideas/
++ '[' -n 5985 ']'
++ kill 5985
++ rm -rf /var/folders/3h/n_1lzhk95wvfkgfszccd1v180000gn/T/tmp.I1YlqgneOm
+lab/lab10/evidence/T-013-loopback.sh: line 46:  5985 Terminated: 15          "$tps_python" -m django runserver 127.0.0.1:8891 --settings=backend.web.settings --noreload > .tps-test/tps.log 2>&1
+
+exit code: 0
