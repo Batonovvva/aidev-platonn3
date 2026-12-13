@@ -1,0 +1,36 @@
+Ревизия приложения 3c50463. RED FR-008/NFR-014.
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-editorial-media.py
+test_editorial_owner_requires_staff_access_and_is_audited (__main__.EditorialMediaCase.test_editorial_owner_requires_staff_access_and_is_audited) ...
+  test_editorial_owner_requires_staff_access_and_is_audited (__main__.EditorialMediaCase.test_editorial_owner_requires_staff_access_and_is_audited) [privileged read appears once] ... FAIL
+  test_editorial_owner_requires_staff_access_and_is_audited (__main__.EditorialMediaCase.test_editorial_owner_requires_staff_access_and_is_audited) [ownership does not bypass revocation] ... FAIL
+
+======================================================================
+FAIL: test_editorial_owner_requires_staff_access_and_is_audited (__main__.EditorialMediaCase.test_editorial_owner_requires_staff_access_and_is_audited) [privileged read appears once]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-editorial-media.py", line 29, in test_editorial_owner_requires_staff_access_and_is_audited
+    self.assertEqual([(event["actor"], event["result"]) for event in entries],
+AssertionError: Lists differ: [] != [('5fe597e327fe4d60b033092dcba9c3e6', 'read')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('5fe597e327fe4d60b033092dcba9c3e6', 'read')
+
+- []
++ [('5fe597e327fe4d60b033092dcba9c3e6', 'read')]
+
+======================================================================
+FAIL: test_editorial_owner_requires_staff_access_and_is_audited (__main__.EditorialMediaCase.test_editorial_owner_requires_staff_access_and_is_audited) [ownership does not bypass revocation]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-editorial-media.py", line 34, in test_editorial_owner_requires_staff_access_and_is_audited
+    self.assertEqual(editor.get(image_url).status_code, 404)
+AssertionError: 200 != 404
+
+----------------------------------------------------------------------
+Ran 1 test in 1.335s
+
+FAILED (failures=2)
+
+exit code: 1
