@@ -297,4 +297,9 @@ def idea_media(request, key):
         )
         if idea.status == Idea.Status.BLOCKED or not (owner and (in_snapshot or in_work) or reviewer and in_work):
             return failure(request, "Изображение недоступно", 404)
+        if reviewer and not owner:
+            try:
+                service.record(request.user, "read_moderation_media", image.key.hex, "read")
+            except OperationalError:
+                return failure(request, "Данные временно недоступны. Повторите запрос", 503)
     return HttpResponse(image.content, content_type=image.mime, headers={"X-Content-Type-Options": "nosniff"})

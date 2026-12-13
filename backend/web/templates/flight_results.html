@@ -21,7 +21,11 @@
       </select></div>
     </div>
     <div class="actions">
-      <span>По цене</span>
+      <label for="sort">Сортировка</label>
+      <select id="sort" name="sort">
+        <option value="price">По цене</option>
+        <option value="time"{% if filters.sort == 'time' %} selected{% endif %}>По времени</option>
+      </select>
       <button type="submit">Применить</button>
       <button type="button" class="secondary" id="reset-filters">Сбросить</button>
     </div>
@@ -97,6 +101,7 @@
     for (const name of ['stopovers', 'carrier', 'airport', 'time_from', 'time_to', 'baggage']) {
       filters.elements[name].value = '';
     }
+    filters.elements.sort.value = 'price';
     loadResults();
   });
   loadResults();

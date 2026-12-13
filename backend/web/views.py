@@ -70,7 +70,11 @@ class FlightForm(forms.Form):
 
 
 def filters_from(request):
-    return {name: request.GET[name] for name in FILTERS if request.GET.get(name)}
+    filters = {name: request.GET[name] for name in FILTERS if request.GET.get(name)}
+    sort = request.GET.get("sort")
+    if sort in ("price", "time"):
+        filters["sort"] = sort
+    return filters
 
 
 def begin(request, criteria):

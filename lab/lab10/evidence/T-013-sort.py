@@ -16,7 +16,7 @@ class SortCase(FlightSearchAcceptanceTests):
         self.partner.beta = [beta_flight(fast)]
 
     def test_guest_can_choose_price_or_time_in_results(self):
-        page = self.client.get(self.start())
+        page = self.client.get(self.start(), headers={"Accept": "text/html"})
         self.assertEqual(page.status_code, 200)
         html = page.content.decode()
         self.assertRegex(html, r'<select[^>]+name="sort"')

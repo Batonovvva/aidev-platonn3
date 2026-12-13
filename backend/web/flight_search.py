@@ -31,6 +31,8 @@ def presentation(search, filters, requested, rate):
     selected = (choice for choice in results if matches(choice.entry, filters))
     currency = comparison_currency([choice.entry for choice in results], requested, rate)
     offers = ordered_offers([present_flight(choice, choice.entry, currency, rate) for choice in selected])
+    if filters.get("sort") == "time":
+        offers.sort(key=lambda offer: offer["duration_minutes"])
     state, message = presentation_state(sources, offers)
     return {
         "criteria": search.criteria, "state": state, "sources": sources,

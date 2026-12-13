@@ -102,6 +102,15 @@ async function waitForCount(page, count) {
       await submit(page);
       await waitForCount(page, 3);
       assert.deepEqual((await articles(page).locator('h2').allTextContents()), ['PC 514', 'SU 2148 + TK 416', 'TK 440']);
+      await page.getByLabel('Сортировка').selectOption('time');
+      await apply(page);
+      await page.waitForFunction(() => document.querySelector('#offers h2')?.textContent === 'TK 440');
+      await page.reload();
+      assert.equal(await page.getByLabel('Сортировка').inputValue(), 'time');
+      await page.waitForFunction(() => document.querySelector('#offers h2')?.textContent === 'TK 440');
+      await page.getByLabel('Сортировка').selectOption('price');
+      await apply(page);
+      await page.waitForFunction(() => document.querySelector('#offers h2')?.textContent === 'PC 514');
       await page.getByLabel('Аэропорт').fill('SVO');
       await apply(page);
       await waitForCount(page, 1);
