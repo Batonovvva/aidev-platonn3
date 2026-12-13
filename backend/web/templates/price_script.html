@@ -1,0 +1,20 @@
+<script>
+  function money(minor, currency) {
+    return new Intl.NumberFormat('ru-RU', {
+      style: 'currency', currency, minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
+    }).format(minor / 100);
+  }
+  function dateTime(iso) {
+    if (!iso) return '';
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso);
+    return match ? match[3] + '.' + match[2] + '.' + match[1] + ', ' + match[4]
+      + (iso.endsWith('Z') ? ' UTC' : ' (UTC' + iso.slice(-6) + ')') : iso;
+  }
+  function rateLabel(rate) {
+    return 'Курс ' + rate.eur_in_rub.replace('.', ',') + ' ₽ за €, обновлён '
+      + dateTime(rate.published_at) + ' · ' + rate.source;
+  }
+  function duration(minutes) {
+    return Math.floor(minutes / 60) + ' ч ' + (minutes % 60) + ' мин';
+  }
+</script>

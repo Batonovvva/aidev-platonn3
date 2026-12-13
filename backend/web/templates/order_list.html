@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы · TPS{% endblock %}
+{% block content %}
+  <h1>Мои заказы</h1>
+  {% for item in orders %}
+    <article>
+      <h2><a href="{% url 'order_detail' order=item.order %}">{{ item.title }}</a></h2>
+      <p>{{ item.status_label }} · <time datetime="{{ item.starts_at }}">{{ item.starts_at }}</time></p>
+      {% if item.number %}<p>Номер {{ item.number }}</p>{% endif %}
+    </article>
+  {% empty %}
+    <p>У вас ещё нет заказов.</p>
+    <a href="{% url 'excursion_catalog' %}">Посмотреть экскурсии</a>
+  {% endfor %}
+{% endblock %}
+{% block script %}{% include "excursion_prices.html" %}{% endblock %}

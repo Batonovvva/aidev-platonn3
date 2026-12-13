@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ excursion.title }} · TPS{% endblock %}
+{% block content %}
+  <a href="{{ catalogue_url }}">Назад к экскурсиям</a>
+  <h1>{{ excursion.title }}</h1>
+  <p>{{ excursion.organizer }} · {{ excursion.language }} · {{ excursion.format }} · {{ excursion.duration_minutes }} мин</p>
+  <p>{{ excursion.description }}</p>
+  <section class="panel">
+    <h2>Программа</h2>
+    <ol>{% for point in excursion.program %}<li>{{ point }}</li>{% endfor %}</ol>
+    <p>Место встречи: {{ excursion.meeting_point }}</p>
+    {% if excursion.restrictions %}
+      <h3>Ограничения</h3>
+      <ul>{% for restriction in excursion.restrictions %}<li>{{ restriction }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if excursion.included_services %}
+      <h3>Включено</h3>
+      <ul>{% for service in excursion.included_services %}<li>{{ service }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p>Правила отмены: {{ excursion.cancellation }}</p>
+  </section>
+  <h2>Сеансы</h2>
+  {% if available %}
+    <a class="button" href="{% url 'excursion_checkout' excursion=excursion.slug %}">Выбрать сеанс и оформить</a>
+  {% else %}
+    <p>Нет доступных сеансов</p>
+  {% endif %}
+  {% for session in excursion.sessions %}
+    <article>
+      <h3><time datetime="{{ session.starts_at }}">{{ session.starts_at }}</time></h3>
+      {% if session.available %}
+        <p>Цена за человека</p>
+        <p>Цена обновлена <time datetime="{{ session.updated_at }}">{{ session.updated_at }}</time></p>
+        {% include "offer_price.html" with price=session.price %}
+        {% if session.discount %}
+          <p>Скидка {{ session.discount.percent }}% от
+            <span data-money="{{ session.discount.original_total_minor|stringformat:'d' }}"
+              data-currency="{{ session.price.original_currency }}"></span></p>
+        {% endif %}
+      {% else %}
+        <p>Нет мест</p>
+      {% endif %}
+    </article>
+  {% endfor %}
+{% endblock %}
+{% block script %}{% include "excursion_prices.html" %}{% endblock %}

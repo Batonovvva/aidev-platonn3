@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Заказ экскурсии · TPS{% endblock %}
+{% block content %}
+  <a href="{% url 'order_list' %}">Мои заказы</a>
+  <h1>{{ title }}</h1>
+  <div class="panel">
+    <p><strong>{{ status_label }}</strong>{% if number %} · Номер {{ number }}{% endif %}</p>
+    <p>Сеанс <time datetime="{{ starts_at }}">{{ starts_at }}</time> · Участников: {{ participants_count }}</p>
+    <p>Итог <strong data-money="{{ total_minor|stringformat:'d' }}" data-currency="{{ currency }}"></strong></p>
+    <p>Правила отмены: {{ rules }}</p>
+    {% if status == "refunded" %}
+      <p>Возврат <strong data-money="{{ refund_minor|stringformat:'d' }}" data-currency="{{ currency }}"></strong></p>
+    {% endif %}
+  </div>
+  {% if message %}<p role="alert" class="warning">{{ message }}</p>{% endif %}
+  {% if payment_url %}
+    <p><a class="button" href="{{ payment_url }}" target="_blank" rel="noopener noreferrer">Открыть страницу оплаты</a></p>
+    <p>После оплаты вернитесь к заказу и проверьте статус.</p>
+  {% endif %}
+  {% if status == "created" or status == "payment_failed" or status == "paying" and not payment_url %}
+    <form method="post" class="actions" action="{% url 'order_pay' order=order %}">
+      {% csrf_token %}
+      {% if confirmation %}<input type="hidden" name="confirmation" value="{{ confirmation }}">{% endif %}
+      <button>{% if confirmation %}Подтвердить новую цену{% elif status == "payment_failed" %}Повторить оплату{% else %}Перейти к оплате{% endif %}</button>
+    </form>
+  {% endif %}
+  {% if status == "paying" or status == "checking" or status == "cancelling" or status == "refunding" %}
+    <form method="post" class="actions" action="{% url 'order_reconcile' order=order %}">
+      {% csrf_token %}
+      <button class="secondary">Проверить статус</button>
+    </form>
+  {% endif %}
+  {% if cancel.confirmation %}
+    <section class="panel">
+      <h2>Подтверждение отмены</h2>
+      <p>К возврату <strong data-money="{{ cancel.refund_minor|stringformat:'d' }}" data-currency="{{ cancel.currency }}"></strong></p>
+      <form method="post" class="actions" action="{% url 'order_cancel' order=order %}">
+        {% csrf_token %}
+        <input type="hidden" name="confirmation" value="{{ cancel.confirmation }}">
+        <button>Подтвердить отмену</button>
+        <a href="{% url 'order_detail' order=order %}">Вернуться к заказу</a>
+      </form>
+    </section>
+  {% elif status == "confirmed" %}
+    <p><a href="{% url 'order_cancel' order=order %}">Рассчитать возврат и отменить</a></p>
+  {% endif %}
+{% endblock %}
+{% block script %}{% include "excursion_prices.html" %}{% endblock %}

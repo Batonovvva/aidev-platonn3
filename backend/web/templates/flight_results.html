@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="actions">
+    <h1>{{ criteria.origin }} → {{ criteria.destination }}</h1>
+    <a href="{{ edit_url }}">Изменить</a>
+  </div>
+  <p>{{ criteria.departure }}{% if criteria.return_date %} — {{ criteria.return_date }}{% endif %} · Путешественники: {{ criteria.travelers }}</p>
+  <form class="panel" id="filters">
+    <div class="grid">
+      <div><label for="stopovers">Пересадки</label><input id="stopovers" name="stopovers" type="number" min="0" value="{{ filters.stopovers }}"></div>
+      <div><label for="carrier">Перевозчик</label><input id="carrier" name="carrier" value="{{ filters.carrier }}"></div>
+      <div><label for="airport">Аэропорт</label><input id="airport" name="airport" value="{{ filters.airport }}"></div>
+      <div><label for="time_from">Время вылета от</label><input id="time_from" name="time_from" type="time" value="{{ filters.time_from }}"></div>
+      <div><label for="time_to">Время вылета до</label><input id="time_to" name="time_to" type="time" value="{{ filters.time_to }}"></div>
+      <div><label for="baggage">Багаж</label><select id="baggage" name="baggage">
+        <option value="">Любой</option>
+        <option value="included"{% if filters.baggage == 'included' %} selected{% endif %}>Включён</option>
+      </select></div>
+      <div><label for="currency">Валюта</label><select id="currency" name="currency">
+        <option value="RUB">₽</option><option value="EUR"{% if filters.currency == 'EUR' %} selected{% endif %}>€</option>
+      </select></div>
+    </div>
+    <div class="actions">
+      <label for="sort">Сортировка</label>
+      <select id="sort" name="sort">
+        <option value="price">По цене</option>
+        <option value="time"{% if filters.sort == 'time' %} selected{% endif %}>По времени</option>
+      </select>
+      <button type="submit">Применить</button>
+      <button type="button" class="secondary" id="reset-filters">Сбросить</button>
+    </div>
+  </form>
+  <p id="result-status" role="status">Загружаем предложения…</p>
+  <ul id="sources"></ul>
+  <div id="offers"></div>
+  <form action="{{ retry_url }}" method="post" id="retry" hidden>
+    {% csrf_token %}
+    <button class="secondary" type="submit">Повторить</button>
+  </form>
+  <noscript><p>Для обновления выдачи включите JavaScript.</p></noscript>
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const filters = document.querySelector('#filters');
+  const statusLine = document.querySelector('#result-status');
+  const offers = document.querySelector('#offers');
+  const sources = document.querySelector('#sources');
+  const retry = document.querySelector('#retry');
+
+  function appendText(parent, tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function show(data, query) {
+    offers.replaceChildren();
+    sources.replaceChildren();
+    const waiting = data.sources.some(source => source.state === 'waiting');
+    statusLine.textContent = data.message || (data.offers.length
+      ? 'Найдено предложений: ' + data.offers.length
+      : 'Загружаем предложения…');
+    for (const source of data.sources) {
+      if (source.state === 'waiting') appendText(sources, 'li', source.name + ' · Загружаем предложения…');
+      if (source.state === 'unavailable') {
+        appendText(sources, 'li', 'Партнёр «' + source.name + '» временно недоступен.'
+          + (data.offers.length ? ' Остальные предложения показаны' : ''));
+      }
+    }
+    for (const offer of data.offers) {
+      const first = offer.segments[0];
+      const row = document.createElement('article');
+      appendText(row, 'h2', offer.title);
+      appendText(row, 'p', [offer.partner, first.carrier, first.flight,
+        'Пересадки: ' + offer.stopovers, offer.baggage || 'Багаж не включён',
+        duration(offer.duration_minutes)].join(' · '));
+      appendText(row, 'strong', money(offer.price.total_minor, offer.price.currency));
+      if (offer.discount) {
+        appendText(row, 'p', 'Скидка ' + offer.discount.percent + '% от '
+          + money(offer.discount.original_total_minor, offer.price.original_currency));
+      }
+      appendText(row, 'p', 'обновлено ' + dateTime(offer.updated_at));
+      if (offer.price.rate || offer.price.notice) {
+        appendText(row, 'p', offer.price.notice || rateLabel(offer.price.rate));
+      }
+      const link = appendText(row, 'a', 'Подробнее');
+      link.href = 'offer/' + encodeURIComponent(offer.selection) + '/?' + query;
+      offers.append(row);
+    }
+    retry.hidden = !data.sources.some(source => source.state === 'unavailable');
+    return waiting;
+  }
+
+</script>
+{% include "search_poll.html" %}
+<script>
+  filters.addEventListener('submit', event => {event.preventDefault(); loadResults();});
+  document.querySelector('#reset-filters').addEventListener('click', () => {
+    for (const name of ['stopovers', 'carrier', 'airport', 'time_from', 'time_to', 'baggage']) {
+      filters.elements[name].value = '';
+    }
+    filters.elements.sort.value = 'price';
+    loadResults();
+  });
+  loadResults();
+</script>
+{% endblock %}

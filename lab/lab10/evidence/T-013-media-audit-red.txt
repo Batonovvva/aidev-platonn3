@@ -1,0 +1,25 @@
+Ревизия приложения 1b1eb44. RED FR-008/NFR-014.
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-media-audit.py
+test_only_privileged_read_of_private_image_is_audited (__main__.MediaAuditCase.test_only_privileged_read_of_private_image_is_audited) ... FAIL
+
+======================================================================
+FAIL: test_only_privileged_read_of_private_image_is_audited (__main__.MediaAuditCase.test_only_privileged_read_of_private_image_is_audited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-media-audit.py", line 28, in test_only_privileged_read_of_private_image_is_audited
+    self.assertEqual([(event["actor"], event["result"]) for event in entries],
+AssertionError: Lists differ: [] != [('ca9e5230a70f42aa8b23df23da8d919f', 'read')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('ca9e5230a70f42aa8b23df23da8d919f', 'read')
+
+- []
++ [('ca9e5230a70f42aa8b23df23da8d919f', 'read')]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.401s
+
+FAILED (failures=1)
+exit code: 1

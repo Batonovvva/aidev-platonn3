@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Учётная запись · TPS{% endblock %}
+{% block content %}
+  {% if screen == "register" %}<h1>Регистрация</h1>
+  {% elif screen == "verify" %}<h1>Подтвердите email</h1><p>Введите код из письма.</p>
+  {% else %}<h1>Вход</h1>{% endif %}
+  {% if message %}<p role="alert" class="warning">{{ message }}</p>{% endif %}
+  <form method="post" class="panel">
+    {% csrf_token %}
+    <p><label for="account-email">Email</label>
+      <input id="account-email" name="email" type="email" autocomplete="email" maxlength="254" required></p>
+    {% if screen == "verify" %}
+      <p><label for="account-code">Код из письма</label>
+        <input id="account-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></p>
+    {% else %}
+      <p><label for="account-password">Пароль</label>
+        <input id="account-password" name="password" type="password" required maxlength="128"
+          {% if screen == "register" %}autocomplete="new-password" minlength="10"{% else %}autocomplete="current-password"{% endif %}></p>
+    {% endif %}
+    {% if status == "mfa_required" %}
+      <p><label for="account-totp">Код из приложения-аутентификатора</label>
+        <input id="account-totp" name="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></p>
+    {% endif %}
+    <button>{% if screen == "register" %}Получить код{% elif screen == "verify" %}Подтвердить email{% else %}Войти{% endif %}</button>
+  </form>
+  <div class="actions">
+    {% if screen != "login" %}<a href="{% url 'account_login' %}?next={{ next_url|urlencode }}">Войти</a>{% endif %}
+    {% if screen != "register" %}<a href="{% url 'account_register' %}?next={{ next_url|urlencode }}">Зарегистрироваться</a>{% endif %}
+    {% if screen != "verify" %}<a href="{% url 'account_verify' %}?next={{ next_url|urlencode }}">Ввести код из письма</a>{% endif %}
+  </div>
+{% endblock %}

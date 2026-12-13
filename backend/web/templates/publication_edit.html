@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · TPS{% endblock %}
+{% block content %}
+  {% if editorial %}<a href="{% url 'editorial_ideas' %}">К редакционным идеям</a>
+  {% else %}<a href="{% url 'my_ideas' %}">К моим идеям</a>{% endif %}
+  <h1>{{ title }}</h1>
+  <p role="status">{{ status_label }}</p>
+  {% if rejection_reason %}<p>Причина отклонения: {{ rejection_reason }}</p>{% endif %}
+  {% if status == "pending" and public %}
+    <p>Изменения отправлены на повторную модерацию. До одобрения в каталоге старая версия.</p>
+  {% endif %}
+  {% if public %}<p><a href="{% url 'idea_detail' idea=slug %}">Открыть в каталоге</a></p>{% endif %}
+  {% if images %}
+    <div class="grid idea-images">
+      {% for image in images %}<img src="{{ image }}" alt="Фото маршрута {{ forloop.counter }}">{% endfor %}
+    </div>
+  {% endif %}
+  {% if status != "pending" and status != "blocked" %}
+    <form method="post" enctype="multipart/form-data" class="panel">
+      {% include "publication_fields.html" %}
+      <button>
+        {% if public and not editorial and status == "published" %}Отправить правки на модерацию
+        {% else %}Сохранить черновик{% endif %}
+      </button>
+    </form>
+  {% endif %}
+  {% if not editorial and status == "draft" %}
+    <form method="post" class="actions" action="{% url 'submit_idea' idea=slug %}">
+      {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+      <button>Отправить на модерацию</button>
+    </form>
+  {% endif %}
+  {% if editorial %}
+    <form method="post" class="actions" action="{% url 'moderation_decision' idea=slug %}">
+      {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+      {% if status == "draft" %}<button name="action" value="publish">Опубликовать</button>{% endif %}
+      {% if public %}<button class="secondary" name="action" value="withdraw">Снять с публикации</button>{% endif %}
+    </form>
+  {% endif %}
+{% endblock %}

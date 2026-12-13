@@ -1,0 +1,2 @@
+<p>{{ idea.author.name }} · {% if idea.author.verified_guide %}Проверенный гид{% else %}Автор без отметки проверенного гида{% endif %}</p>
+<p>Обновлено <time datetime="{{ idea.updated_at }}">{{ idea.updated_at|slice:":10" }}</time></p>

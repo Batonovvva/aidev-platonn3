@@ -1,0 +1,102 @@
+Base: df8ec80. Workspace: T-005 fixes after confirmation.
+Browser: Chrome executable from TPS_BROWSER_EXECUTABLE or the default macOS Chrome path.
+Browser dependency: npm install --prefix /tmp/tps-lab10-browser --no-fund --no-audit playwright@1.56.1
+Server 1: .venv/bin/python -m backend.web.test_partners
+Server 2: .venv/bin/python -m django runserver 127.0.0.1:8000 --settings=backend.web.settings --noreload
+Browser command environment: NODE_PATH=/tmp/tps-lab10-browser/node_modules
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+stdout:
+stderr:
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_handles_an_error_while_creating_demo_offers (test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... ok
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... ok
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... ok
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ... ok
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... ok
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... ok
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... ok
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... ok
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... ok
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... ok
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... ok
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... ok
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... ok
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... ok
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... ok
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... ok
+test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration) ... ok
+test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices) ... ok
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 3.217s
+
+OK
+exit code: 0
+
+$ node lab/lab10/evidence/T-005-review-browser.cjs
+stdout:
+Chrome 154.0.8037.98
+PASS form_csrf
+PASS new_surcharge_before_confirmation
+PASS partner_does_not_receive_tps_cookies
+stderr:
+exit code: 0
+
+$ node lab/lab10/evidence/T-005-browser-flow.cjs
+stdout:
+Chromium engine 154.0.8037.98
+PASS normal { width: 390, height: 844 }
+PASS changed-price { width: 1366, height: 768 }
+PASS timeout { width: 390, height: 844 }
+PASS unavailable { width: 390, height: 844 }
+PASS sold-out { width: 390, height: 844 }
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m django check --settings=backend.web.settings
+stdout:
+System check identified no issues (0 silenced).
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m compileall -q backend
+stdout:
+stderr:
+exit code: 0
+
+$ git diff --exit-code df8ec80 -- backend/tests/test_mvp_s3_flights.py backend/tests/test_mvp_s3_review.py lab/lab10/evidence/T-005-review-browser.cjs
+stdout:
+stderr:
+exit code: 0
+
+$ git diff --check
+stdout:
+stderr:
+exit code: 0

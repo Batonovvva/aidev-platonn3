@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Экскурсии · TPS{% endblock %}
+{% block content %}
+  <h1>Экскурсии</h1>
+  <form class="panel" action="{% url 'excursion_catalog' %}" method="get" id="excursion-filters">
+    {% if form.errors %}<p role="alert">Проверьте параметры поиска</p>{% endif %}
+    <div class="grid">
+      {% for field in form %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button type="submit">Применить</button>
+      <a class="button secondary" href="{% url 'excursion_catalog' %}">Сбросить фильтры</a>
+    </div>
+  </form>
+  {% if catalogue.price_filter_notice %}<p role="status" class="warning">{{ catalogue.price_filter_notice }}</p>{% endif %}
+  {% if catalogue.state == "unavailable" %}
+    <p role="alert">{{ catalogue.message }}</p>
+    <p><a class="button" href="{{ retry_url }}">Повторить</a></p>
+  {% elif catalogue.state == "empty" %}
+    <p role="status">Экскурсий не нашлось. Измените фильтры</p>
+  {% endif %}
+  <div id="excursions">
+    {% for item in catalogue.excursions %}
+      <article>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.organizer }} · {{ item.city }}, {{ item.country }}</p>
+        <p>{{ item.language }} · {{ item.format }} · {{ item.duration_minutes }} мин</p>
+        {% if item.next_session %}
+          <p>Ближайший сеанс <time datetime="{{ item.next_session }}">{{ item.next_session }}</time></p>
+          <p><strong data-money="{{ item.price.total_minor|stringformat:'d' }}"
+            data-currency="{{ item.price.currency }}"></strong> за человека</p>
+          {% if item.price.notice %}<p class="warning">{{ item.price.notice }}</p>{% endif %}
+          {% if item.price.rate %}
+            <p data-rate="{{ item.price.rate.eur_in_rub }}" data-source="{{ item.price.rate.source }}"
+              data-published="{{ item.price.rate.published_at }}"></p>
+          {% endif %}
+          {% if item.discount %}
+            <p>Скидка {{ item.discount.percent }}% от
+              <span data-money="{{ item.discount.original_total_minor|stringformat:'d' }}"
+                data-currency="{{ item.price.original_currency }}"></span></p>
+          {% endif %}
+        {% else %}
+          <p>Нет доступных сеансов</p>
+        {% endif %}
+        <p><a href="{{ item.url }}">Подробнее</a></p>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
+{% block script %}{% include "excursion_prices.html" %}{% endblock %}

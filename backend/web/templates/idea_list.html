@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Идеи · TPS{% endblock %}
+{% block content %}
+  <h1>Идеи</h1>
+  <p><a href="{% url 'my_ideas' %}">Мои идеи</a></p>
+  <form method="get" action="{% url 'idea_list' %}" class="panel">
+    <div class="grid">
+      {% for field in form %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button>Применить</button>
+      <a href="{% url 'idea_list' %}">Сбросить фильтры</a>
+    </div>
+  </form>
+  {% if message %}<p role="alert" class="warning">{{ message }}</p>{% endif %}
+  {% if retry_url %}<p><a href="{{ retry_url }}">Повторить</a></p>{% endif %}
+  {% if state == "empty" %}
+    <p>Идей пока нет. Измените фильтры или загляните позже.</p>
+  {% endif %}
+  {% for idea in ideas %}
+    <article>
+      <h2>{{ idea.title }}</h2>
+      <p>{{ idea.destination }} · Дней: {{ idea.duration_days }} · {{ idea.season }} · {{ idea.theme }}</p>
+      {% include "idea_attribution.html" %}
+      {% include "idea_budget.html" with budget=idea.budget %}
+      <a class="button secondary" href="{% url 'idea_detail' idea=idea.slug %}"
+        aria-label="Читать «{{ idea.title }}»">Читать</a>
+    </article>
+  {% endfor %}
+{% endblock %}
+{% block script %}{% include "idea_display.html" %}{% endblock %}

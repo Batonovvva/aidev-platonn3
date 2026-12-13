@@ -1,0 +1,736 @@
+Base: 5c1d69c96407d3d6b1d759dd5184b0631d2d5338. Workspace: T-008 test-first changes before RED commit.
+
+$ .venv/bin/python --version
+stdout:
+Python 3.12.15
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m django --version
+stdout:
+5.2.20
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m unittest discover -s backend/tests -p 'test_mvp_s6*.py' -v
+stdout:
+stderr:
+test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf) ... FAIL
+test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group) ... FAIL
+test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration) ... FAIL
+test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section) ... FAIL
+test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined) ... FAIL
+test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total) ... FAIL
+test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies) ... FAIL
+test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree) ... FAIL
+test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate) ... FAIL
+test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used) ... FAIL
+test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) ...
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '', 'start_to': ''}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_to': '', 'duration_days': '7'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-03'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'duration_days': '0'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'travelers': '0'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-31'}) ... FAIL
+test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group) ... FAIL
+test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation) ... FAIL
+test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour) ... FAIL
+test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search) ... FAIL
+test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff) ... FAIL
+test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input) ... FAIL
+
+======================================================================
+FAIL: test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 172, in test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf
+    self.assertEqual(form.status_code, 200, form.content)
+AssertionError: 501 != 200 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 206, in test_s6_a1_card_contains_package_and_total_for_group
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 188, in test_s6_a1_partner_queries_by_date_and_duration
+    dated = self.await_results(self.start())
+                               ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 242, in test_s6_a2_browser_filters_match_the_tour_section
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 224, in test_s6_a2_filters_are_inclusive_and_can_be_combined
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 252, in test_s6_a2_price_filter_uses_display_currency_and_group_total
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 266, in test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies
+    result = self.await_results(self.start(), currency="EUR", max_price="500")
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 300, in test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree
+    beta, alpha = self.await_results(self.start())["offers"]
+                                     ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 272, in test_s6_a3_included_services_and_optional_charges_stay_separate
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 290, in test_s6_a3_partner_price_for_different_group_is_not_used
+    result = self.await_results(self.start())
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '', 'start_to': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_to': '', 'duration_days': '7'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-03'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'duration_days': '0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'travelers': '0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-31'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 374, in test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 343, in test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 323, in test_s6_b1_warning_and_redirect_open_the_selected_tour
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 413, in test_s6_b2_all_outage_is_distinct_from_empty_search
+    failed = self.await_results(self.start(), "unavailable")
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 418, in test_s6_b2_other_session_cannot_access_offer_or_handoff
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 396, in test_s6_b2_partial_failure_and_empty_retry_keep_input
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.404s
+
+FAILED (failures=22)
+exit code: 1
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+stdout:
+stderr:
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_handles_an_error_while_creating_demo_offers (test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... ok
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... ok
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... ok
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ... ok
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... ok
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... ok
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... ok
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... ok
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... ok
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... ok
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... ok
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... ok
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... ok
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... ok
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... ok
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... ok
+test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration) ... ok
+test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices) ... ok
+test_s4_a1_missing_rating_is_not_manufactured (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_missing_rating_is_not_manufactured) ... ok
+test_s4_a1_request_and_card_for_multiple_rooms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_request_and_card_for_multiple_rooms) ... ok
+test_s4_a1_russian_form_and_csrf_protected_browser_submission (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_russian_form_and_csrf_protected_browser_submission) ... ok
+test_s4_a2_invalid_dates_and_counts_do_not_call_partners (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a2_invalid_dates_and_counts_do_not_call_partners) ... ok
+test_s4_b1_only_explicit_mappings_join_two_partner_offers (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b1_only_explicit_mappings_join_two_partner_offers) ... ok
+test_s4_b2_convert_for_comparison_keep_original_and_rate (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_convert_for_comparison_keep_original_and_rate) ... ok
+test_s4_b2_only_verifiable_discounts_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_only_verifiable_discounts_are_displayed) ... ok
+test_s4_b2_price_order_and_each_tariffs_terms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_price_order_and_each_tariffs_terms) ... ok
+test_s4_b3_handoff_opens_only_the_chosen_tariff (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_handoff_opens_only_the_chosen_tariff) ... ok
+test_s4_b3_partner_loses_availability_after_user_sees_quote (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_partner_loses_availability_after_user_sees_quote) ... ok
+test_s4_b3_price_changes_require_fresh_confirmation (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_price_changes_require_fresh_confirmation) ... ok
+test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed) ... ok
+test_s4_b4_partial_failure_empty_and_retry_preserve_criteria (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_partial_failure_empty_and_retry_preserve_criteria) ... ok
+test_s4_b4_results_and_selection_are_not_shared_between_guests (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_results_and_selection_are_not_shared_between_guests) ... ok
+test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf) ... ok
+test_s5_a1_cards_show_shared_and_transport_specific_fields (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_cards_show_shared_and_transport_specific_fields) ... ok
+test_s5_a1_currency_conversion_retains_source_price (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_currency_conversion_retains_source_price) ... ok
+test_s5_a1_partner_queries_and_sorted_train_and_bus_results (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_partner_queries_and_sorted_train_and_bus_results) ... ok
+test_s5_a1_unverifiable_discount_is_not_displayed (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_unverifiable_discount_is_not_displayed) ... ok
+test_s5_a2_browser_filters_are_relevant_to_trains_and_buses (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_browser_filters_are_relevant_to_trains_and_buses) ... ok
+test_s5_a2_filters_use_local_departure_and_combine (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_filters_use_local_departure_and_combine) ... ok
+test_s5_a3_invalid_fields_preserve_input_and_skip_partners (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a3_invalid_fields_preserve_input_and_skip_partners) ... ok
+test_s5_b1_sold_out_blocks_confirmed_redirect (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_sold_out_blocks_confirmed_redirect) ... ok
+test_s5_b1_train_price_change_requires_fresh_confirmation (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_train_price_change_requires_fresh_confirmation) ... ok
+test_s5_b1_warning_and_redirect_open_the_selected_bus (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_warning_and_redirect_open_the_selected_bus) ... ok
+test_s5_b2_all_outage_is_distinct_from_empty_search (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_all_outage_is_distinct_from_empty_search) ... ok
+test_s5_b2_other_session_cannot_access_route_or_handoff (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_other_session_cannot_access_route_or_handoff) ... ok
+test_s5_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_partial_failure_and_empty_retry_keep_input) ... ok
+test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf) ... FAIL
+test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group) ... FAIL
+test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration) ... FAIL
+test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section) ... FAIL
+test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined) ... FAIL
+test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total) ... FAIL
+test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies) ... FAIL
+test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree) ... FAIL
+test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate) ... FAIL
+test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used) ... FAIL
+test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) ...
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '', 'start_to': ''}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_to': '', 'duration_days': '7'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-03'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'duration_days': '0'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'travelers': '0'}) ... FAIL
+  test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-31'}) ... FAIL
+test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group) ... FAIL
+test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation) ... FAIL
+test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour) ... FAIL
+test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search) ... FAIL
+test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff) ... FAIL
+test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input) ... FAIL
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+======================================================================
+FAIL: test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 172, in test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf
+    self.assertEqual(form.status_code, 200, form.content)
+AssertionError: 501 != 200 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 206, in test_s6_a1_card_contains_package_and_total_for_group
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 188, in test_s6_a1_partner_queries_by_date_and_duration
+    dated = self.await_results(self.start())
+                               ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 242, in test_s6_a2_browser_filters_match_the_tour_section
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 224, in test_s6_a2_filters_are_inclusive_and_can_be_combined
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 252, in test_s6_a2_price_filter_uses_display_currency_and_group_total
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 266, in test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies
+    result = self.await_results(self.start(), currency="EUR", max_price="500")
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 300, in test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree
+    beta, alpha = self.await_results(self.start())["offers"]
+                                     ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 272, in test_s6_a3_included_services_and_optional_charges_stay_separate
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 290, in test_s6_a3_partner_price_for_different_group_is_not_used
+    result = self.await_results(self.start())
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '', 'start_to': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_to': '', 'duration_days': '7'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-03'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'duration_days': '0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'travelers': '0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) (changes={'start_from': '2027-02-31'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 316, in test_s6_a4_invalid_search_does_not_call_partners
+    payload = self.json_response(response, 400)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 400 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 374, in test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 343, in test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 323, in test_s6_b1_warning_and_redirect_open_the_selected_tour
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 413, in test_s6_b2_all_outage_is_distinct_from_empty_search
+    failed = self.await_results(self.start(), "unavailable")
+                                ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 418, in test_s6_b2_other_session_cannot_access_offer_or_handoff
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+======================================================================
+FAIL: test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 396, in test_s6_b2_partial_failure_and_empty_retry_keep_input
+    results = self.start()
+              ^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 150, in start
+    payload = self.json_response(response, 202)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s6_tours.py", line 145, in json_response
+    self.assertEqual(response.status_code, status, response.content[:200])
+AssertionError: 501 != 202 : b'T-008'
+
+----------------------------------------------------------------------
+Ran 90 tests in 4.682s
+
+FAILED (failures=22)
+exit code: 1
+
+$ .venv/bin/python -m django check --settings=backend.web.settings
+stdout:
+System check identified no issues (0 silenced).
+stderr:
+exit code: 0
+
+$ .venv/bin/python -m compileall -q backend
+stdout:
+stderr:
+exit code: 0
+
+$ git diff --check
+stdout:
+stderr:
+exit code: 0

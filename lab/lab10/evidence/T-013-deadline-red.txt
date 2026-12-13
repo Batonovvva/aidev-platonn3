@@ -1,0 +1,21 @@
+T-013 — открытый случай М-2: через 16 минут после оплаты поставщик всё ещё возвращает pending.
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-013-deadline.py
+test_paid_order_should_reach_a_terminal_state_when_supplier_stays_pending (__main__.DeadlineCase.test_paid_order_should_reach_a_terminal_state_when_supplier_stays_pending) ... order=b3f3fab4-81fd-4a97-af97-c5cc4e83938d event=a8495313-65c2-463c-9aa9-7764e5fd4d48 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=b3f3fab4-81fd-4a97-af97-c5cc4e83938d event=7756c152-639d-49f9-8887-83a4ec1ab681 operation=70c7d3b8-3669-44eb-a334-52bacb4e5667 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=b3f3fab4-81fd-4a97-af97-c5cc4e83938d event=d3bacd79-1977-4c40-b3eb-be882ba7c876 operation=70c7d3b8-3669-44eb-a334-52bacb4e5667 actor=system result=checking time=2027-01-28T09:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_paid_order_should_reach_a_terminal_state_when_supplier_stays_pending (__main__.DeadlineCase.test_paid_order_should_reach_a_terminal_state_when_supplier_stays_pending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-013-deadline.py", line 18, in test_paid_order_should_reach_a_terminal_state_when_supplier_stays_pending
+    self.assertIn(self.get(path)["status"], ("confirmed", "refunded"))
+AssertionError: 'checking' not found in ('confirmed', 'refunded')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.719s
+
+FAILED (failures=1)
+exit code: 1

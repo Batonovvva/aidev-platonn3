@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · TPS{% endblock %}
+{% block content %}
+  <h1>Перейти к партнёру</h1>
+  <section class="panel">
+    <p>{{ partner }} · {{ title }}</p>
+    <p>Окончательные цену и условия подтверждает партнёр. Профиль и контакты не передаются</p>
+    <p id="quote-status" role="status">Проверяем цену и наличие…</p>
+    <ul id="quote-terms" aria-label="Актуальная цена и условия" hidden></ul>
+    <form method="post" class="actions" id="confirmation">
+      {% csrf_token %}
+      <input type="hidden" name="confirmation">
+      <button type="submit" disabled>Продолжить</button>
+      <a href="{{ card_url }}">Вернуться</a>
+    </form>
+    <div class="actions">
+      <button type="button" class="secondary" id="retry-quote" hidden>Повторить</button>
+      <a href="{{ results_url }}">Вернуться к результатам</a>
+    </div>
+  </section>
+  {{ details|json_script:"quote-data" }}
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  const quoteStatus = document.querySelector('#quote-status');
+  const quoteTerms = document.querySelector('#quote-terms');
+  const confirmationForm = document.querySelector('#confirmation');
+  const continueButton = confirmationForm.querySelector('button');
+  const retryQuote = document.querySelector('#retry-quote');
+
+  function showTerms(quote) {
+    quoteTerms.replaceChildren();
+    quoteTerms.hidden = !quote.price;
+    if (!quote.price) return;
+
+    function line(text) {
+      const row = document.createElement('li');
+      row.textContent = text;
+      quoteTerms.append(row);
+    }
+
+    const {price, terms} = quote;
+    line('Тариф: ' + money(price.base_minor, price.currency));
+    for (const charge of price.included) {
+      line(charge.label + ': ' + money(charge.amount_minor, price.currency));
+    }
+    for (const charge of price.additional) {
+      const amount = charge.amount_minor === null
+        ? 'сумма неизвестна' : money(charge.amount_minor, price.currency);
+      line('Доплата: ' + charge.label + ' — ' + amount + ' (не включено)');
+    }
+    if (price.notice) line(price.notice);
+    if (price.rate) {
+      line('Цена партнёра: ' + money(price.original_total_minor, price.original_currency));
+      line(rateLabel(price.rate));
+    }
+    if (terms?.included_services) {
+      line('Цена за всю группу · Путешественники: ' + terms.travelers);
+      line('Выезд: ' + terms.start_date + ' · Длительность: ' + terms.duration_days + ' дн.');
+      line(terms.transport + ' · ' + terms.accommodation + ' · Категория отеля: ' +
+        terms.hotel_category + ' · ' + terms.meal);
+      for (const service of terms.included_services) line('Включено: ' + service);
+      if (terms.cancellation) line(terms.cancellation);
+    } else if (terms?.room_type) {
+      line(terms.room_type + ' · ' + terms.meal);
+      if (terms.cancellation) line(terms.cancellation);
+    } else if (terms?.transport) {
+      line([terms.transport_label, terms.carrier, terms.travel_class, terms.seat, terms.fare]
+        .filter(Boolean).join(' · '));
+      line('Багаж: ' + (terms.baggage || 'не включён') +
+        ' · Пересадки: ' + terms.stopovers + ' · ' + duration(terms.duration_minutes));
+      if (terms.cancellation) line(terms.cancellation);
+      for (const segment of terms.segments) {
+        line(segment.origin + ' ' + dateTime(segment.departure_at) + ' → ' +
+          segment.destination + ' ' + dateTime(segment.arrival_at));
+      }
+    } else if (terms?.segments) {
+      line(terms.fare + ' · Багаж: ' + (terms.baggage || 'не включён') +
+        ' · Пересадки: ' + terms.stopovers + ' · ' + duration(terms.duration_minutes));
+      if (terms.cancellation) line(terms.cancellation);
+      for (const segment of terms.segments) {
+        line(segment.carrier + ' · ' + segment.flight + ' · ' +
+          segment.departure_airport + ' ' + dateTime(segment.departure_at) + ' → ' +
+          segment.arrival_airport + ' ' + dateTime(segment.arrival_at));
+      }
+    }
+  }
+
+  function showQuote(quote) {
+    const amount = quote.price && money(quote.price.total_minor, quote.price.currency);
+    const previous = quote.previous && money(quote.previous.total_minor, quote.previous.currency);
+    if (quote.state === 'changed') {
+      quoteStatus.textContent = previous !== amount
+        ? 'Цена изменилась: ' + previous + ' → ' + amount + '. Продолжить с новой ценой?'
+        : 'Условия изменились. Продолжить с обновлённым предложением за ' + amount + '?';
+    } else if (quote.state === 'sold_out') {
+      quoteStatus.textContent = 'Предложение больше недоступно';
+    } else if (quote.state === 'unavailable') {
+      quoteStatus.textContent = 'Не удалось проверить цену. Попробуйте ещё раз';
+    } else {
+      quoteStatus.textContent = amount || 'Проверяем цену и наличие…';
+    }
+    showTerms(quote);
+    confirmationForm.elements.confirmation.value = quote.confirmation || '';
+    continueButton.disabled = !quote.confirmation;
+    retryQuote.hidden = !['unavailable', 'sold_out'].includes(quote.state);
+  }
+
+  async function loadQuote() {
+    showQuote({state: 'checking'});
+    try {
+      const response = await fetch(location.href, {headers: {'Accept': 'application/json'}, cache: 'no-store'});
+      if (!response.ok) throw new Error('quote unavailable');
+      showQuote(await response.json());
+    } catch (error) {
+      showQuote({state: 'unavailable'});
+    }
+  }
+
+  retryQuote.addEventListener('click', loadQuote);
+  const initial = JSON.parse(document.querySelector('#quote-data').textContent);
+  if (initial.state === 'checking') loadQuote();
+  else showQuote(initial);
+  confirmationForm.addEventListener('submit', () => {
+    continueButton.disabled = true;
+    quoteStatus.textContent = 'Проверяем цену и наличие…';
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Управление доступом · TPS{% endblock %}
+{% block content %}
+  <h1>Управление доступом</h1>
+  <p><a href="{% url 'publication_audit' %}">Журнал действий</a></p>
+  {% for account in accounts %}
+    <article>
+      <h2>{{ account.email }}</h2>
+      <form method="post" action="{% url 'manage_account' key=account.key %}">
+        {% csrf_token %}<input type="hidden" name="action" value="roles">
+        <fieldset><legend>Роли</legend>
+          <label><input type="checkbox" name="roles" value="verified_guide" {% if "verified_guide" in account.roles %}checked{% endif %}> Проверенный гид</label>
+          <label><input type="checkbox" name="roles" value="editor" {% if "editor" in account.roles %}checked{% endif %}> Редактор</label>
+          <label><input type="checkbox" name="roles" value="administrator" {% if "administrator" in account.roles %}checked{% endif %}> Администратор</label>
+        </fieldset>
+        <button>Сохранить роли</button>
+      </form>
+      <form method="post" class="actions" action="{% url 'manage_account' key=account.key %}">
+        {% csrf_token %}<input type="hidden" name="action" value="active">
+        {% if account.active %}<button class="secondary" name="active" value="no">Отключить доступ</button>
+        {% else %}<button class="secondary" name="active" value="yes">Включить доступ</button>{% endif %}
+      </form>
+    </article>
+  {% endfor %}
+  <h2>Опубликованные идеи</h2>
+  {% for idea in public_ideas %}
+    <article>
+      <a href="{% url 'idea_detail' idea=idea.slug %}">{{ idea.title }}</a>
+      <form method="post" class="actions" action="{% url 'block_idea' idea=idea.slug %}">
+        {% csrf_token %}<button class="secondary">Заблокировать идею</button>
+      </form>
+    </article>
+  {% endfor %}
+{% endblock %}

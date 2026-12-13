@@ -1,0 +1,63 @@
+Base: de6e16a. Workspace: T-005 test-first regressions found at review.
+Browser dependency: npm install --prefix /tmp/tps-lab10-browser --no-fund --no-audit playwright@1.56.1
+Server 1: .venv/bin/python -m backend.web.test_partners
+Server 2: .venv/bin/python -m django runserver 127.0.0.1:8000 --settings=backend.web.settings --noreload
+Browser command environment: NODE_PATH=/tmp/tps-lab10-browser/node_modules
+
+$ .venv/bin/python -m unittest discover -s backend/tests -p test_mvp_s3_review.py -v
+stdout:
+stderr:
+test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration) ... FAIL
+test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices) ... FAIL
+
+======================================================================
+FAIL: test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_review.py", line 55, in test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration
+    self.assertEqual(arrival.utcoffset(), arrival.astimezone(ZoneInfo("Europe/Istanbul")).utcoffset())
+AssertionError: datetime.timedelta(seconds=14400) != datetime.timedelta(seconds=10800)
+
+======================================================================
+FAIL: test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s3_review.py", line 41, in test_quote_in_another_currency_without_rate_preserves_both_original_prices
+    self.assertEqual(quote.status_code, 200)
+AssertionError: 500 != 200
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.056s
+
+FAILED (failures=2)
+exit code: 1
+
+$ node lab/lab10/evidence/T-005-review-browser.cjs
+stdout:
+Chrome 154.0.8037.98
+stderr:
+FAIL form_csrf Browser form must redirect. Origin=null
+
+403 !== 303
+
+FAIL new_surcharge_before_confirmation A new surcharge must be visible before the Continue button is enabled.
+FAIL partner_does_not_receive_tps_cookies The test partner must not receive TPS cookies.
++ actual - expected
+
++ [
++   'csrftoken',
++   'sessionid'
++ ]
+- []
+
+exit code: 1
+
+$ .venv/bin/python -m compileall -q backend
+stdout:
+stderr:
+exit code: 0
+
+$ git diff --check
+stdout:
+stderr:
+exit code: 0

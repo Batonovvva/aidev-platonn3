@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ group.title }} · TPS{% endblock %}
+{% block content %}
+  <a href="{{ results_url }}">Назад к результатам</a>
+  <h1>{{ group.title }}</h1>
+  <p>{{ group.address }}</p>
+  {% if group.rating is not None %}<p>Рейтинг: {{ group.rating }}</p>{% endif %}
+  {% if group.photos %}
+    <div class="grid">
+      {% for photo in group.photos %}
+        <img src="{{ photo }}" alt="Фото: партнёр" style="width: 100%; max-width: 24rem; aspect-ratio: 16 / 9">
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if group.amenities %}
+    <h2>Удобства</h2>
+    <ul>{% for amenity in group.amenities %}<li>{{ amenity }}</li>{% endfor %}</ul>
+  {% endif %}
+  <h2>Предложения партнёров</h2>
+  {% for offer in offers %}
+    <article>
+      <h3>{{ offer.partner }} · {{ offer.room_type }}</h3>
+      <p>{{ offer.meal }}</p>
+      {% if offer.cancellation %}<p>{{ offer.cancellation }}</p>{% endif %}
+      <p>Цена обновлена <time datetime="{{ offer.updated_at }}">{{ offer.updated_at }}</time></p>
+      {% include "offer_price.html" with price=offer.price %}
+      {% if offer.discount %}
+        <p>Скидка {{ offer.discount.percent }}% от
+          <span data-money="{{ offer.discount.original_total_minor|stringformat:'d' }}"
+            data-currency="{{ offer.price.original_currency }}"></span></p>
+      {% endif %}
+      <p><a class="button" href="{{ offer.handoff_url }}">Перейти к партнёру</a></p>
+    </article>
+  {% endfor %}
+{% endblock %}
+{% block script %}
+{% include "price_script.html" %}
+<script>
+  for (const time of document.querySelectorAll('time')) time.textContent = dateTime(time.dateTime);
+  for (const element of document.querySelectorAll('[data-money]')) {
+    element.textContent = money(Number(element.dataset.money), element.dataset.currency);
+  }
+  for (const element of document.querySelectorAll('[data-rate]')) {
+    const rate = {eur_in_rub: element.dataset.rate, source: element.dataset.source,
+      published_at: element.dataset.published};
+    element.textContent = rateLabel(rate);
+  }
+</script>
+{% endblock %}

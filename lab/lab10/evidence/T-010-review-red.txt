@@ -1,0 +1,144 @@
+T-010: диагностика перед исправлениями независимого ревью
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-010-review.py
+test_order_keeps_source_local_time_on_read (__main__.ReviewCases.test_order_keeps_source_local_time_on_read) ... order=1d171442-35ac-4fae-9142-b90fc2ee3ce5 event=65ac4058-1a0a-48f2-9d11-037a8591c6bd operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+FAIL
+test_booking_uses_supplier_wire_amount_field (__main__.ReviewCases.test_booking_uses_supplier_wire_amount_field) ... order=298645af-3453-44a8-961a-4b2f572f56a3 event=019f410d-7d13-42bc-8779-726ef8360fd1 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=298645af-3453-44a8-961a-4b2f572f56a3 event=b2efa605-ba42-4cde-9c49-bd1b1d4d6cf5 operation=1fe56d0c-ef49-4cdc-86d7-83b2dd9a5ef6 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=298645af-3453-44a8-961a-4b2f572f56a3 event=043d4e8b-0ea4-4e04-8b9c-8ffce2c479b6 operation=1fe56d0c-ef49-4cdc-86d7-83b2dd9a5ef6 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=298645af-3453-44a8-961a-4b2f572f56a3 event=9fec6a18-4413-4a0a-8b8f-454103c813c9 operation=1fa2eedc-ea9e-4230-b2ac-f93e0f852c97 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+FAIL
+test_worker_confirms_order_without_browser_callback (__main__.ReviewCases.test_worker_confirms_order_without_browser_callback) ... order=da4fb5cc-b3ec-473d-9d96-ee44761967ea event=233da731-70ba-4f87-a46d-2480679cf559 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=da4fb5cc-b3ec-473d-9d96-ee44761967ea event=2aedc609-9a12-4512-8b9f-ecce7d0ead7a operation=3e35ccd3-40ea-4d4c-ae1f-1ab7f7700844 actor=user result=paying time=2027-01-28T09:00:00+03:00
+FAIL
+test_worker_retries_mail_after_losing_response_to_notification (__main__.ReviewCases.test_worker_retries_mail_after_losing_response_to_notification) ... order=82b1b2a0-bb1d-4319-a495-b70e8a9b8209 event=d982072d-7a07-452e-9c0b-01428f348d50 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=82b1b2a0-bb1d-4319-a495-b70e8a9b8209 event=1d695749-a4c0-4e22-a2ce-d82b0d125a1f operation=1c501e35-b996-43aa-9711-a5b1af4c312d actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=82b1b2a0-bb1d-4319-a495-b70e8a9b8209 event=ab6150ca-5eac-4c0b-a137-ad160d460912 operation=1c501e35-b996-43aa-9711-a5b1af4c312d actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=82b1b2a0-bb1d-4319-a495-b70e8a9b8209 event=e14de981-77ed-4612-843e-cc115e8b6494 operation=e43ebc48-c6d0-4ef3-a4d4-9ccfcb9a42f7 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_order_keeps_source_local_time_on_read (__main__.ReviewCases.test_order_keeps_source_local_time_on_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 19, in test_order_keeps_source_local_time_on_read
+    self.assertEqual(self.get(path)["starts_at"], SESSION_START)
+AssertionError: '2027-01-30T07:00:00+00:00' != '2027-01-30T10:00:00+03:00'
+- 2027-01-30T07:00:00+00:00
+?             -        ^
++ 2027-01-30T10:00:00+03:00
+?            +         ^
+
+
+======================================================================
+FAIL: test_booking_uses_supplier_wire_amount_field (__main__.ReviewCases.test_booking_uses_supplier_wire_amount_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 25, in test_booking_uses_supplier_wire_amount_field
+    self.assertEqual(request.get("total_minor"), self.partners.quote["total_minor"])
+AssertionError: None != 840000
+
+======================================================================
+FAIL: test_worker_confirms_order_without_browser_callback (__main__.ReviewCases.test_worker_confirms_order_without_browser_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 110, in call_command
+    app_name = get_commands()[command_name]
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 13, in sweep
+    call_command("reconcile_orders", once=True, verbosity=0)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 112, in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+django.core.management.base.CommandError: Unknown command: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 33, in test_worker_confirms_order_without_browser_callback
+    self.sweep()
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 15, in sweep
+    self.fail(f"Сверка без участия пользователя недоступна: {error}")
+AssertionError: Сверка без участия пользователя недоступна: Unknown command: 'reconcile_orders'
+
+======================================================================
+FAIL: test_worker_retries_mail_after_losing_response_to_notification (__main__.ReviewCases.test_worker_retries_mail_after_losing_response_to_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 110, in call_command
+    app_name = get_commands()[command_name]
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 13, in sweep
+    call_command("reconcile_orders", once=True, verbosity=0)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 112, in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+django.core.management.base.CommandError: Unknown command: 'reconcile_orders'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 43, in test_worker_retries_mail_after_losing_response_to_notification
+    self.sweep()
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 15, in sweep
+    self.fail(f"Сверка без участия пользователя недоступна: {error}")
+AssertionError: Сверка без участия пользователя недоступна: Unknown command: 'reconcile_orders'
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.194s
+
+FAILED (failures=4)
+exit code: 1
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-010-review.py test_payment_rejects_session_started_during_quote
+test_payment_rejects_session_started_during_quote (__main__.ReviewCases.test_payment_rejects_session_started_during_quote) ... order=8d34d2e8-130f-4e8c-ae22-56984d236f37 event=d52d5d88-e4da-4190-9646-43ffcde449dc operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=8d34d2e8-130f-4e8c-ae22-56984d236f37 event=0753ff93-dfe1-4c92-a833-20894d7afd23 operation=eee448f5-6db8-48d0-a07c-c238b8237176 actor=user result=paying time=2027-01-30T10:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_payment_rejects_session_started_during_quote (__main__.ReviewCases.test_payment_rejects_session_started_during_quote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 42, in test_payment_rejects_session_started_during_quote
+    reply = self.post(path + "pay/", expected=409)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s8_orders.py", line 146, in post
+    self.assertEqual(response.status_code, expected, response.content[:200])
+AssertionError: 200 != 409 : b'{"order": "8d34d2e8-130f-4e8c-ae22-56984d236f37", "number": null, "status": "paying", "status_label": "\\u041e\\u0436\\u0438\\u0434\\u0430\\u0435\\u0442 \\u043e\\u043f\\u043b\\u0430\\u0442\\u044b", "title": "\\u042'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.626s
+
+FAILED (failures=1)
+exit code: 1
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-010-review.py test_worker_recovers_booking_intent_from_previous_payload
+test_worker_recovers_booking_intent_from_previous_payload (__main__.ReviewCases.test_worker_recovers_booking_intent_from_previous_payload) ... order=a31bce86-e910-472a-a2ba-c7465714aad8 event=a7601dab-40a0-456d-bd9d-a89cabc06e59 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=a31bce86-e910-472a-a2ba-c7465714aad8 event=d233b396-91ee-4cc6-82f1-2bf2190f7911 operation=29d10496-3064-4cf9-bd40-ff51f7a0a31e actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=a31bce86-e910-472a-a2ba-c7465714aad8 event=1b9c20b0-c7af-43cf-baa4-5280f4454e5d operation=29d10496-3064-4cf9-bd40-ff51f7a0a31e actor=system result=checking time=2027-01-28T09:00:00+03:00
+FAIL
+
+======================================================================
+FAIL: test_worker_recovers_booking_intent_from_previous_payload (__main__.ReviewCases.test_worker_recovers_booking_intent_from_previous_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-010-review.py", line 67, in test_worker_recovers_booking_intent_from_previous_payload
+    self.assertEqual(self.get(path)["status"], "confirmed")
+AssertionError: 'checking' != 'confirmed'
+- checking
++ confirmed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.656s
+
+FAILED (failures=1)
+exit code: 1
