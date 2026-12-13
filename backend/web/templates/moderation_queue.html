@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Модерация · TPS{% endblock %}
+{% block content %}
+  <h1>Модерация</h1>
+  <p><a href="{% url 'editorial_ideas' %}">Редакционные идеи</a></p>
+  <h2>На модерации</h2>
+  {% for idea in ideas %}
+    <article><a href="{% url 'moderation_idea' idea=idea.slug %}">{{ idea.title }}</a><p>{{ idea.author_name }}</p></article>
+  {% empty %}
+    <p>Очередь пуста. Новых идей на модерации нет.</p>
+  {% endfor %}
+  {% if published %}
+    <h2>Опубликованные пользовательские идеи</h2>
+    {% for idea in published %}
+      <article><a href="{% url 'moderation_idea' idea=idea.slug %}">{{ idea.title }}</a></article>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

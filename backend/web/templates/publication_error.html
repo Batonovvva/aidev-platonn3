@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Идеи · TPS{% endblock %}
+{% block content %}
+  <h1>{{ message }}</h1>
+  <div class="actions">
+    <a href="{% url 'idea_list' %}">К идеям</a>
+    {% if login_url %}<a href="{{ login_url }}">Войти</a>{% endif %}
+  </div>
+{% endblock %}

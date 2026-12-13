@@ -28,6 +28,8 @@ class AccountManager(BaseUserManager):
 
 class Account(AbstractUser):
     username = None
+    management_key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    access_epoch = models.PositiveIntegerField(default=0)
     email = models.EmailField(unique=True)
     email_verified = models.BooleanField(default=False)
     verification_hash = models.CharField(max_length=128, blank=True)
@@ -109,9 +111,12 @@ class Idea(models.Model):
         DRAFT = "draft", "Черновик"
         PUBLISHED = "published", "Опубликована"
         WITHDRAWN = "withdrawn", "Снята"
+        BLOCKED = "blocked", "Заблокирована"
 
     slug = models.SlugField(max_length=100, unique=True)
     author = models.ForeignKey(Account, on_delete=models.PROTECT)
+    editorial = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
     author_name = models.CharField(max_length=100)
     author_verified_guide = models.BooleanField(default=False)
     title = models.CharField(max_length=250)
@@ -137,3 +142,31 @@ class StaffAuthenticator(models.Model):
     last_counter = models.BigIntegerField(default=-1)
     failed_attempts = models.PositiveSmallIntegerField(default=0)
     blocked_until = models.DateTimeField(null=True)
+
+
+class IdeaWork(models.Model):
+    class State(models.TextChoices):
+        DRAFT = "draft", "Черновик"
+        PENDING = "pending", "На модерации"
+        REJECTED = "rejected", "Отклонена"
+
+    idea = models.OneToOneField(Idea, on_delete=models.CASCADE, related_name="work")
+    state = models.CharField(max_length=12, choices=State, default=State.DRAFT)
+    content = models.JSONField()
+    reason = models.TextField(blank=True)
+
+
+class IdeaImage(models.Model):
+    key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    idea = models.ForeignKey(Idea, on_delete=models.PROTECT)
+    mime = models.CharField(max_length=20)
+    content = models.BinaryField()
+
+
+class PublicationEvent(models.Model):
+    key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    actor = models.ForeignKey(Account, on_delete=models.PROTECT)
+    action = models.CharField(max_length=32)
+    object_key = models.CharField(max_length=100)
+    result = models.CharField(max_length=20)
+    occurred_at = models.DateTimeField(auto_now_add=True)

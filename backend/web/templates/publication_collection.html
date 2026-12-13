@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Идеи · TPS{% endblock %}
+{% block content %}
+  <a href="{% url 'idea_list' %}">К каталогу идей</a>
+  <h1>{% if editorial %}Редакционные идеи{% else %}Мои идеи{% endif %}</h1>
+  <div class="actions">
+    {% if can_review %}<a href="{% url 'moderation_queue' %}">Модерация</a>{% endif %}
+    {% if can_manage %}<a href="{% url 'managed_accounts' %}">Управление доступом</a>{% endif %}
+  </div>
+  {% for idea in ideas %}
+    <article>
+      <a href="{% url item_route idea=idea.slug %}">{{ idea.title }}</a>
+      <p>{{ idea.status_label }}</p>
+    </article>
+  {% empty %}
+    <p>Пока нет идей.</p>
+  {% endfor %}
+  <section class="panel">
+    <h2>Новая идея</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% include "publication_fields.html" %}
+      <button>Сохранить черновик</button>
+    </form>
+  </section>
+{% endblock %}

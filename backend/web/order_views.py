@@ -19,7 +19,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_GET, require_POST
 
-from backend.web import excursion_views, order_partners, order_service as service
+from backend.web import excursion_views, order_partners, order_service as service, staff_auth
 from backend.web.models import Account, Order
 from backend.web.partner import PARTNER_ERRORS
 
@@ -139,7 +139,15 @@ def sign_in(request, values):
         raise service.OrderError(401, "Проверьте email и пароль")
     if not account.email_verified:
         raise service.OrderError(403, "Подтвердите email перед входом")
+    needs_mfa = bool(staff_auth.account_roles(account) & staff_auth.STAFF)
+    if needs_mfa and not staff_auth.verify_staff_code(account, values.get("totp")):
+        raise service.OrderError(403, "Введите действующий код из приложения-аутентификатора",
+                                 status="mfa_required")
     login(request, account)
+    if needs_mfa:
+        staff_auth.record_session(request, account)
+    else:
+        request.session.pop(staff_auth.MFA_SESSION, None)
     return {"status": "signed_in"}, 200
 
 

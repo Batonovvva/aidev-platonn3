@@ -1,0 +1,49 @@
+T-012: воспроизведение трёх замечаний независимого ревью
+
+$ PYTHONPATH=.:backend/tests .venv/bin/python lab/lab10/evidence/T-012-review.py
+test_editor_sees_public_snapshot_while_correction_is_still_a_draft (__main__.ReviewCases.test_editor_sees_public_snapshot_while_correction_is_still_a_draft) ... FAIL
+test_reactivation_does_not_restore_a_revoked_session (__main__.ReviewCases.test_reactivation_does_not_restore_a_revoked_session) ... FAIL
+test_author_cannot_commit_after_deactivation_during_upload_validation (__main__.ReviewCases.test_author_cannot_commit_after_deactivation_during_upload_validation) ... FAIL
+
+======================================================================
+FAIL: test_editor_sees_public_snapshot_while_correction_is_still_a_draft (__main__.ReviewCases.test_editor_sees_public_snapshot_while_correction_is_still_a_draft)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-012-review.py", line 24, in test_editor_sees_public_snapshot_while_correction_is_still_a_draft
+    self.assertEqual(row["description"], PUBLICATION["description"])
+AssertionError: 'Скрытый черновик автора' != 'Маршрут по Стамбулу'
+- Скрытый черновик автора
++ Маршрут по Стамбулу
+
+
+======================================================================
+FAIL: test_reactivation_does_not_restore_a_revoked_session (__main__.ReviewCases.test_reactivation_does_not_restore_a_revoked_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-012-review.py", line 34, in test_reactivation_does_not_restore_a_revoked_session
+    self.get(author, MINE, 401)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s10_publication.py", line 81, in get
+    return self.json_response(client.get(path, headers=JSON_ACCEPT), expected)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s10_publication.py", line 77, in json_response
+    self.assertEqual(response.status_code, expected, response.content[:200])
+AssertionError: 200 != 401 : b'{"ideas": [{"title": "\\u0421\\u0442\\u0430\\u043c\\u0431\\u0443\\u043b \\u0437\\u0430 3 \\u0434\\u043d\\u044f: \\u0413\\u0430\\u043b\\u0430\\u0442\\u0430, \\u0411\\u043e\\u0441\\u0444\\u043e\\u0440, \\u0431\\u0430\\u0437\\u0430'
+
+======================================================================
+FAIL: test_author_cannot_commit_after_deactivation_during_upload_validation (__main__.ReviewCases.test_author_cannot_commit_after_deactivation_during_upload_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/lab/lab10/evidence/T-012-review.py", line 48, in test_author_cannot_commit_after_deactivation_during_upload_validation
+    self.post(author, MINE, PUBLICATION | {"title": "Сохранение после блокировки"}, 401)
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s10_publication.py", line 84, in post
+    return self.json_response(client.post(path, data or {},
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pmkurbatov/Desktop/dev_ai/aidev-platonn3/backend/tests/test_mvp_s10_publication.py", line 77, in json_response
+    self.assertEqual(response.status_code, expected, response.content[:200])
+AssertionError: 201 != 401 : b'{"title": "\\u0421\\u043e\\u0445\\u0440\\u0430\\u043d\\u0435\\u043d\\u0438\\u0435 \\u043f\\u043e\\u0441\\u043b\\u0435 \\u0431\\u043b\\u043e\\u043a\\u0438\\u0440\\u043e\\u0432\\u043a\\u0438", "description": "\\u041c\\u0430\\u0440'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.734s
+
+FAILED (failures=3)
+exit code: 1

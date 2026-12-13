@@ -25,8 +25,8 @@ LOG = logging.getLogger("tps.order")
 
 
 class OrderError(Exception):
-    def __init__(self, status, message, **details):
-        self.status = status
+    def __init__(self, http_status, message, **details):
+        self.status = http_status
         self.payload = {"message": message} | details
 
 

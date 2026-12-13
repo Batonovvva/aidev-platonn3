@@ -8,7 +8,13 @@
   <section class="panel">
     <h2>Маршрут по дням</h2>
     <ol>{% for day in itinerary %}<li><strong>День {{ forloop.counter }}</strong> · {{ day }}</li>{% endfor %}</ol>
-    <div role="img" aria-label="Место для фото маршрута" style="min-height: 7rem; border-radius: .4rem; background: #e8e4da"></div>
+    {% if images %}
+      <div class="grid idea-images">
+        {% for image in images %}<img src="{{ image }}" alt="Фото маршрута {{ forloop.counter }}">{% endfor %}
+      </div>
+    {% else %}
+      <div role="img" aria-label="Место для фото маршрута" class="idea-placeholder"></div>
+    {% endif %}
   </section>
   {% include "idea_budget.html" %}
   <div class="actions">

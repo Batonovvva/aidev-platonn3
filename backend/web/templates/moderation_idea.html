@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Проверка идеи · TPS{% endblock %}
+{% block content %}
+  <a href="{% url 'moderation_queue' %}">К очереди</a>
+  <h1>{{ title }}</h1>
+  <p>{{ author_name }}{% if as_guide %} · От имени гида{% endif %}</p>
+  <p>{{ description }}</p>
+  <ol>{% for day in itinerary %}<li>{{ day }}</li>{% endfor %}</ol>
+  <p>Бюджет ориентировочный · <span data-money="{{ budget_minor|stringformat:'d' }}" data-currency="{{ currency }}"></span></p>
+  <p>Параметры поиска: {{ destination }}{% if search_parameters.departure %} · {{ search_parameters.departure }}{% endif %}
+    {% if search_parameters.return_date %} — {{ search_parameters.return_date }}{% endif %}</p>
+  {% if images %}
+    <div class="grid idea-images">{% for image in images %}<img src="{{ image }}" alt="Фото маршрута {{ forloop.counter }}">{% endfor %}</div>
+  {% endif %}
+  {% if status == "pending" %}
+    <section class="panel">
+      <h2>Правила публикации</h2>
+      <ul><li>Есть название, описание, маршрут по дням и бюджет.</li>
+          <li>Ссылки открывают формы TPS, цена и наличие проверяются при поиске.</li></ul>
+      <form method="post" action="{% url 'moderation_decision' idea=slug %}">
+        {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+        <div class="actions"><button name="action" value="approve">Одобрить</button></div>
+        <p><label for="reason">Причина отклонения, её увидит автор</label>
+          <textarea id="reason" name="reason" maxlength="2000" rows="3"></textarea></p>
+        <button class="secondary" name="action" value="reject">Отклонить</button>
+      </form>
+    </section>
+  {% endif %}
+  {% if public %}
+    <form method="post" class="actions" action="{% url 'moderation_decision' idea=slug %}">
+      {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+      <button class="secondary" name="action" value="withdraw">Снять с публикации</button>
+    </form>
+  {% endif %}
+{% endblock %}
+{% block script %}{% include "idea_display.html" %}{% endblock %}

@@ -17,6 +17,10 @@
         <input id="account-password" name="password" type="password" required maxlength="128"
           {% if screen == "register" %}autocomplete="new-password" minlength="10"{% else %}autocomplete="current-password"{% endif %}></p>
     {% endif %}
+    {% if status == "mfa_required" %}
+      <p><label for="account-totp">Код из приложения-аутентификатора</label>
+        <input id="account-totp" name="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></p>
+    {% endif %}
     <button>{% if screen == "register" %}Получить код{% elif screen == "verify" %}Подтвердить email{% else %}Войти{% endif %}</button>
   </form>
   <div class="actions">

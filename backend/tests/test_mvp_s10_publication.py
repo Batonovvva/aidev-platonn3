@@ -54,7 +54,7 @@ class PublicationAcceptanceTests(TestCase):
         cls.accounts = {}
         cls.secrets = {}
         for identifier, role in (
-            ("author", None), ("outsider", None), ("candidate", None), ("promoted", None),
+            ("author", None), ("image_author", None), ("outsider", None), ("candidate", None), ("promoted", None),
             ("guide", "verified_guide"), ("editor", "editor"), ("admin", "administrator"),
         ):
             account = Account.objects.create(email=f"{identifier}@example.test",
@@ -225,7 +225,7 @@ class PublicationAcceptanceTests(TestCase):
         self.get(Client(), "/ideas/" + pending["slug"] + "/", 404)
 
     def test_images_validate_type_and_remain_private_until_approval(self):
-        author, editor = self.sign_in("author"), self.sign_in("editor")
+        author, editor = self.sign_in("image_author"), self.sign_in("editor")
         invalid = SimpleUploadedFile("invalid.png", b"not-an-image", content_type="image/png")
         self.json_response(self.upload(author, invalid), 400)
         oversized = image_file()

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Журнал действий · TPS{% endblock %}
+{% block content %}
+  <a href="{% url 'managed_accounts' %}">К управлению доступом</a>
+  <h1>Журнал действий</h1>
+  {% for event in events %}
+    <article>
+      <p>{{ event.action }} · {{ event.result }} · <time datetime="{{ event.occurred_at }}">{{ event.occurred_at }}</time></p>
+      <p>Объект {{ event.object }}</p>
+      <details><summary>Реквизиты аудита</summary>
+        <p>Действующее лицо {{ event.actor }}</p>
+        <p>Операция {{ event.operation }}</p>
+      </details>
+    </article>
+  {% endfor %}
+{% endblock %}
