@@ -1,0 +1,7 @@
+Unmodified application 501698a
+Command: .venv/bin/python -m django runserver 127.0.0.1:8000 --settings=backend.web.settings --noreload
+GET http://127.0.0.1:8000/ideas/
+HTTP status: 200
+Catalogue heading present: True
+Title-search field absent: True
+Exit code: 0
