@@ -1,0 +1,250 @@
+
+$ .venv/bin/python -m unittest discover -s backend/tests -p test_lab11_idea_search.py -v
+test_matching_nonpublic_records_and_account_data_are_not_disclosed (test_lab11_idea_search.IdeaTitleSearchTests.test_matching_nonpublic_records_and_account_data_are_not_disclosed) ... ok
+test_missing_empty_and_whitespace_queries_preserve_catalogue_and_order (test_lab11_idea_search.IdeaTitleSearchTests.test_missing_empty_and_whitespace_queries_preserve_catalogue_and_order) ... ok
+test_no_match_and_description_only_match_are_empty (test_lab11_idea_search.IdeaTitleSearchTests.test_no_match_and_description_only_match_are_empty) ... ok
+test_one_and_one_hundred_characters_are_accepted (test_lab11_idea_search.IdeaTitleSearchTests.test_one_and_one_hundred_characters_are_accepted) ... ok
+test_one_hundred_and_one_characters_are_invalid_in_html_and_json (test_lab11_idea_search.IdeaTitleSearchTests.test_one_hundred_and_one_characters_are_invalid_in_html_and_json) ... ok
+test_query_is_escaped_and_reset_link_clears_search (test_lab11_idea_search.IdeaTitleSearchTests.test_query_is_escaped_and_reset_link_clears_search) ... ok
+test_query_is_trimmed_and_returned_in_json_and_html (test_lab11_idea_search.IdeaTitleSearchTests.test_query_is_trimmed_and_returned_in_json_and_html) ... ok
+test_read_failure_preserves_query_in_retry_and_hides_internal_error (test_lab11_idea_search.IdeaTitleSearchTests.test_read_failure_preserves_query_in_retry_and_hides_internal_error) ... ok
+test_search_combines_with_all_existing_filters (test_lab11_idea_search.IdeaTitleSearchTests.test_search_combines_with_all_existing_filters) ... ok
+test_substring_search_ignores_cyrillic_and_latin_case (test_lab11_idea_search.IdeaTitleSearchTests.test_substring_search_ignores_cyrillic_and_latin_case) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.171s
+
+OK
+
+Exit code: 0
+
+$ .venv/bin/python -m unittest discover -s backend/tests -v
+test_a05_command_shows_complete_comparison (test_flight_prices.FlightPriceCommandTests.test_a05_command_shows_complete_comparison) ... ok
+test_a06_command_rejects_an_extra_argument (test_flight_prices.FlightPriceCommandTests.test_a06_command_rejects_an_extra_argument) ... ok
+test_a06_handles_an_error_while_creating_demo_offers (test_flight_prices.FlightPriceCommandTests.test_a06_handles_an_error_while_creating_demo_offers) ... ok
+test_a06_invalid_offers_and_argument_priority (test_flight_prices.FlightPriceCommandTests.test_a06_invalid_offers_and_argument_priority) ... ok
+test_a01_invalid_label_and_inherited_id (test_flight_prices.FlightPriceComparisonTests.test_a01_invalid_label_and_inherited_id) ... ok
+test_a01_model_preserves_fields_and_is_frozen (test_flight_prices.FlightPriceComparisonTests.test_a01_model_preserves_fields_and_is_frozen) ... ok
+test_a02_orders_by_total_and_keeps_separate_charges (test_flight_prices.FlightPriceComparisonTests.test_a02_orders_by_total_and_keeps_separate_charges) ... ok
+test_a03_empty_set_and_zero_price (test_flight_prices.FlightPriceComparisonTests.test_a03_empty_set_and_zero_price) ... ok
+test_a04_rejects_invalid_input_without_changing_it (test_flight_prices.FlightPriceComparisonTests.test_a04_rejects_invalid_input_without_changing_it) ... ok
+test_matching_nonpublic_records_and_account_data_are_not_disclosed (test_lab11_idea_search.IdeaTitleSearchTests.test_matching_nonpublic_records_and_account_data_are_not_disclosed) ... ok
+test_missing_empty_and_whitespace_queries_preserve_catalogue_and_order (test_lab11_idea_search.IdeaTitleSearchTests.test_missing_empty_and_whitespace_queries_preserve_catalogue_and_order) ... ok
+test_no_match_and_description_only_match_are_empty (test_lab11_idea_search.IdeaTitleSearchTests.test_no_match_and_description_only_match_are_empty) ... ok
+test_one_and_one_hundred_characters_are_accepted (test_lab11_idea_search.IdeaTitleSearchTests.test_one_and_one_hundred_characters_are_accepted) ... ok
+test_one_hundred_and_one_characters_are_invalid_in_html_and_json (test_lab11_idea_search.IdeaTitleSearchTests.test_one_hundred_and_one_characters_are_invalid_in_html_and_json) ... ok
+test_query_is_escaped_and_reset_link_clears_search (test_lab11_idea_search.IdeaTitleSearchTests.test_query_is_escaped_and_reset_link_clears_search) ... ok
+test_query_is_trimmed_and_returned_in_json_and_html (test_lab11_idea_search.IdeaTitleSearchTests.test_query_is_trimmed_and_returned_in_json_and_html) ... ok
+test_read_failure_preserves_query_in_retry_and_hides_internal_error (test_lab11_idea_search.IdeaTitleSearchTests.test_read_failure_preserves_query_in_retry_and_hides_internal_error) ... ok
+test_search_combines_with_all_existing_filters (test_lab11_idea_search.IdeaTitleSearchTests.test_search_combines_with_all_existing_filters) ... ok
+test_substring_search_ignores_cyrillic_and_latin_case (test_lab11_idea_search.IdeaTitleSearchTests.test_substring_search_ignores_cyrillic_and_latin_case) ... ok
+test_admin_blocks_public_idea_and_guest_media_with_audit (test_mvp_s10_publication.PublicationAcceptanceTests.test_admin_blocks_public_idea_and_guest_media_with_audit) ... ok
+test_admin_grants_and_revokes_roles_and_disables_active_sessions (test_mvp_s10_publication.PublicationAcceptanceTests.test_admin_grants_and_revokes_roles_and_disables_active_sessions) ... ok
+test_approval_moves_only_the_reviewed_revision_to_publication (test_mvp_s10_publication.PublicationAcceptanceTests.test_approval_moves_only_the_reviewed_revision_to_publication) ... ok
+test_author_saves_own_draft_and_cannot_access_another (test_mvp_s10_publication.PublicationAcceptanceTests.test_author_saves_own_draft_and_cannot_access_another) ... ok
+test_editor_creates_edits_publishes_and_withdraws_editorial_idea (test_mvp_s10_publication.PublicationAcceptanceTests.test_editor_creates_edits_publishes_and_withdraws_editorial_idea) ... ok
+test_guest_private_entry_points_require_sign_in (test_mvp_s10_publication.PublicationAcceptanceTests.test_guest_private_entry_points_require_sign_in) ... ok
+test_guide_label_requires_editor_approval (test_mvp_s10_publication.PublicationAcceptanceTests.test_guide_label_requires_editor_approval) ... ok
+test_images_validate_type_and_remain_private_until_approval (test_mvp_s10_publication.PublicationAcceptanceTests.test_images_validate_type_and_remain_private_until_approval) ... ok
+test_promoted_session_has_no_privileged_access_until_new_mfa_login (test_mvp_s10_publication.PublicationAcceptanceTests.test_promoted_session_has_no_privileged_access_until_new_mfa_login) ... ok
+test_published_idea_keeps_old_version_during_review_and_withdraws (test_mvp_s10_publication.PublicationAcceptanceTests.test_published_idea_keeps_old_version_during_review_and_withdraws) ... ok
+test_regular_author_cannot_act_as_guide_or_moderator (test_mvp_s10_publication.PublicationAcceptanceTests.test_regular_author_cannot_act_as_guide_or_moderator) ... ok
+test_rejection_reason_seen_by_owner_who_can_correct_and_resubmit (test_mvp_s10_publication.PublicationAcceptanceTests.test_rejection_reason_seen_by_owner_who_can_correct_and_resubmit) ... ok
+test_staff_challenge_limits_attempts_across_fresh_browsers (test_mvp_s10_publication.PublicationAcceptanceTests.test_staff_challenge_limits_attempts_across_fresh_browsers) ... ok
+test_staff_code_invalid_then_valid_then_replayed (test_mvp_s10_publication.PublicationAcceptanceTests.test_staff_code_invalid_then_valid_then_replayed) ... ok
+test_staff_password_alone_does_not_open_moderator_session (test_mvp_s10_publication.PublicationAcceptanceTests.test_staff_password_alone_does_not_open_moderator_session) ... ok
+test_s3_a1_normalizes_both_partner_formats_for_round_trip (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_normalizes_both_partner_formats_for_round_trip) ... ok
+test_s3_a1_russian_form_and_card (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a1_russian_form_and_card) ... ok
+test_s3_a2_individual_and_combined_filters (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_a2_individual_and_combined_filters) ... ok
+test_s3_b1_invalid_dates_preserve_input_and_skip_partners (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b1_invalid_dates_preserve_input_and_skip_partners) ... ok
+test_s3_b2_empty_result_has_recovery_suggestion (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b2_empty_result_has_recovery_suggestion) ... ok
+test_s3_b3_all_partners_fail (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_all_partners_fail) ... ok
+test_s3_b3_show_first_result_then_timeout_and_retry (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_b3_show_first_result_then_timeout_and_retry) ... ok
+test_s3_c1_orders_by_known_total_and_preserves_additional_fees (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c1_orders_by_known_total_and_preserves_additional_fees) ... ok
+test_s3_c2_compares_offers_from_different_source_currencies (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_compares_offers_from_different_source_currencies) ... ok
+test_s3_c2_eur_conversion_and_expired_rate_fallback (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c2_eur_conversion_and_expired_rate_fallback) ... ok
+test_s3_c3_displays_only_verifiable_discount (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_c3_displays_only_verifiable_discount) ... ok
+test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d1_recheck_warning_and_allowed_redirect_for_both_capabilities) ... ok
+test_s3_d2_new_change_requires_a_new_confirmation (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_new_change_requires_a_new_confirmation) ... ok
+test_s3_d2_sold_out_and_recheck_failure_block_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_sold_out_and_recheck_failure_block_redirect) ... ok
+test_s3_d2_timed_out_confirmation_does_not_redirect (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d2_timed_out_confirmation_does_not_redirect) ... ok
+test_s3_d3_internal_references_hidden_and_choice_bound_to_session (test_mvp_s3_flights.FlightSearchAcceptanceTests.test_s3_d3_internal_references_hidden_and_choice_bound_to_session) ... ok
+test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration (test_mvp_s3_review.FlightReviewRegressionTests.test_demo_direct_flight_uses_istanbul_timezone_and_matches_duration) ... ok
+test_quote_in_another_currency_without_rate_preserves_both_original_prices (test_mvp_s3_review.FlightReviewRegressionTests.test_quote_in_another_currency_without_rate_preserves_both_original_prices) ... ok
+test_s4_a1_missing_rating_is_not_manufactured (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_missing_rating_is_not_manufactured) ... ok
+test_s4_a1_request_and_card_for_multiple_rooms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_request_and_card_for_multiple_rooms) ... ok
+test_s4_a1_russian_form_and_csrf_protected_browser_submission (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a1_russian_form_and_csrf_protected_browser_submission) ... ok
+test_s4_a2_invalid_dates_and_counts_do_not_call_partners (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_a2_invalid_dates_and_counts_do_not_call_partners) ... ok
+test_s4_b1_only_explicit_mappings_join_two_partner_offers (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b1_only_explicit_mappings_join_two_partner_offers) ... ok
+test_s4_b2_convert_for_comparison_keep_original_and_rate (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_convert_for_comparison_keep_original_and_rate) ... ok
+test_s4_b2_only_verifiable_discounts_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_only_verifiable_discounts_are_displayed) ... ok
+test_s4_b2_price_order_and_each_tariffs_terms (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b2_price_order_and_each_tariffs_terms) ... ok
+test_s4_b3_handoff_opens_only_the_chosen_tariff (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_handoff_opens_only_the_chosen_tariff) ... ok
+test_s4_b3_partner_loses_availability_after_user_sees_quote (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_partner_loses_availability_after_user_sees_quote) ... ok
+test_s4_b3_price_changes_require_fresh_confirmation (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b3_price_changes_require_fresh_confirmation) ... ok
+test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_all_partners_fail_and_no_stale_offers_are_displayed) ... ok
+test_s4_b4_partial_failure_empty_and_retry_preserve_criteria (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_partial_failure_empty_and_retry_preserve_criteria) ... ok
+test_s4_b4_results_and_selection_are_not_shared_between_guests (test_mvp_s4_hotels.HotelSearchAcceptanceTests.test_s4_b4_results_and_selection_are_not_shared_between_guests) ... ok
+test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_browser_form_accepts_initial_values_and_checks_csrf) ... ok
+test_s5_a1_cards_show_shared_and_transport_specific_fields (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_cards_show_shared_and_transport_specific_fields) ... ok
+test_s5_a1_currency_conversion_retains_source_price (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_currency_conversion_retains_source_price) ... ok
+test_s5_a1_partner_queries_and_sorted_train_and_bus_results (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_partner_queries_and_sorted_train_and_bus_results) ... ok
+test_s5_a1_unverifiable_discount_is_not_displayed (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a1_unverifiable_discount_is_not_displayed) ... ok
+test_s5_a2_browser_filters_are_relevant_to_trains_and_buses (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_browser_filters_are_relevant_to_trains_and_buses) ... ok
+test_s5_a2_filters_use_local_departure_and_combine (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a2_filters_use_local_departure_and_combine) ... ok
+test_s5_a3_invalid_fields_preserve_input_and_skip_partners (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_a3_invalid_fields_preserve_input_and_skip_partners) ... ok
+test_s5_b1_sold_out_blocks_confirmed_redirect (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_sold_out_blocks_confirmed_redirect) ... ok
+test_s5_b1_train_price_change_requires_fresh_confirmation (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_train_price_change_requires_fresh_confirmation) ... ok
+test_s5_b1_warning_and_redirect_open_the_selected_bus (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b1_warning_and_redirect_open_the_selected_bus) ... ok
+test_s5_b2_all_outage_is_distinct_from_empty_search (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_all_outage_is_distinct_from_empty_search) ... ok
+test_s5_b2_other_session_cannot_access_route_or_handoff (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_other_session_cannot_access_route_or_handoff) ... ok
+test_s5_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s5_ground.GroundSearchAcceptanceTests.test_s5_b2_partial_failure_and_empty_retry_keep_input) ... ok
+test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_browser_form_accepts_initial_values_and_checks_csrf) ... ok
+test_s6_a1_card_contains_package_and_total_for_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_card_contains_package_and_total_for_group) ... ok
+test_s6_a1_partner_queries_by_date_and_duration (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a1_partner_queries_by_date_and_duration) ... ok
+test_s6_a2_browser_filters_match_the_tour_section (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_browser_filters_match_the_tour_section) ... ok
+test_s6_a2_filters_are_inclusive_and_can_be_combined (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_filters_are_inclusive_and_can_be_combined) ... ok
+test_s6_a2_price_filter_uses_display_currency_and_group_total (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_price_filter_uses_display_currency_and_group_total) ... ok
+test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a2_unavailable_conversion_does_not_compare_mixed_currencies) ... ok
+test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_discount_is_visible_only_when_source_price_and_rule_agree) ... ok
+test_s6_a3_included_services_and_optional_charges_stay_separate (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_included_services_and_optional_charges_stay_separate) ... ok
+test_s6_a3_partner_price_for_different_group_is_not_used (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a3_partner_price_for_different_group_is_not_used) ... ok
+test_s6_a4_invalid_search_does_not_call_partners (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_a4_invalid_search_does_not_call_partners) ... ok
+test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_no_redirect_on_sold_out_or_pricing_for_another_group) ... ok
+test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_recheck_shows_changed_group_price_and_requires_new_confirmation) ... ok
+test_s6_b1_warning_and_redirect_open_the_selected_tour (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b1_warning_and_redirect_open_the_selected_tour) ... ok
+test_s6_b2_all_outage_is_distinct_from_empty_search (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_all_outage_is_distinct_from_empty_search) ... ok
+test_s6_b2_other_session_cannot_access_offer_or_handoff (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_other_session_cannot_access_offer_or_handoff) ... ok
+test_s6_b2_partial_failure_and_empty_retry_keep_input (test_mvp_s6_tours.TourSearchAcceptanceTests.test_s6_b2_partial_failure_and_empty_retry_keep_input) ... ok
+test_s7_a1_browser_catalog_shows_relevant_controls (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_browser_catalog_shows_relevant_controls) ... ok
+test_s7_a1_city_and_country_filters_match_without_case (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_city_and_country_filters_match_without_case) ... ok
+test_s7_a1_guest_catalog_shows_public_summary_and_nearest_session (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a1_guest_catalog_shows_public_summary_and_nearest_session) ... ok
+test_s7_a2_date_filter_uses_local_session_date (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a2_date_filter_uses_local_session_date) ... ok
+test_s7_a2_filters_work_independently_and_in_combination (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a2_filters_work_independently_and_in_combination) ... ok
+test_s7_a3_card_shows_program_location_terms_and_all_sessions (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a3_card_shows_program_location_terms_and_all_sessions) ... ok
+test_s7_a3_known_mandatory_fee_and_unknown_extra_are_separate (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_a3_known_mandatory_fee_and_unknown_extra_are_separate) ... ok
+test_s7_b1_catalog_and_card_distinguish_absent_sessions (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_catalog_and_card_distinguish_absent_sessions) ... ok
+test_s7_b1_nearest_available_session_excludes_past_and_sold_out (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_nearest_available_session_excludes_past_and_sold_out) ... ok
+test_s7_b1_outage_retries_with_same_filters_and_empty_is_success (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b1_outage_retries_with_same_filters_and_empty_is_success) ... ok
+test_s7_b2_expired_rate_preserves_source_prices_and_reports_filter (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_expired_rate_preserves_source_prices_and_reports_filter) ... ok
+test_s7_b2_filter_uses_rounded_per_person_price_in_display_currency (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_filter_uses_rounded_per_person_price_in_display_currency) ... ok
+test_s7_b2_only_verifiable_session_discount_is_visible (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b2_only_verifiable_session_discount_is_visible) ... ok
+test_s7_b3_internal_supplier_refs_never_appear_in_guest_responses (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b3_internal_supplier_refs_never_appear_in_guest_responses) ... ok
+test_s7_b3_plain_public_not_found_and_sanitized_errors (test_mvp_s7_excursions.ExcursionCatalogAcceptanceTests.test_s7_b3_plain_public_not_found_and_sanitized_errors) ... ok
+test_at_exact_limit_cancellation_previews_and_refunds_once (test_mvp_s8_orders.OrderAcceptanceTests.test_at_exact_limit_cancellation_previews_and_refunds_once) ... order=73e80372-41da-4161-9bc4-ef3623ba31ba event=43338376-ab4f-451b-b37f-c7ef51b43340 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=62580a13-b829-4ce8-94fa-d57e37468fbe operation=d51e80a2-25da-4517-b21f-cdfea74d5590 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=0b7c0c76-c774-41a2-b454-ccfe1090a2e5 operation=d51e80a2-25da-4517-b21f-cdfea74d5590 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=a61d4be7-48f5-466e-acd1-ab719ceb7f72 operation=b1f8f691-0203-4bba-ab43-879c880d85cf actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=5f21c82b-5a84-4f08-b225-b722cda403d2 operation=df59b3d6-a601-4f44-bc75-5519761f7d91 actor=user result=cancelling time=2027-01-28T10:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=279dd165-76f3-47b5-bc17-ae6b417cf44c operation=df59b3d6-a601-4f44-bc75-5519761f7d91 actor=system result=cancelled time=2027-01-28T10:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=2c004972-6687-411d-a101-d672957aa0a2 operation=f295f31b-ab45-4b4e-a6e1-387613380f57 actor=system result=refunding time=2027-01-28T10:00:00+03:00
+order=73e80372-41da-4161-9bc4-ef3623ba31ba event=dc159a72-b615-4a67-99a4-4802c4391f6b operation=f295f31b-ab45-4b4e-a6e1-387613380f57 actor=system result=refunded time=2027-01-28T10:00:00+03:00
+ok
+test_booking_audit_records_result_without_participant_names_or_email (test_mvp_s8_orders.OrderAcceptanceTests.test_booking_audit_records_result_without_participant_names_or_email) ... order=b20e7820-9be4-461c-b262-b6e34b316cb1 event=5337f96b-8f1d-441e-9c6a-68a74e7c96b2 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=b20e7820-9be4-461c-b262-b6e34b316cb1 event=e7b036ad-6c4a-478e-b606-7324b332c137 operation=2dd56460-9060-4499-af06-f6d456d222b3 actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_browser_can_start_checkout_from_the_excursion_card (test_mvp_s8_orders.OrderAcceptanceTests.test_browser_can_start_checkout_from_the_excursion_card) ... ok
+test_cancellation_rejects_stale_preview_and_recalculates_zero (test_mvp_s8_orders.OrderAcceptanceTests.test_cancellation_rejects_stale_preview_and_recalculates_zero) ... order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=487ea323-f4b7-4035-b2b2-2ad6d89e26df operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=0d7e6d67-17be-4986-ad32-4624468ea3fe operation=c64babd0-c38d-4d99-8a39-170699406a9f actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=216ca072-2d74-4e2d-9384-8ef7a0fd6862 operation=c64babd0-c38d-4d99-8a39-170699406a9f actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=47711421-d0f5-43eb-87ef-6aec1f178d9d operation=bc89eb20-cc7d-414e-9b70-8a8d777c2183 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=831b6c95-d661-47b7-8494-e8e887654b97 operation=ab1a062f-5409-4c54-80ee-465c37862ed2 actor=user result=cancelling time=2027-01-28T10:00:01+03:00
+order=69105d6d-c7ab-4504-a572-dc00a2543a6d event=f44fa91a-cac4-42c7-b584-f587c009b2c2 operation=ab1a062f-5409-4c54-80ee-465c37862ed2 actor=system result=cancelled time=2027-01-28T10:00:01+03:00
+ok
+test_checkout_validates_participants_and_consent_and_creates_once (test_mvp_s8_orders.OrderAcceptanceTests.test_checkout_validates_participants_and_consent_and_creates_once) ... order=56efe98c-d6d5-47bc-98a3-38a2e4a5dc6b event=91921ab3-1d01-43e5-a250-a6045a92d6cd operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+ok
+test_guest_requires_login_and_registration_verifies_address (test_mvp_s8_orders.OrderAcceptanceTests.test_guest_requires_login_and_registration_verifies_address) ... ok
+test_lost_http_replies_reconcile_existing_payment_and_booking (test_mvp_s8_orders.OrderAcceptanceTests.test_lost_http_replies_reconcile_existing_payment_and_booking) ... order=d0a5b4f5-3e8c-49bd-aeb3-6b3df966f58e event=b68250e0-40dc-4699-b24a-86eaab6c2265 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=d0a5b4f5-3e8c-49bd-aeb3-6b3df966f58e event=cd960e01-2f90-4d68-8f3b-b39531bbe1bf operation=7b117ea3-a84c-4ba8-a69f-5f1d7d0aebc4 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=d0a5b4f5-3e8c-49bd-aeb3-6b3df966f58e event=1ab0e285-09d0-40cf-83cb-ad7be52fe2c3 operation=7b117ea3-a84c-4ba8-a69f-5f1d7d0aebc4 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=d0a5b4f5-3e8c-49bd-aeb3-6b3df966f58e event=e09eb7ab-db68-4397-a720-799059b5335b operation=aa41f944-ec24-4963-b362-38d8ff4f9223 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_owner_only_can_view_pay_and_cancel (test_mvp_s8_orders.OrderAcceptanceTests.test_owner_only_can_view_pay_and_cancel) ... order=8c749a7f-a984-4127-b61d-952b9112f457 event=550a5921-2101-4999-aeba-53f872195e39 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=8c749a7f-a984-4127-b61d-952b9112f457 event=49b52046-bc12-43e7-804a-e8061876f5c3 operation=49d64735-8304-41b3-8e4b-d65396d2396c actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=8c749a7f-a984-4127-b61d-952b9112f457 event=89fbea95-c0a9-4443-858d-b3fb7e0e508a operation=49d64735-8304-41b3-8e4b-d65396d2396c actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=8c749a7f-a984-4127-b61d-952b9112f457 event=201451b2-9d8f-429d-ab85-0f2323277f49 operation=37a93a5f-e83d-468c-a655-8d8c48c6a480 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_paid_supplier_pending_then_confirms (test_mvp_s8_orders.OrderAcceptanceTests.test_paid_supplier_pending_then_confirms) ... order=3d795da0-5d5a-4c3a-b6c1-74db8a6f05ba event=bbd78aa9-a90e-4e5c-9174-c55046df825c operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=3d795da0-5d5a-4c3a-b6c1-74db8a6f05ba event=a4233d15-3798-4c9d-bfa9-6e079f0a409f operation=931be819-1133-47f4-9487-18dcfff5c08a actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=3d795da0-5d5a-4c3a-b6c1-74db8a6f05ba event=68e215bd-595e-4394-80eb-115edd90dd46 operation=931be819-1133-47f4-9487-18dcfff5c08a actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=3d795da0-5d5a-4c3a-b6c1-74db8a6f05ba event=bdc9b5e0-022e-4760-aaf0-00addddbfee5 operation=9a0a0a7c-c959-45a1-99d6-ccaf2ba812f5 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_paid_supplier_pending_then_fails_and_refunds_once (test_mvp_s8_orders.OrderAcceptanceTests.test_paid_supplier_pending_then_fails_and_refunds_once) ... order=c83608bb-71c6-4047-81d4-f6d6bdd56f2a event=b9b7721d-a2bd-4aeb-ba35-e517a096255e operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=c83608bb-71c6-4047-81d4-f6d6bdd56f2a event=3a713920-b1c6-4445-85af-16636fc9223b operation=1223444b-c830-477f-8a33-eca0070f90f0 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=c83608bb-71c6-4047-81d4-f6d6bdd56f2a event=c83f4be4-5675-411d-a8d1-81f2384d3630 operation=1223444b-c830-477f-8a33-eca0070f90f0 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=c83608bb-71c6-4047-81d4-f6d6bdd56f2a event=e5b56aca-0135-4f05-981f-d27d00cfc492 operation=23b66fbd-0a1e-4ebb-9bdf-febeac72363d actor=system result=refunding time=2027-01-28T09:00:00+03:00
+order=c83608bb-71c6-4047-81d4-f6d6bdd56f2a event=a9c9dded-9ec9-40cc-90e9-69fae140b694 operation=23b66fbd-0a1e-4ebb-9bdf-febeac72363d actor=system result=refunded time=2027-01-28T09:00:00+03:00
+ok
+test_payment_and_supplier_must_both_confirm (test_mvp_s8_orders.OrderAcceptanceTests.test_payment_and_supplier_must_both_confirm) ... order=ac385686-c268-4350-8e03-1d208c535d4e event=6325fec1-d42b-4283-b6d7-2ac68b299364 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=ac385686-c268-4350-8e03-1d208c535d4e event=6d187079-c6bf-4536-afab-cfcaeff48419 operation=a24ae8ef-b439-41b7-8610-8a881aee7d4f actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=ac385686-c268-4350-8e03-1d208c535d4e event=0b1ff006-80e0-49bb-9dd4-be4427aa69e1 operation=a24ae8ef-b439-41b7-8610-8a881aee7d4f actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=ac385686-c268-4350-8e03-1d208c535d4e event=3991dc2b-2dec-4c8d-bd7e-e1f07870ebd3 operation=f8275fb0-7964-4806-b29a-4ffee1ba4c13 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_payment_decline_can_retry_once_without_duplicate_order (test_mvp_s8_orders.OrderAcceptanceTests.test_payment_decline_can_retry_once_without_duplicate_order) ... order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=ab9b8539-e7ea-4663-a119-6f4d71067c09 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=b989757b-2e4b-421e-a35b-038206a808a2 operation=a1f954e5-890d-41a1-b4ac-ea265b229711 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=cbac7a78-5949-40a9-a5ea-7fe5badc81ff operation=a1f954e5-890d-41a1-b4ac-ea265b229711 actor=system result=payment_failed time=2027-01-28T09:00:00+03:00
+order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=199907c5-596d-45cf-a4db-7b51d0b0b9ae operation=26a0d80d-780f-4ad5-b357-14c10ea54ab0 actor=user result=paying time=2027-01-28T09:00:00+03:00
+order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=a1b33951-ac00-4bd5-92e5-96b851a9a4e8 operation=26a0d80d-780f-4ad5-b357-14c10ea54ab0 actor=system result=checking time=2027-01-28T09:00:00+03:00
+order=7f50e785-2469-48be-a4b1-e6b28e4cf5ba event=587c6013-0a0f-4eae-ab4b-6b175f4bfde2 operation=67d7ac71-6b0d-4d24-9978-d2059f1aba09 actor=system result=confirmed time=2027-01-28T09:00:00+03:00
+ok
+test_sold_out_charges_nothing (test_mvp_s8_orders.OrderAcceptanceTests.test_sold_out_charges_nothing) ... order=ad2fc00f-24af-4be8-8ba5-1c609f6d7c83 event=343cf1f7-e13c-466f-8703-9d04c9bf6375 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+ok
+test_supplier_price_change_requires_confirming_the_new_amount (test_mvp_s8_orders.OrderAcceptanceTests.test_supplier_price_change_requires_confirming_the_new_amount) ... order=8d7587fd-4aa5-42f8-b9f9-c2a37f55b77e event=69c2fa04-40e9-425c-a29c-54091b22aa17 operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=8d7587fd-4aa5-42f8-b9f9-c2a37f55b77e event=50d06eb4-f187-4f76-820f-63c305c1b3c4 operation= actor=user result=changed time=2027-01-28T09:00:00+03:00
+order=8d7587fd-4aa5-42f8-b9f9-c2a37f55b77e event=4473a96b-2db9-47be-ad06-5b815841f561 operation=576591b3-1f5b-48c2-8c46-34756f03aaea actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_wrong_payment_amount_cannot_confirm_the_order (test_mvp_s8_orders.OrderAcceptanceTests.test_wrong_payment_amount_cannot_confirm_the_order) ... order=c69e94f1-e9e6-4225-9719-7a41877d5650 event=fb2515cd-42ae-49dd-90cb-3b6d4e00897f operation= actor=user result=created time=2027-01-28T09:00:00+03:00
+order=c69e94f1-e9e6-4225-9719-7a41877d5650 event=15d8b800-2f54-4bd0-91fb-9d6aad194be2 operation=b908933b-abc6-42a8-8df0-d175b1c71216 actor=user result=paying time=2027-01-28T09:00:00+03:00
+ok
+test_browser_card_shows_disclaimers_and_search_actions (test_mvp_s9_ideas.IdeaAcceptanceTests.test_browser_card_shows_disclaimers_and_search_actions) ... ok
+test_card_has_public_metadata_itinerary_and_approximate_budget (test_mvp_s9_ideas.IdeaAcceptanceTests.test_card_has_public_metadata_itinerary_and_approximate_budget) ... ok
+test_empty_filter_replies_with_reset (test_mvp_s9_ideas.IdeaAcceptanceTests.test_empty_filter_replies_with_reset) ... ok
+test_filters_apply_together_and_include_duration_boundary (test_mvp_s9_ideas.IdeaAcceptanceTests.test_filters_apply_together_and_include_duration_boundary) ... ok
+test_guest_catalogue_lists_only_published_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_catalogue_lists_only_published_ideas) ... ok
+test_guest_reaches_all_search_sections_from_ideas (test_mvp_s9_ideas.IdeaAcceptanceTests.test_guest_reaches_all_search_sections_from_ideas) ... ok
+test_idea_links_prefill_native_search_forms_without_submitting (test_mvp_s9_ideas.IdeaAcceptanceTests.test_idea_links_prefill_native_search_forms_without_submitting) ... ok
+test_invalid_duration_is_distinct_from_empty_result (test_mvp_s9_ideas.IdeaAcceptanceTests.test_invalid_duration_is_distinct_from_empty_result) ... ok
+test_nonpublic_and_unknown_ideas_share_the_unavailable_page (test_mvp_s9_ideas.IdeaAcceptanceTests.test_nonpublic_and_unknown_ideas_share_the_unavailable_page) ... ok
+test_read_failure_offers_retry_with_the_same_filters (test_mvp_s9_ideas.IdeaAcceptanceTests.test_read_failure_offers_retry_with_the_same_filters) ... ok
+test_o01_sort_by_real_total_with_fees (test_offers.OfferTests.test_o01_sort_by_real_total_with_fees) ... ok
+test_o02_stable_order_and_no_deduplication (test_offers.OfferTests.test_o02_stable_order_and_no_deduplication) ... ok
+test_o03_empty_zero_and_large_integers (test_offers.OfferTests.test_o03_empty_zero_and_large_integers) ... ok
+test_o04_unknown_required_charge_is_preserved (test_offers.OfferTests.test_o04_unknown_required_charge_is_preserved) ... ok
+test_o05_invalid_input (test_offers.OfferTests.test_o05_invalid_input) ... ok
+test_o06_mixed_offer_currencies (test_offers.OfferTests.test_o06_mixed_offer_currencies) ... ok
+test_o07_pure_immutable_and_returns_original_objects (test_offers.OfferTests.test_o07_pure_immutable_and_returns_original_objects) ... ok
+test_p01_mandatory_fees_and_separate_additional_charges (test_pricing.PricingTests.test_p01_mandatory_fees_and_separate_additional_charges) ... ok
+test_p02_no_charges (test_pricing.PricingTests.test_p02_no_charges) ... ok
+test_p03_zero_amounts (test_pricing.PricingTests.test_p03_zero_amounts) ... ok
+test_p04_exact_large_integer (test_pricing.PricingTests.test_p04_exact_large_integer) ... ok
+test_p05_currency_mismatch (test_pricing.PricingTests.test_p05_currency_mismatch) ... ok
+test_p06_invalid_amounts (test_pricing.PricingTests.test_p06_invalid_amounts) ... ok
+test_p07_invalid_currency (test_pricing.PricingTests.test_p07_invalid_currency) ... ok
+test_p08_invalid_charge_fields (test_pricing.PricingTests.test_p08_invalid_charge_fields) ... ok
+test_p09_invalid_operation_arguments (test_pricing.PricingTests.test_p09_invalid_operation_arguments) ... ok
+test_p10_pure_and_immutable (test_pricing.PricingTests.test_p10_pure_and_immutable) ... ok
+test_p11_unknown_required_amount_remains_visible (test_pricing.PricingTests.test_p11_unknown_required_amount_remains_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 155 tests in 31.998s
+
+OK
+
+Exit code: 0
+
+$ .venv/bin/python -m django check --settings=backend.web.settings
+System check identified no issues (0 silenced).
+
+Exit code: 0
+
+$ .venv/bin/python -m compileall -q backend
+
+Exit code: 0
+
+$ git diff --check
+
+Exit code: 0
+
+$ git diff cb068b6 -- backend/tests/test_lab11_idea_search.py
+
+Exit code: 0
