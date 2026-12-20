@@ -28,10 +28,12 @@ def idea_catalogue(filters):
     if "max_days" in filters:
         queryset = queryset.filter(duration_days__lte=filters["max_days"])
     # SQLite's default case-insensitive comparison covers ASCII only.
-    text = {key: value.casefold() for key, value in filters.items() if key != "max_days"}
+    query = filters.get("q", "").casefold()
+    text = {key: value.casefold() for key, value in filters.items() if key not in ("max_days", "q")}
     return [
         idea_summary(idea) for idea in queryset
-        if all(getattr(idea, key).casefold() == value for key, value in text.items())
+        if query in idea.title.casefold()
+        and all(getattr(idea, key).casefold() == value for key, value in text.items())
     ]
 
 

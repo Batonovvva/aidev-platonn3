@@ -1,0 +1,14 @@
+Browser: ChatGPT in-app browser, local test stand http://127.0.0.1:8000
+Data: .venv/bin/python -m django load_idea_demo --settings=backend.web.settings (exit 0)
+Server: .venv/bin/python -m django runserver 127.0.0.1:8000 --settings=backend.web.settings --noreload
+
+1. Open /ideas/: field «Название» is present; published demo idea is visible.
+2. Enter «  БОСФОР  » and destination «Стамбул»; click «Применить».
+   Result: field contains «БОСФОР» without surrounding spaces; one published card «Стамбул за 3 дня: Галата, Босфор, базары» remains. Screenshot: search-browser.png.
+3. Click «Читать»: detail opens /ideas/istanbul-in-three-days/, itinerary and existing search links are visible.
+4. Return via «К идеям»; enter «Несуществующий маршрут»; click «Применить».
+   Result: no cards, message «Идей пока нет. Измените фильтры или загляните позже.»
+5. Click «Сбросить фильтры».
+   Result: /ideas/ with no query, empty search field, published demo card visible again.
+
+All observations checked via browser accessibility snapshots. Layout screenshot inspected: labels, inputs, actions and found card visible without overlap at 1280x720. Other browsers and mobile viewport were not checked. HTTP error 400, Unicode/Latin case, output escaping, nonpublic status filtering and failure 503 are covered by automated HTTP acceptance tests.

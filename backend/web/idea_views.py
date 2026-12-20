@@ -12,6 +12,7 @@ from backend.web.models import Idea
 
 
 class IdeaFilters(forms.Form):
+    q = forms.CharField(label="Название", max_length=100, required=False)
     destination = forms.CharField(label="Направление", max_length=100, required=False)
     season = forms.CharField(label="Сезон", max_length=30, required=False)
     max_days = forms.IntegerField(label="Длительность до, дней", min_value=1, required=False)
@@ -27,7 +28,10 @@ def respond(request, template, data, status=200, **context):
 @never_cache
 @require_GET
 def idea_list(request):
-    form = IdeaFilters(request.GET or None)
+    form_data = request.GET.copy()
+    if "q" in form_data:
+        form_data["q"] = form_data["q"].strip()
+    form = IdeaFilters(form_data or None)
     if form.is_bound and not form.is_valid():
         filters = {name: request.GET[name] for name in form.fields if name in request.GET}
         return respond(request, "idea_list.html", {
